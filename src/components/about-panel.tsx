@@ -44,7 +44,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
         ))}
       </svg>
     </div>
-    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-20 text-white">
+    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-12 text-white">
       <div>
         <p className="text-[15px] font-medium">About Us</p>
         <ul className="mt-5 space-y-5">
@@ -69,7 +69,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
       <div>
         <p className="text-[15px] font-medium">How Code Space started</p>
         <Link href="/about-us" className="group mt-5 block">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
+          <div className="relative aspect-[16/9] overflow-hidden">
             <Image src="/images/highlights/ftf24-03.jpg" alt="Code Space community outside Fusion Tech Fest" fill sizes="400px" loading="eager" className="object-cover" />
           </div>
           <p className="mt-4 text-[13px] text-white/75">Where we came from, what we&apos;ve built so far and where we&apos;re going next.</p>
