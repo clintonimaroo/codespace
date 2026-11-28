@@ -12,18 +12,43 @@ export const aboutItems = [
   { name: "Brand guidelines", desc: "Logos, colours and how to use them", href: "/brand-guidelines", icon: Shapes },
 ];
 
-const doodle = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.13"><path d="M22 28l-9 9 9 9M40 28l9 9-9 9"/><path d="M104 18c-7 0-7 7-7 12s-4 7-8 7c4 0 8 2 8 7s0 12 7 12"/><path d="M128 18c7 0 7 7 7 12s4 7 8 7c-4 0-8 2-8 7s0 12-7 12"/><circle cx="150" cy="120" r="9"/><path d="M30 98h24M42 86v24"/><path d="M80 130q8-12 16 0t16 0t16 0"/><path d="M28 150l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" transform="translate(6 -26) scale(.8)"/><path d="M120 62l10 10-10 10-10-10z"/><path d="M70 70h16M70 78h10"/></svg>`
-);
+const skyline: { h: number[]; c: string[] }[] = [
+  { h: [44], c: ["#4A49BC"] },
+  { h: [28, 30], c: ["#8F8EE8", "#6E6DDB"] },
+  { h: [62], c: ["#7C7BE3"] },
+  { h: [40, 34], c: ["#55B76F", "#4A49BC"] },
+  { h: [24], c: ["#C9C8F5"] },
+  { h: [70], c: ["#4A49BC"] },
+  { h: [36, 26], c: ["#6E6DDB", "#C9C8F5"] },
+  { h: [52], c: ["#8F8EE8"] },
+  { h: [30, 40], c: ["#4A49BC", "#7C7BE3"] },
+  { h: [64], c: ["#6E6DDB"] },
+  { h: [34], c: ["#55B76F"] },
+  { h: [48, 24], c: ["#8F8EE8", "#4A49BC"] },
+  { h: [58], c: ["#7C7BE3"] },
+  { h: [28], c: ["#C9C8F5"] },
+  { h: [66], c: ["#4A49BC"] },
+  { h: [38, 30], c: ["#6E6DDB", "#8F8EE8"] },
+  { h: [46], c: ["#7C7BE3"] },
+  { h: [26, 34], c: ["#C9C8F5", "#4A49BC"] },
+];
+
+const rays =
+  "repeating-conic-gradient(from 270deg at 50% 100%, rgba(255,255,255,0.07) 0deg 4deg, transparent 4deg 12deg)";
 
 const AboutPanel = () => (
   <div className="relative overflow-hidden">
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0"
-      style={{ backgroundImage: `url("data:image/svg+xml,${doodle}")`, backgroundSize: "180px 180px" }}
-    />
-    <Container className="relative grid grid-cols-3 gap-14 pt-4 pb-12 text-white">
+    <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: rays }} />
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end">
+      {skyline.map((col, i) => (
+        <div key={i} className="flex flex-1 flex-col justify-end">
+          {col.h.map((h, j) => (
+            <div key={j} style={{ height: h, backgroundColor: col.c[j] }} />
+          ))}
+        </div>
+      ))}
+    </div>
+    <Container className="relative grid grid-cols-3 gap-14 pt-4 pb-28 text-white">
       <div>
         <p className="text-[15px] font-medium">About Us</p>
         <ul className="mt-5 space-y-5">
