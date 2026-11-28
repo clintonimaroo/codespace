@@ -30,11 +30,11 @@ const rays = Array.from({ length: 8 }, (_, i) => {
 });
 
 const Header = () => (
-  <section className="relative overflow-hidden border-b border-[#EEEEF3] bg-[#FAFAFC]">
+  <section className="relative overflow-hidden border-b border-[#EEEEF3] bg-white">
     <svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" className="absolute inset-0 size-full" aria-hidden>
-      {rays.map((p, i) => <polygon key={i} points={p} fill="#F1F1F5" />)}
+      {rays.map((p, i) => <polygon key={i} points={p} fill="#F5F5F8" />)}
     </svg>
-    <Container className="relative grid items-center gap-12 py-16 md:grid-cols-2 md:py-20">
+    <Container className="relative grid items-center gap-12 py-24 md:grid-cols-2 md:py-32">
       <div>
         <p className="text-[14px] font-medium text-[#5B5AD1]">Media</p>
         <h1 className="mt-3 max-w-[500px] text-[32px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0C0C21] md:text-[38px]">Where Code Space has been featured, and how to write about us.</h1>
