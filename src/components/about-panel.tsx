@@ -9,7 +9,7 @@ export const aboutItems = [
   { name: "About Code Space", desc: "Who we are and why we started", href: "/about-us", kind: "people" as NoteKind },
   { name: "Initiatives", desc: "Hackathons, events and programmes", href: "/events", kind: "rocket" as NoteKind },
   { name: "Our Team", desc: "The people building Code Space", href: "/team", kind: "team" as NoteKind },
-  { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", kind: "shapes" as NoteKind },
+  { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", kind: "palette" as NoteKind },
 ];
 
 export const mediaItems = [

@@ -70,7 +70,7 @@ const mix = (hex: string, to: string, t: number) => {
   return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("");
 };
 
-const icons: Record<BlogDoc["category"], NoteKind> = { community: "people", events: "megaphone", people: "rocket", tech: "shapes" };
+const icons: Record<BlogDoc["category"], NoteKind> = { community: "people", events: "megaphone", people: "rocket", tech: "lightbulb" };
 
 export const Canvas = ({ seed, words, children, className = "" }: { seed: string; words: string[]; children: React.ReactNode; className?: string }) => {
   const c = frameColor(seed);
