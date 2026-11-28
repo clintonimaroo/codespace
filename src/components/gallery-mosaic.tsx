@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Pause, Play } from "lucide-react";
 
 export type MosaicItem = {
   src: string;
@@ -13,6 +14,7 @@ export type MosaicItem = {
   alt: string;
   label?: string;
   href?: string;
+  slides?: string[];
 };
 
 const GAP = 6;
@@ -46,17 +48,53 @@ const buildRows = (items: MosaicItem[], width: number, target: number) => {
   return rows;
 };
 
-const Tile = ({ item, height }: { item: MosaicItem; height: number }) => {
+const Slides = ({ item, index }: { item: MosaicItem; index: number }) => {
+  const slides = item.slides ?? [item.src];
+  const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % slides.length), i === 0 ? 2600 + (index % 4) * 700 : 2600);
+    return () => clearTimeout(t);
+  }, [playing, i, slides.length, index]);
+  return (
+    <>
+      {slides.map((src, n) => (
+        <Image
+          key={src}
+          src={src}
+          alt={item.alt}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className={cn("object-cover transition-opacity duration-1000", n === i ? "opacity-100" : "opacity-0")}
+        />
+      ))}
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          setPlaying((p) => !p);
+        }}
+        aria-label={playing ? "Pause" : "Play"}
+        className="absolute right-3 bottom-3 z-10 inline-flex size-8 items-center justify-center rounded-full bg-white/80 text-[#0C0C21] backdrop-blur-sm"
+      >
+        {playing ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
+      </button>
+    </>
+  );
+};
+
+const Tile = ({ item, height, index }: { item: MosaicItem; height: number; index: number }) => {
   const w = (item.width / item.height) * height;
   const body = (
     <>
-      <Image
-        src={item.src}
-        alt={item.alt}
-        fill
-        sizes={`${Math.ceil(w)}px`}
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-      />
+      {item.slides ? (
+        <Slides item={item} index={index} />
+      ) : (
+        <Image src={item.src} alt={item.alt} fill sizes={`${Math.ceil(w)}px`} className="object-cover" />
+      )}
       {item.label && (
         <span className="absolute left-3 bottom-3 inline-flex h-7 items-center rounded-full bg-white/90 px-3 text-[12px] font-medium text-[#0C0C21] opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
           {item.label}
@@ -94,7 +132,7 @@ const GalleryMosaic = ({ items }: { items: MosaicItem[] }) => {
       {rows.map((r, i) => (
         <div key={i} className={cn("flex")} style={{ gap: GAP }}>
           {r.items.map((item, n) => (
-            <Tile key={`${item.src}-${n}`} item={item} height={r.height} />
+            <Tile key={`${item.src}-${n}`} item={item} height={r.height} index={i * 10 + n} />
           ))}
         </div>
       ))}

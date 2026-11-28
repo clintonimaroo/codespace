@@ -12,13 +12,24 @@ import configPromise from "@payload-config";
 
 export const revalidate = 60;
 
+const FTF = "https://photos.app.goo.gl/7rsrtg3xNwd5VFqw5";
+
 const highlights: MosaicItem[] = [
-  { src: "/images/letter/img-1.jpg", width: 2000, height: 1333, alt: "Code Space community" },
-  { src: "/images/isabella.jpg", width: 1523, height: 2000, alt: "Isabella at Fusion Tech Fest 2024" },
-  { src: "/images/gallery-hero-2.jpg", width: 1200, height: 800, alt: "Fusion Tech Fest 2024" },
-  { src: "/images/gallery-hero-1.jpg", width: 1200, height: 800, alt: "Fusion Tech Fest 2024" },
-  { src: "/images/letter/img-2.jpg", width: 2000, height: 1333, alt: "Code Space community" },
-  { src: "/images/letter/img-3.jpg", width: 2000, height: 1333, alt: "Code Space community" },
+  { src: "/images/highlights/ftf24-03.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-10.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF, slides: ["/images/highlights/ftf24-10.jpg", "/images/highlights/ftf24-11.jpg", "/images/highlights/ftf24-13.jpg", "/images/highlights/ftf24-37.jpg"] },
+  { src: "/images/highlights/ftf24-04.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-12.jpg", width: 1067, height: 1600, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF, slides: ["/images/highlights/ftf24-12.jpg", "/images/highlights/ftf24-38.jpg"] },
+  { src: "/images/highlights/ftf24-01.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-08.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF, slides: ["/images/highlights/ftf24-08.jpg", "/images/highlights/ftf24-19.jpg", "/images/highlights/ftf24-23.jpg", "/images/highlights/ftf24-32.jpg", "/images/highlights/ftf24-34.jpg"] },
+  { src: "/images/highlights/ftf24-18.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-17.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-16.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-35.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF, slides: ["/images/highlights/ftf24-35.jpg", "/images/highlights/ftf24-36.jpg"] },
+  { src: "/images/highlights/ftf24-27.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-02.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-30.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-24.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
+  { src: "/images/highlights/ftf24-26.jpg", width: 1600, height: 1067, alt: "Fusion Tech Fest 2024", label: "Fusion Tech Fest 2024", href: FTF },
 ];
 
 type Media = { url?: string; width?: number; height?: number; alt?: string };
