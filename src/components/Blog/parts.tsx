@@ -72,17 +72,6 @@ const mix = (hex: string, to: string, t: number) => {
 
 const icons: Record<BlogDoc["category"], NoteKind> = { community: "people", events: "megaphone", people: "rocket", tech: "shapes" };
 
-const stop = new Set("the and for with from that this have were was our you your are all into over more than just about their there they them what when will been even here also very one its it's has had not but out who how can".split(" "));
-
-const keywords = (b: BlogDoc) => {
-  const seen = new Set<string>();
-  return `${b.title} ${b.excerpt || ""} ${(b.tags || []).join(" ")}`
-    .split(/[^A-Za-z0-9']+/)
-    .filter((w) => w.length > 3 && !stop.has(w.toLowerCase()) && !/^\d+$/.test(w))
-    .filter((w) => !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase()))
-    .slice(0, 14);
-};
-
 export const Canvas = ({ seed, words, children, className = "" }: { seed: string; words: string[]; children: React.ReactNode; className?: string }) => {
   const c = frameColor(seed);
   return (
@@ -98,7 +87,7 @@ export const Canvas = ({ seed, words, children, className = "" }: { seed: string
 };
 
 export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: React.ReactNode; className?: string }) => (
-  <Canvas seed={b.id} words={keywords(b)} className={className}>{children}</Canvas>
+  <Canvas seed={b.id} words={[]} className={className}>{children}</Canvas>
 );
 
 export const CanvasNote = ({ seed, kind, size = 120 }: { seed: string; kind: NoteKind; size?: number }) => {

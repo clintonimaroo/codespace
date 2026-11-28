@@ -42,7 +42,7 @@ export default async function MediaPage() {
 
         {lead && (
           <a href={lead.url} target="_blank" rel="noopener noreferrer" className="group block">
-            <Canvas seed={lead.id} words={lead.title.split(/[^A-Za-z0-9]+/).filter((w) => w.length > 3).slice(0, 12)} className="px-6 py-10 md:px-16 md:py-16">
+            <Canvas seed={lead.id} words={[]} className="px-6 py-10 md:px-16 md:py-16">
               <div className="relative mx-auto max-w-[820px] rotate-[-2deg]">
                 <Pic src={lead.coverImage?.url} alt={lead.coverImage?.alt || lead.title} className="aspect-[16/9] rounded-[6px] ring-2 ring-white/80" sizes="900px" priority />
               </div>

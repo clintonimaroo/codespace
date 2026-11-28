@@ -24,7 +24,7 @@ export default async function BlogPage(props: Props) {
   const lead = currentPage === 1 ? docs.find((b) => b.isFeatured) || docs[0] : undefined;
   const rest = docs.filter((b) => b.id !== lead?.id);
   const side = lead ? rest.slice(0, 2) : [];
-  const grid = lead ? rest.slice(2) : rest;
+  const grid = docs;
   const href = (p: number) => `/blog?${new URLSearchParams({ ...(category ? { category } : {}), ...(p > 1 ? { page: String(p) } : {}) })}`;
 
   return (
