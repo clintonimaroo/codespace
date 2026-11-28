@@ -34,6 +34,7 @@ interface AnimatedValueProps {
 
 
 const display = Boldonse({ subsets: ["latin"], weight: "400" });
+
 const AnimatedValue = ({ value, suffix = "" }: AnimatedValueProps) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
@@ -104,14 +105,13 @@ const Home = () => {
   return (
     <>
       {/* Hero Section */}
-      <Container className="text-center flex flex-col container gap-5 pb-10 pt-24 md:pb-32 md:pt-44 content-center">
+      <Container className="text-center flex flex-col container gap-5 pb-10 pt-16 md:pb-32 md:pt-28 content-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           className="space-y-3 md:space-y-5 flex-col flex items-start text-left md:text-center md:justify-center w-full md:items-center"
         >
-          {/*
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,14 +121,14 @@ const Home = () => {
               <SpaceBadge>Read clinton&apos;s letter</SpaceBadge>
             </Link>
           </motion.div>
-          */}
           <motion.h1
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className={`${display.className} text-[24px] leading-[1.45] sm:text-[32px] lg:text-[44px] max-w-5xl`}
+            className={`${display.className} text-[34px] leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
           >
-            Connecting African Gen Zs for Growth, Impact, and Success.
+            <span className="md:block">Where Africa&apos;s Gen Z </span>
+            <span className="md:block">builds what&apos;s next.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -136,9 +136,9 @@ const Home = () => {
             transition={{ delay: 0.4 }}
             className="text-base sm:text-lg md:text-xl subtitle max-w-2xl"
           >
-            We unite Gen Zs in tech across Africa, creating a vibrant community
-            where you can thrive with like-minded peers, share insights, and
-            gain support to grow, build, and accelerate your career.
+            We are backing Africa&apos;s young builders from their first line
+            of code. Putting developers, designers and founders in the same
+            room and giving them a real shot at what&apos;s next.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
