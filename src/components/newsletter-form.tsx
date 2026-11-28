@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 
 export default function NewsletterForm({ isDark }: { isDark: boolean }) {
   const inputClass = isDark
-    ? "w-full p-3 bg-gray-800 text-white outline-none rounded-lg"
-    : "w-full p-3 bg-gray-100 text-black outline-none rounded-lg";
+    ? "w-full p-3 bg-gray-800 text-white outline-none"
+    : "w-full p-3 bg-gray-100 text-black outline-none";
 
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
@@ -73,7 +73,7 @@ export default function NewsletterForm({ isDark }: { isDark: boolean }) {
           <Button
             type="submit"
             disabled={status === "loading"}
-            className="w-full bg-primary hover:bg-primary/90 text-white h-12 rounded-lg"
+            className="h-12 w-full rounded-none bg-[#5B5AD1] text-[13px] font-medium uppercase tracking-[0.3px] text-white hover:bg-[#5B5AD1]"
           >
             {status === "loading" ? "Subscribing..." : "Subscribe"}
           </Button>
