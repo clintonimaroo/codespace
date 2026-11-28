@@ -70,7 +70,7 @@ const Footer = ({ variant = "light" }: FooterProps) => {
           <NewsletterForm isDark={isDark} />
         </div>
         <div
-          className={`col-span-2 md:col-span-7 py-5 border-t ${isDark && "border-[#222235]"}`}
+          className={`col-span-2 md:col-span-7 mt-8 md:mt-14 py-5 border-t ${isDark && "border-[#222235]"}`}
         >
           <p className={`text-center ${textColor} font-normal text-sm`}>
             Copyright © {new Date().getFullYear()} Code Space | All rights
