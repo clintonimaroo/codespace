@@ -1,7 +1,7 @@
 // Created by Clinton Imaro on 27th November 2026.
 import React from "react";
 
-const INK = "#FFFFFF";
+const INK = "#1E1B4B";
 
 export type NoteKind = "people" | "rocket" | "megaphone" | "shapes";
 
@@ -71,8 +71,8 @@ const NoteIcon = ({ kind, index, size = 58 }: { kind: NoteKind; index: number; s
       <path d={shape} fill="#C9C8F5" />
       <path d={shape} fill={`url(#${id})`} />
       <g transform="translate(14 17) scale(0.78)"><Sketch k={kind} /></g>
-      <rect x="-4" y="1" width="26" height="9" fill="#E8FBF1" opacity="0.9" transform="rotate(-38 9 5)" />
-      <rect x="58" y="1" width="26" height="9" fill="#E8FBF1" opacity="0.9" transform="rotate(38 71 5)" />
+      <rect x="-4" y="1" width="26" height="9" fill="#C9C8F5" opacity="0.9" transform="rotate(-38 9 5)" />
+      <rect x="58" y="1" width="26" height="9" fill="#C9C8F5" opacity="0.9" transform="rotate(38 71 5)" />
     </svg>
   );
 };
