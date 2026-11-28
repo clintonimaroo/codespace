@@ -5,6 +5,7 @@ import NavBar from "@/components/nav-bar";
 import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smoothscroll";
 import ScrollToTop from "@/components/scroll-to-top";
+import EdgeBlur from "@/components/edge-blur";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
@@ -246,6 +247,7 @@ export default function RootLayout({
         <ScrollToTop />
         {children}
         <Footer />
+        <EdgeBlur />
         <Analytics />
         <SpeedInsights />
       </body>
