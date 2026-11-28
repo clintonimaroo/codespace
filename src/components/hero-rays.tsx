@@ -4,8 +4,8 @@ const H = 700;
 
 const rays = (() => {
   const cx = W / 2;
-  const cy = H + 30;
-  const n = 18;
+  const cy = H + 90;
+  const n = 16;
   const a0 = 0.02;
   const a1 = Math.PI - 0.02;
   const step = (a1 - a0) / n;
@@ -16,7 +16,7 @@ const rays = (() => {
     const w = step * 0.5;
     const d = step * 0.22 * (i % 2 ? 1 : -1);
     const rm = 420 + (i % 3) * 170;
-    return `M${pt(0, t)} L${pt(rm, t)} L${pt(rm, t + d)} L${pt(R, t + d)} L${pt(R, t + d + w)} L${pt(rm, t + d + w)} L${pt(rm, t + w)} L${pt(0, t + w)}Z`;
+    return `M${pt(200, t)} L${pt(rm, t)} L${pt(rm, t + d)} L${pt(R, t + d)} L${pt(R, t + d + w)} L${pt(rm, t + d + w)} L${pt(rm, t + w)} L${pt(200, t + w)}Z`;
   });
 })();
 
@@ -28,6 +28,7 @@ export default function HeroRays() {
           <path key={i} d={d} fill="#F3F3F7" />
         ))}
       </svg>
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white via-white/70 to-transparent" />
     </div>
   );
 }
