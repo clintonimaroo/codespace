@@ -197,7 +197,7 @@ export default async function BlogPage(props: Props) {
                 </>
               )}
             </aside>
-            <div className="order-1 max-w-[720px] lg:order-2 lg:pl-8">
+            <div className="order-1 max-w-[840px] lg:order-2 lg:pl-8">
               {blog.excerpt && <p className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0C0C21] md:text-[28px]">{blog.excerpt}</p>}
               <div className="mt-10 text-[17px] leading-[1.7] text-[#2B2F3A]"><LexicalRenderer content={blog.content} /></div>
             </div>
