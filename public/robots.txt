@@ -1,10 +1,7 @@
-# Allow all crawlers
 User-agent: *
 Allow: /
-
-# Sitemap location
-Sitemap: https://www.codespaces.org/sitemap.xml
-
-# Disallow admin and api routes
 Disallow: /admin/
-Disallow: /api/ 
+Disallow: /api/
+Disallow: /embed/
+
+Sitemap: https://codespaces.org/sitemap.xml

@@ -1,3 +1,5 @@
+import { pageMeta } from "@/lib/site";
+import type { Metadata } from "next";
 import { Logo } from "@/components/brand";
 import BrandsSection from "@/components/brands-section";
 import JoinSection from "@/components/join-section";
@@ -8,6 +10,8 @@ import Container from "@/components/container";
 import MessageForm from "@/components/message-form";
 import FAQSection from "@/components/faq-section";
 
+export const metadata: Metadata = pageMeta("/contact-us", "Contact Us", "Get in touch with Code Space about partnerships, sponsorships, media and community questions.");
+
 const ContactUs = () => {
   return (
     <>
@@ -17,7 +21,7 @@ const ContactUs = () => {
           <Logo className="scale-75" />
           <SpaceBadge>CONTACT CODE SPACE</SpaceBadge>
           <h1 className="font-medium text-3xl md:text-5xl leading-snug">
-            Let&apos;s Stay Connected!
+            <span className="sr-only">Contact Code Space: </span>Let&apos;s Stay Connected!
           </h1>
           <p className="text-lg md:text-xl subtitle">
             Code Space is home to all Gen Z tech talents, and we&apos;d love to

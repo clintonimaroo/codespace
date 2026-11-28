@@ -1,8 +1,12 @@
+import { pageMeta } from "@/lib/site";
+import type { Metadata } from "next";
 import Link from "next/link";
 import BrandsSection from "@/components/brands-section";
 import Container from "@/components/container";
 import { BlogsAPIResponse } from "@/types";
 import { Card, Frame, FrameNote, Hero, Pic, Tags, authors, categories, date } from "@/components/Blog/parts";
+
+export const metadata: Metadata = pageMeta("/blog", "Blog", "Stories, guides and updates from Code Space, the Gen Z tech community in Africa.");
 
 async function getBlogs(page: number, limit: number, category?: string): Promise<BlogsAPIResponse> {
   const params = new URLSearchParams({ page: String(page), limit: String(limit), sort: "-createdAt" });

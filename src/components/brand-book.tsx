@@ -273,7 +273,7 @@ const BrandBook = () => {
       <div className="w-full max-w-[1400px] mx-auto px-7 sm:px-14 lg:px-16 pt-32 pb-24">
         <div className="flex flex-col items-center text-center">
               <SpaceBadge>Code Space brand guidelines</SpaceBadge>
-              <h1 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-medium leading-snug">Design assets and guidelines</h1>
+              <h1 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-medium leading-snug"><span className="sr-only">Code Space brand guidelines: </span>Design assets and guidelines</h1>
               <p className="mt-3 max-w-xl text-lg subtitle">Everything you need to use the Code Space name, logo and colours the right way.</p>
               <button onClick={downloadKit} className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-[#5B5AD1] px-6 text-[14px] font-medium text-white">
                 <Download size={16} />

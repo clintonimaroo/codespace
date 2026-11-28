@@ -68,11 +68,9 @@ const graphikSans = localFont({
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL(
-        process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org"
-    ),
+    metadataBase: new URL("https://codespaces.org"),
     title: {
-        default: "Code Space - Africa's Premier Gen Z Tech Community & Innovation Hub",
+        default: "Code Space | Gen Z Tech Community in Africa",
         template: "%s | Code Space",
     },
     description:

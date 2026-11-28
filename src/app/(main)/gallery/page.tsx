@@ -1,4 +1,6 @@
-// Clinton Imaro was here on 27th November 2026.
+// Clinton Imaro was here on 28th November 2026.
+import { pageMeta } from "@/lib/site";
+import type { Metadata } from "next";
 import BrandsSection from "@/components/brands-section";
 import JoinSection from "@/components/join-section";
 import SpaceBadge from "@/components/space-badge";
@@ -9,6 +11,8 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
+
+export const metadata: Metadata = pageMeta("/gallery", "Gallery", "Photos from Code Space hackathons, Fusion Tech Fest and community events across Africa.");
 
 export const revalidate = 60;
 
@@ -77,7 +81,7 @@ export default async function GalleryPage() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="space-y-4">
             <SpaceBadge>Our gallery</SpaceBadge>
-            <h1 className="font-medium text-3xl md:text-5xl leading-tight">Who can you spot here?</h1>
+            <h1 className="font-medium text-3xl md:text-5xl leading-tight"><span className="sr-only">Code Space gallery: </span>Who can you spot here?</h1>
           </div>
           <p className="max-w-md text-lg subtitle">
             Events end, but the memories, connections and friendships you built live on. Find your event and relive it.

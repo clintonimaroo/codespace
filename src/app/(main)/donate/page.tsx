@@ -1,3 +1,5 @@
+import { pageMeta } from "@/lib/site";
+import type { Metadata } from "next";
 import BrandsSection from "@/components/brands-section";
 
 import { HeroImageCards } from "@/components/image-cards";
@@ -9,6 +11,8 @@ import Container from "@/components/container";
 
 import React from "react";
 
+export const metadata: Metadata = pageMeta("/donate", "Donate", "Support Code Space. Your donation funds data, training, mentorship and laptops for young builders across Africa.");
+
 const Donate = () => {
   return (
     <>
@@ -18,6 +22,7 @@ const Donate = () => {
             <div className="size-1.5 rounded-full bg-primary" />
             DONATE
           </Badge>
+          <h1 className="sr-only">Donate to Code Space</h1>
           <p className="text-lg md:text-xl text-gray-800  leading-normal">
             A lack of resources should never stand in the way of reaching
             one&apos;s full potential. But for many tech talents, it does. When

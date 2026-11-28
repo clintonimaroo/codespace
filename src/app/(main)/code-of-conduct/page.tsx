@@ -1,13 +1,11 @@
 // Created by Clinton Imaro on 28th November 2026.
+import { pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import Container from "@/components/container";
 import InkPhoto from "@/components/ink-photo";
 import { sections, S } from "@/components/code-of-conduct-content";
 
-export const metadata: Metadata = {
-  title: "Code of Conduct",
-  description: "How we keep every Code Space space safe, welcoming and respectful, online and in person.",
-};
+export const metadata: Metadata = pageMeta("/code-of-conduct", "Code of Conduct", "How we keep every Code Space space safe, welcoming and respectful, online and in person.");
 
 const body = "text-[15px] leading-[1.7] text-[#4B5266]";
 const nn = (i: number) => String(i + 1).padStart(2, "0");

@@ -1,3 +1,5 @@
+import { pageMeta } from "@/lib/site";
+import type { Metadata } from "next";
 import { Logo } from "@/components/brand";
 import BrandsSection from "@/components/brands-section";
 import JoinSection from "@/components/join-section";
@@ -16,6 +18,8 @@ import {
   type UpcomingEvents,
 } from "@/types";
 import Script from "next/script";
+
+export const metadata: Metadata = pageMeta("/events", "Events and Hackathons", "Hackathons, conferences and virtual events by Code Space, the Gen Z tech community in Africa. See what's coming up and catch up on past events.");
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -143,7 +147,7 @@ export default async function Events() {
           <Logo className="scale-75" />
           <SpaceBadge>CODE SPACE EVENTS</SpaceBadge>
           <h1 className="font-medium text-3xl md:text-5xl leading-snug">
-            We Are Always Cooking Something New!
+            <span className="sr-only">Code Space events: </span>We Are Always Cooking Something New!
           </h1>
           <p className="text-xl subtitle font-normal">
             When we host tech events, they inspire and transform careers. Save
@@ -155,7 +159,7 @@ export default async function Events() {
       {/* what we do */}
       <Container className="container space-y-2 py-20">
         <SpaceBadge>UPCOMING</SpaceBadge>
-        <h1 className="font-normal text-2xl leading-normal">Upcoming Events</h1>
+        <h2 className="font-normal text-2xl leading-normal">Upcoming Events</h2>
         <p className="text-xl subtitle sm:w-1/2">
           Join us for our upcoming events at Code Space, where you can connect,
           learn, and elevate your tech journey!
@@ -173,7 +177,7 @@ export default async function Events() {
 
       <Container className="container space-y-2">
         <SpaceBadge>PAST</SpaceBadge>
-        <h1 className="font-normal text-2xl leading-normal">Past Events</h1>
+        <h2 className="font-normal text-2xl leading-normal">Past Events</h2>
         <p className="text-xl subtitle sm:w-4/6">
           Relive the excitement of our past events and explore the
           thought-provoking moments that inspired innovation and growth. You

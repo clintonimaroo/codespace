@@ -1,4 +1,5 @@
 // Created by Clinton Imaro on 28th November 2026.
+import { pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import BrandsSection from "@/components/brands-section";
 import Container from "@/components/container";
@@ -9,10 +10,7 @@ import { Press } from "@/types";
 import { formatDate } from "@/lib/utils";
 import { Pic, hand, mono } from "@/components/Blog/parts";
 
-export const metadata: Metadata = {
-  title: "Media",
-  description: "Catch up on what people are saying about Code Space.",
-};
+export const metadata: Metadata = pageMeta("/media", "Media", "Press coverage and media resources for Code Space, the Gen Z tech community in Africa.");
 
 const email = "hello@codespaces.org";
 

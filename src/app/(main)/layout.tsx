@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL, SOCIALS } from "@/lib/site";
 import NavBar from "@/components/nav-bar";
 import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smoothscroll";
@@ -72,38 +73,15 @@ const graphikSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Code Space - Africa's Premier Gen Z Tech Community & Innovation Hub",
+    default: "Code Space | Gen Z Tech Community in Africa",
     template: "%s | Code Space",
   },
   description:
-    "Code Space is Africa's leading Gen Z tech community, empowering young tech talents through mentorship, events, and networking. Join our vibrant ecosystem of innovators, developers, and tech enthusiasts to accelerate your tech career and shape Africa's digital future.",
-  keywords: [
-    "Code Space",
-    "Tech Community Africa",
-    "Gen Z Tech",
-    "African Tech Community",
-    "Tech Events Africa",
-    "Tech Mentorship",
-    "Tech Network Nigeria",
-    "Tech Education Africa",
-    "African Tech Ecosystem",
-    "Tech Innovation Hub",
-    "Tech Talent Africa",
-    "African Tech Events",
-    "Tech Community Lagos",
-    "African Tech Network",
-    "Tech Skills Development",
-    "African Tech Mentorship",
-    "Tech Career Africa",
-    "African Tech Resources",
-    "Tech Community Development",
-    "African Tech Innovation"
-  ],
-  authors: [{ name: "Code Space", url: "https://www.codespaces.org" }],
+    "Code Space is a nonprofit community backing Africa's young developers, designers and founders with hackathons, mentorship and events, from their first line of code.",
+  applicationName: "Code Space",
+  authors: [{ name: "Code Space", url: SITE_URL }],
   creator: "Code Space",
   publisher: "Code Space",
   formatDetection: {
@@ -114,28 +92,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org",
-    title: "Code Space - Africa's Premier Gen Z Tech Community & Innovation Hub",
-    description:
-      "Code Space is Africa's leading Gen Z tech community, empowering young tech talents through mentorship, events, and networking. Join our vibrant ecosystem of innovators, developers, and tech enthusiasts.",
+    url: SITE_URL,
     siteName: "Code Space",
-    images: [
-      {
-        url: `${process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org"}/images/icon.png`,
-        width: 1200,
-        height: 630,
-        alt: "Code Space - Africa's Premier Gen Z Tech Community",
-      },
-    ],
+    title: "Code Space | Gen Z Tech Community in Africa",
+    description:
+      "A nonprofit community backing Africa's young developers, designers and founders with hackathons, mentorship and events.",
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Code Space, the Gen Z tech community in Africa" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Code Space - Africa's Premier Gen Z Tech Community & Innovation Hub",
-    description:
-      "Code Space is Africa's leading Gen Z tech community, empowering young tech talents through mentorship, events, and networking. Join our vibrant ecosystem of innovators, developers, and tech enthusiasts.",
-    images: [`${process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org"}/images/icon.png`],
-    creator: "@codespace",
     site: "@CodeSpaceHQ",
+    creator: "@CodeSpaceHQ",
+    title: "Code Space | Gen Z Tech Community in Africa",
+    description:
+      "A nonprofit community backing Africa's young developers, designers and founders with hackathons, mentorship and events.",
+    images: ["/images/og.jpg"],
   },
   robots: {
     index: true,
@@ -148,16 +119,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "YOUR_VERIFICATION_CODE",
-    yandex: "YOUR_YANDEX_CODE",
-    other: {
-      bing: "YOUR_BING_CODE"
-    }
-  },
-  alternates: {
-    canonical: process.env.NEXT_PUBLIC_APP_URL,
-  },
 };
 
 export default function RootLayout({
@@ -167,69 +128,35 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Code Space",
-    description:
-      "Africa's leading Gen Z tech community, empowering young tech talents through mentorship, events, and networking.",
-    url: process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org",
-    logo: `${process.env.NEXT_PUBLIC_APP_URL}/images/logo.png`,
-    foundingDate: "2021",
-    founders: [
+    "@graph": [
       {
-        "@type": "Person",
-        name: "Clinton Imaro",
+        "@type": "NGO",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Code Space",
+        alternateName: ["Code Space Africa", "CodeSpace"],
+        url: SITE_URL,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/images/icon.png`, width: 280, height: 280 },
+        image: `${SITE_URL}/images/og.jpg`,
+        description:
+          "Code Space is a nonprofit Gen Z tech community backing young developers, designers and founders across Africa with hackathons, mentorship and events.",
+        foundingDate: "2021",
+        founder: { "@type": "Person", name: "Clinton Imaro" },
+        email: "hello@codespaces.org",
+        address: { "@type": "PostalAddress", addressLocality: "Abuja", addressCountry: "NG" },
+        areaServed: { "@type": "Place", name: "Africa" },
+        sameAs: SOCIALS,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: "Code Space",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
       },
     ],
-    sameAs: [
-      "https://x.com/CodeSpaceHQ",
-      "https://www.linkedin.com/company/codespacehq",
-      "https://instagram.com/codesspace",
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "Nigeria",
-      addressLocality: "Lagos",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      email: "hello@codespaces.org",
-    },
-    knowsAbout: [
-      "African Tech Community",
-      "Tech Innovation Hub",
-      "Software Development",
-      "Tech Events Africa",
-      "Tech Education",
-      "Gen Z Tech Community",
-      "African Tech Ecosystem",
-      "Tech Mentorship",
-      "Tech Career Development",
-      "African Tech Network",
-      "Tech Skills Development",
-      "Tech Innovation",
-      "African Tech Resources",
-      "Tech Community Building",
-      "Digital Skills Training",
-    ],
-    areaServed: {
-      "@type": "Continent",
-      name: "Africa"
-    },
-    audience: {
-      "@type": "Audience",
-      audienceType: "Generation Z Tech Enthusiasts"
-    },
-    offers: {
-      "@type": "Offer",
-      category: [
-        "Tech Community",
-        "Tech Education",
-        "Tech Events",
-        "Mentorship"
-      ]
-    }
   };
+
 
   return (
     <html lang="en">

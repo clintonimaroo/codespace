@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
     title: "Clinton's Vision for Code Space in 2025 - A Letter to the African Tech Community",
     description: "Discover Clinton Imaro's inspiring vision for Code Space in 2025. Read about our journey, impact on African tech talent, and ambitious plans to revolutionize the Gen Z tech community landscape in Africa.",
+    alternates: { canonical: "https://codespaces.org/letter" },
     keywords: [
         "Clinton Imaro",
         "Code Space Vision",

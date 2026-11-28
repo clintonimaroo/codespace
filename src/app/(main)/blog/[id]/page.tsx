@@ -6,6 +6,8 @@ import { BlogDoc } from "@/types";
 import { LexicalRenderer } from "@/components/lexical-renderer";
 import { Metadata, ResolvingMetadata } from "next";
 import Script from "next/script";
+import { notFound } from "next/navigation";
+import { SITE_URL } from "@/lib/site";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -20,15 +22,10 @@ export async function generateMetadata(
   const params = await props.params;
   const blog = await getBlog(params.id);
 
-  if (!blog) {
-    return {
-      title: "Blog Not Found | Code Space",
-      description: "The requested blog post could not be found on Code Space's blog.",
-    };
-  }
+  if (!blog) notFound();
 
   const previousImages = (await parent).openGraph?.images || [];
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org";
+  const baseUrl = SITE_URL;
 
   // Generate keywords based on blog content
   const keywords = [
@@ -72,7 +69,7 @@ export async function generateMetadata(
           ? blog.featuredImage.url
           : `${baseUrl}${blog.featuredImage?.url}`
       ].filter(Boolean),
-      creator: "@codespace",
+      creator: "@CodeSpaceHQ",
       site: "@CodeSpaceHQ",
     },
     alternates: {
@@ -87,32 +84,22 @@ async function getOthers(id: string): Promise<BlogDoc[]> {
   return (data.docs || []).slice(0, 3);
 }
 
-async function getBlog(id: string): Promise<BlogDoc> {
-  const BASE_URL = process.env.BASE_URL;
-
-  const response = await fetch(`${BASE_URL}/api/blog/${id}`, {
-    cache: "no-store",
-    next: { revalidate: 0 },
-  });
+async function getBlog(id: string): Promise<BlogDoc | null> {
+  if (!id || id === "undefined") return null;
+  const response = await fetch(`${process.env.BASE_URL}/api/blog/${id}`, { cache: "no-store" });
+  if (!response.ok) return null;
   const data = await response.json();
-
-  return data;
+  return data?.id ? data : null;
 }
 
 export default async function BlogPage(props: Props) {
   const params = await props.params;
   const blog = await getBlog(params.id);
 
-  if (!blog) {
-    return (
-      <div className="h-screen flex flex-col items-center justify-center">
-        <p>Blog not found</p>
-      </div>
-    );
-  }
+  if (!blog) notFound();
 
   // Prepare sharing URLs
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.codespaces.org";
+  const baseUrl = SITE_URL;
   const currentUrl = `${baseUrl}/blog/${params.id}`;
   const encodedUrl = encodeURIComponent(currentUrl);
   const encodedTitle = encodeURIComponent(blog.title || "");

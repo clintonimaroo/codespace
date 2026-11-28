@@ -1,3 +1,5 @@
+import { pageMeta } from "@/lib/site";
+import type { Metadata } from "next";
 import GoalsCard from "@/components/goals-card";
 import {
   Accordion,
@@ -11,12 +13,15 @@ import { values, WhatWeDo, why_us } from "@/data";
 import { ArrowRightIcon } from "lucide-react";
 import Container from "@/components/container";
 
+export const metadata: Metadata = pageMeta("/about-us", "About Us", "Code Space is a nonprofit Gen Z tech community founded in 2021 in Nigeria. Learn who we are, what we do and why we started.");
+
 const AboutUs = () => {
   return (
     <>
       <Container className="container flex space-x-20 py-5 md:py-20">
         <div className="space-y-3 flex-col flex justify-center max-w-[620px]">
           <span className="text-primary font-semibold">ABOUT US</span>
+          <h1 className="sr-only">About Code Space</h1>
 
           <p className="text-xl md:text-2xl text-gray-800 text-balance leading-normal">
             Code Space is a tech-driven community empowering Gen Z tech talents
@@ -59,9 +64,9 @@ const AboutUs = () => {
               <div className="size-1.5 rounded-full bg-primary" />
               VALUES
             </Badge>
-            <h1 className="font-medium text-2xl leading-normal sm:w-4/5 text-white ">
+            <h2 className="font-medium text-2xl leading-normal sm:w-4/5 text-white ">
               Our Values
-            </h1>
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {values.map((item) => (
                 <GoalsCard
@@ -86,9 +91,9 @@ const AboutUs = () => {
                   className="flex items-center justify-between w-full"
                   indicator={false}
                 >
-                  <h1 className="text-white text-2xl md:text-4xl font-light text-left">
+                  <h3 className="text-white text-2xl md:text-4xl font-light text-left">
                     {data.title}
-                  </h1>
+                  </h3>
                   <div className="size-11 rounded-full border-white border flex items-center justify-center">
                     <ArrowRightIcon className="text-white" size={14} />
                   </div>
