@@ -26,9 +26,7 @@ images: {
     ],
     minimumCacheTTL: 31536000,
 },
-experimental: {
-    reactCompiler: false,
-},
+reactCompiler: false,
 };
 
 export default withPayload(nextConfig);
