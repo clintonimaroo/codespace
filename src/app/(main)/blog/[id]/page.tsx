@@ -86,7 +86,7 @@ async function getOthers(id: string): Promise<BlogDoc[]> {
 
 async function getBlog(id: string): Promise<BlogDoc | null> {
   if (!id || id === "undefined") return null;
-  const response = await fetch(`${process.env.BASE_URL}/api/blog/${id}`, { cache: "no-store" });
+  const response = await fetch(`${process.env.BASE_URL}/api/blog/${id}`, { next: { revalidate: 60 } });
   if (!response.ok) return null;
   const data = await response.json();
   return data?.id ? data : null;

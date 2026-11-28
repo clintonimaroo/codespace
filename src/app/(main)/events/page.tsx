@@ -48,7 +48,7 @@ async function getPastEvents() {
   const BASE_URL = process.env.BASE_URL;
 
   const response = await fetch(`${BASE_URL}/api/past-events`, {
-    next: { revalidate: 0 },
+    next: { revalidate: 60 },
   });
   const data: PastEvents = await response.json();
 
@@ -59,7 +59,7 @@ async function getUpcomingEvents() {
   const BASE_URL = process.env.BASE_URL;
 
   const response = await fetch(`${BASE_URL}/api/upcoming-events`, {
-    next: { revalidate: 0 },
+    next: { revalidate: 60 },
   });
   const data: UpcomingEvents = await response.json();
 
