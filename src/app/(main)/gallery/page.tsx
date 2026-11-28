@@ -106,7 +106,7 @@ export default async function GalleryPage() {
                     <h2 className="text-xl md:text-2xl font-medium">{album.event}</h2>
                     {album.date && <p className="mt-1 text-[14px] text-[#0C0C21]/50">{formatDate(album.date)}</p>}
                   </div>
-                  <span className="inline-flex h-10 shrink-0 items-center gap-2 bg-[#5B5AD1] px-4 text-[13px] font-medium uppercase tracking-[0.3px] text-white">
+                  <span className="inline-flex h-10 shrink-0 items-center gap-2 bg-[#F7F7F7] px-4 text-[13px] font-medium uppercase tracking-[0.3px] text-[#0C0C21] transition-colors group-hover:bg-[#5B5AD1] group-hover:text-white">
                     View album
                     <ExternalLink size={14} />
                   </span>
