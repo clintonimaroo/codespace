@@ -27,7 +27,19 @@ const NavBar = () => {
   const wrapRef = React.useRef<HTMLDivElement>(null);
   const [headH, setHeadH] = React.useState(110);
   React.useLayoutEffect(() => {
-    if (aboutOpen && wrapRef.current) setHeadH(wrapRef.current.offsetHeight);
+    const measure = () => wrapRef.current && setHeadH(wrapRef.current.offsetHeight);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  React.useEffect(() => {
+    if (!aboutOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setAboutOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
   }, [aboutOpen]);
   const [isAnnouncementBannerVisible, setIsAnnouncementBannerVisible] =
     React.useState(true);
@@ -116,27 +128,25 @@ const NavBar = () => {
       {/* NavBar */}
       <div
         ref={wrapRef}
-        className={cn("relative z-40 transition-colors duration-200", aboutOpen && "bg-[#5B5AD1]")}
-        onMouseLeave={() => setAboutOpen(false)}
+        className={cn("relative z-40 transition-colors duration-300 ease-out", aboutOpen ? "bg-[#5B5AD1]" : "bg-transparent")}
       >
       <Container className="container relative z-10 flex items-center justify-between py-8 md:pb-8 md:pt-4">
-        <Link href={"/"}>
-          {aboutOpen ? (
-            <Image src={WordmarkWhite} alt="Code Space" className="h-[18px] w-auto" priority />
-          ) : (
+        <Link href={"/"} className="relative">
+          <span className={cn("block transition-opacity duration-300", aboutOpen ? "opacity-0" : "opacity-100")}>
             <LogoLarge />
-          )}
+          </span>
+          <Image src={WordmarkWhite} alt="Code Space" priority className={cn("absolute left-0 top-1/2 h-[18px] w-auto -translate-y-1/2 transition-opacity duration-300", aboutOpen ? "opacity-100" : "pointer-events-none opacity-0")} />
         </Link>
 
-        <ul className={cn("lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans", aboutOpen && "text-white")}>
+        <ul className={cn("lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans transition-colors duration-300", aboutOpen && "text-white")}>
           {links.map((link) =>
             link.href === "/about-us" ? (
-              <li key={link.name} onMouseEnter={() => setAboutOpen(true)}>
+              <li key={link.name}>
                 <button
                   onClick={() => setAboutOpen((o) => !o)}
                   aria-expanded={aboutOpen}
                   className={cn(
-                    "inline-flex items-center gap-1",
+                    "inline-flex items-center gap-1 transition-colors duration-300",
                     aboutOpen ? "text-white" : aboutItems.some((i) => i.href !== "/events" && pathname.startsWith(i.href)) ? "text-primary" : "hover:text-primary",
                   )}
                 >
@@ -147,7 +157,6 @@ const NavBar = () => {
             ) : (
               <li
                 key={link.name}
-                onMouseEnter={() => setAboutOpen(false)}
                 className={cn({
                   "text-primary": !aboutOpen && pathname.startsWith(link.href),
                 })}
@@ -159,7 +168,7 @@ const NavBar = () => {
             ),
           )}
         </ul>
-        <Button size={"sm"} className={cn("hidden lg:block", aboutOpen && "bg-white text-primary hover:bg-white/90")}>
+        <Button size={"sm"} className={cn("hidden lg:block transition-colors duration-300", aboutOpen && "bg-white text-primary hover:bg-white/90")}>
           <a
             href="https://forms.gle/hhuLVupnm2F1AGa96"
             target="_blank"
@@ -241,7 +250,7 @@ const NavBar = () => {
       </Container>
       <div
         className={cn(
-          "absolute inset-x-0 top-full hidden lg:block bg-[#5B5AD1] transition-all duration-200",
+          "absolute inset-x-0 top-full hidden lg:block bg-[#5B5AD1] transition-[opacity,visibility] duration-300 ease-out",
           aboutOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none",
         )}
       >
