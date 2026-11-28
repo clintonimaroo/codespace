@@ -2,12 +2,11 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-import { Download, Plus, Minus, X } from "lucide-react";
+import { Download, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import SpaceBadge from "@/components/space-badge";
 import { Logo as MarkSvg } from "@/components/brand";
 
 import Wordmark from "@/assets/images/wordmark.png";
@@ -18,31 +17,15 @@ import Mark from "@/assets/images/logo.png";
 import MarkWhite from "@/assets/images/logo-white.png";
 import MarkBlack from "@/assets/images/logo-black.png";
 
-const sections = [
-  { id: "introduction", label: "Introduction", items: [] as { id: string; label: string }[] },
-  {
-    id: "trademarks",
-    label: "Trademarks",
-    items: [
-      { id: "logo", label: "Logo" },
-      { id: "clear-space", label: "Clear space" },
-      { id: "co-branding", label: "Co-branding" },
-      { id: "misuse", label: "Misuse" },
-    ],
-  },
-  { id: "colour", label: "Colour", items: [] },
-  { id: "typography", label: "Typography", items: [] },
-  { id: "voice", label: "Voice", items: [] },
-  { id: "usage", label: "Usage", items: [] },
-];
+const art = { Wordmark, WordmarkWhite, WordmarkBlack, Wordtext, Mark, MarkWhite, MarkBlack };
 
 const kit = [
-  { img: Wordmark, name: "logo/code-space-logo.png" },
-  { img: WordmarkWhite, name: "logo/code-space-logo-white.png" },
-  { img: WordmarkBlack, name: "logo/code-space-logo-black.png" },
-  { img: Mark, name: "mark/code-space-mark.png" },
-  { img: MarkWhite, name: "mark/code-space-mark-white.png" },
-  { img: MarkBlack, name: "mark/code-space-mark-black.png" },
+  { img: Wordmark, name: "logo/code-space-logo.png", label: "Logo", tone: "Indigo", bg: "#F7F7F7" },
+  { img: WordmarkWhite, name: "logo/code-space-logo-white.png", label: "Logo", tone: "White", bg: "#5B5AD1" },
+  { img: WordmarkBlack, name: "logo/code-space-logo-black.png", label: "Logo", tone: "Black", bg: "#FFFFFF" },
+  { img: Mark, name: "mark/code-space-mark.png", label: "Mark", tone: "Indigo", bg: "#F7F7F7" },
+  { img: MarkWhite, name: "mark/code-space-mark-white.png", label: "Mark", tone: "White", bg: "#0C0C21" },
+  { img: MarkBlack, name: "mark/code-space-mark-black.png", label: "Mark", tone: "Black", bg: "#FFFFFF" },
 ];
 
 const downloadKit = async () => {
@@ -56,438 +39,321 @@ const downloadKit = async () => {
 
 const downloadOne = async (img: StaticImageData, name: string) => {
   const res = await fetch(img.src);
-  saveAs(await res.blob(), name);
+  saveAs(await res.blob(), name.split("/").pop() || name);
 };
 
 const Lockup = ({ white, black, className }: { white?: boolean; black?: boolean; className?: string }) => (
-  <Image
-    src={white ? WordmarkWhite : black ? WordmarkBlack : Wordmark}
-    alt="Code Space logo"
-    className={cn("h-[1.6em] w-auto text-[20px]", className)}
-  />
+  <Image src={white ? WordmarkWhite : black ? WordmarkBlack : Wordmark} alt="Code Space logo" className={cn("h-[1.6em] w-auto text-[20px]", className)} />
 );
 
-const Captions = ({ items }: { items: React.ReactNode[] }) => (
-  <div className="grid gap-4 sm:grid-cols-3 pt-5 text-[13px] leading-relaxed text-[#0C0C21]/55">
-    {items.map((t, i) => (
-      <p key={i}>{t}</p>
-    ))}
-  </div>
-);
-
-const Sheet = ({
-  id,
-  title,
-  intro,
-  children,
-  captions,
-}: {
-  id: string;
-  title: string;
-  intro?: string;
-  children: React.ReactNode;
-  captions?: React.ReactNode[];
-}) => (
-  <section id={id} className="scroll-mt-28">
-    <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-[#0C0C21]">{title}</h2>
-    {intro && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#0C0C21]/60">{intro}</p>}
-    <div className="mt-7">{children}</div>
-    {captions && <Captions items={captions} />}
-  </section>
-);
-
-const Tile = ({ className, children }: { className?: string; children: React.ReactNode }) => (
-  <div className={cn("relative rounded-xl bg-[#F7F7F7] overflow-hidden", className)}>{children}</div>
-);
-
-const DownloadChip = ({ onClick, dark }: { onClick: () => void; dark?: boolean }) => (
+const KitButton = ({ className, light }: { className?: string; light?: boolean }) => (
   <button
-    onClick={onClick}
+    onClick={downloadKit}
     className={cn(
-      "absolute right-3 bottom-3 inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium opacity-0 group-hover:opacity-100 transition-opacity",
-      dark ? "bg-white/15 text-white" : "bg-white text-[#0C0C21]"
+      "inline-flex h-12 items-center gap-2 rounded-none px-5 text-[13px] font-medium uppercase tracking-[0.3px]",
+      light ? "bg-white text-[#0C0C21]" : "bg-[#5B5AD1] text-white",
+      className
     )}
   >
-    <Download size={13} /> PNG
+    <Download size={16} />
+    Download brand kit
   </button>
 );
 
-const Guides = ({ children }: { children: React.ReactNode }) => (
-  <div className="relative h-full min-h-[220px] grid grid-cols-[44px_1fr_44px] grid-rows-[44px_1fr_44px] sm:grid-cols-[60px_1fr_60px] sm:grid-rows-[60px_1fr_60px]">
+const colours = [
+  { name: "Indigo", hex: "#5B5AD1", rgb: "91, 90, 209", ink: "#FFFFFF", role: "Primary. Logo, buttons, links" },
+  { name: "Ink", hex: "#0C0C21", rgb: "12, 12, 33", ink: "#FFFFFF", role: "Text and dark surfaces" },
+  { name: "Green", hex: "#55B76F", rgb: "85, 183, 111", ink: "#0C0C21", role: "Accents and success states" },
+  { name: "Cloud", hex: "#F7F7F7", rgb: "247, 247, 247", ink: "#0C0C21", role: "Backgrounds and panels" },
+];
+
+const intro =
+  "The Code Space identity in one place: our logo, colours, type and voice, and how to use them so everything we make looks like it came from the same place.";
+
+const logoRules = [
+  "Use the full logo on websites, decks, flyers and anything with room for both parts.",
+  "The mark alone is for avatars, favicons, stickers and app icons.",
+  "Always use the supplied files. Never retype the wordmark or redraw the mark.",
+];
+
+const spaceRules = [
+  "Keep a clear zone around the logo equal to half the height of the mark.",
+  "Nothing goes inside it: no text, edges or other logos.",
+  "Minimum size: 96px wide for the full logo on screen, 24px for the mark.",
+];
+
+const coRules = [
+  "Both logos sit at the same visual height with 1.5x clear space between them.",
+  "Code Space sits on the left when we host. The partner sits on the left when they do.",
+  "No merged shapes and no divider lines. Use the colourway that suits the background.",
+];
+
+const type = [
+  { role: "Primary", name: "Graphik", weights: "Light, Regular, Medium, Semibold, Bold", use: "Headlines, body copy, UI, captions and forms.", className: "font-sans" },
+  { role: "Display", name: "Duplicate Sans", weights: "Light, Regular, Medium, Bold, Heavy", use: "Big moments: section titles, numbers and event names.", className: "font-duplicateSans" },
+];
+
+const voice = [
+  { t: "Inclusive", d: "Write for a builder anywhere in Africa who is just getting started. No gatekeeping." },
+  { t: "Plain", d: "Skip the jargon. If a 17 year old wouldn't get it on first read, rewrite it." },
+  { t: "Motivating", d: "Every message should make someone want to build, apply or show up." },
+];
+
+const swap = { from: "Sign up for our program.", to: "Join a community where you can learn, grow and shape the future of tech." };
+
+const usage = [
+  { t: "General", d: "Don't use our name, logo or screenshots in a way that suggests we sponsor, endorse or partner with you unless we do. Your own brand should always be more prominent than ours." },
+  { t: "Advertising and merchandise", d: "Talk to us before putting our logo on websites, products, packaging or anything commercial." },
+  { t: "Education", d: "You're welcome to use our brand in teaching and articles, as long as it doesn't imply we're behind the work. No logos on book covers." },
+  { t: "Names and domains", d: "Don't use \"Code Space\" in your company, product or domain name, or combine our logo with yours. Our only official site is codespaces.org." },
+];
+
+const misuse: { label: string; node: React.ReactNode }[] = [
+  { label: "Don't write our name as one word", node: <span className="text-2xl font-semibold tracking-tight text-[#5B5AD1]">CodeSpace</span> },
+  {
+    label: "Don't change the lockup",
+    node: (
+      <div className="flex flex-col items-center gap-1.5">
+        <Image src={Mark} alt="" className="w-7 h-auto" />
+        <Image src={Wordtext} alt="" className="w-24 h-auto" />
+      </div>
+    ),
+  },
+  {
+    label: "Don't flip or reshape the mark",
+    node: (
+      <>
+        <Image src={Mark} alt="" className="w-10 h-auto -scale-x-100" />
+        <Image src={Mark} alt="" className="w-10 h-auto scale-x-[0.6]" />
+      </>
+    ),
+  },
+  { label: "Don't add shadows or effects", node: <Image src={Mark} alt="" className="w-11 h-auto [filter:drop-shadow(3px_4px_2px_rgba(0,0,0,0.4))]" /> },
+  { label: "Don't use colours outside our palette", node: <Image src={Mark} alt="" className="w-11 h-auto [filter:hue-rotate(150deg)_saturate(1.8)]" /> },
+  {
+    label: "Don't outline the logo",
+    node: (
+      <div className="w-11 h-11 [&_path]:fill-transparent [&_path]:stroke-[#5B5AD1] [&_path]:[stroke-width:1]">
+        <MarkSvg width="100%" height="100%" viewBox="0 0 70 70" />
+      </div>
+    ),
+  },
+  { label: "Don't rotate the logo", node: <Lockup className="text-[14px] -rotate-[10deg]" /> },
+  { label: "Don't stretch or squash it", node: <Lockup className="text-[14px] scale-x-[1.35] scale-y-75" /> },
+];
+
+const NoMark = ({ dark }: { dark?: boolean }) => (
+  <span className={cn("inline-flex size-6 items-center justify-center rounded-full text-white", dark ? "bg-[#E5484D]" : "bg-[#E5484D]")}>
+    <X size={13} strokeWidth={3} />
+  </span>
+);
+
+const Guides = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+  <div className={cn("relative h-full min-h-[220px] grid grid-cols-[52px_1fr_52px] grid-rows-[52px_1fr_52px]", className)}>
     {["1 / 1", "1 / 3", "3 / 1", "3 / 3"].map((a) => (
       <div key={a} className="bg-[#5B5AD1]/[0.08]" style={{ gridArea: a }} />
     ))}
-    <div className="pointer-events-none absolute inset-x-0 top-[44px] bottom-[44px] sm:top-[60px] sm:bottom-[60px] border-y border-dashed border-[#5B5AD1]/25" />
-    <div className="pointer-events-none absolute inset-y-0 left-[44px] right-[44px] sm:left-[60px] sm:right-[60px] border-x border-dashed border-[#5B5AD1]/25" />
-    <span className="absolute left-[52px] top-3 sm:left-[70px] text-[11px] text-[#5B5AD1]/70">0.5x</span>
+    <div className="pointer-events-none absolute inset-x-0 top-[52px] bottom-[52px] border-y border-dashed border-[#5B5AD1]/25" />
+    <div className="pointer-events-none absolute inset-y-0 left-[52px] right-[52px] border-x border-dashed border-[#5B5AD1]/25" />
     <div className="col-start-2 row-start-2 flex items-center justify-center">{children}</div>
   </div>
 );
 
-const Dont = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="relative rounded-xl bg-white px-6 pt-8 pb-5">
-    <span className="absolute right-4 top-4 inline-flex size-6 items-center justify-center rounded-full bg-[#E5484D] text-white">
-      <X size={13} strokeWidth={3} />
-    </span>
-    <div className="flex h-16 items-center justify-around gap-6">{children}</div>
-    <p className="mt-5 text-center text-[13px] text-[#0C0C21]/55">{label}</p>
+const Grab = ({ img, name, label = "Download logo", dark, className, children }: { img: StaticImageData; name: string; label?: string; dark?: boolean; className?: string; children: React.ReactNode }) => (
+  <div className={cn("group relative", className)}>
+    {children}
+    <button
+      onClick={() => downloadOne(img, name)}
+      className={cn(
+        "absolute right-5 bottom-4 inline-flex items-center gap-2 text-[14px] font-medium opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100",
+        dark ? "text-white" : "text-[#5B5AD1]"
+      )}
+    >
+      {label} <Download size={16} />
+    </button>
   </div>
 );
 
-const colours = [
-  { name: "Ink", hex: "#0C0C21", rgb: "12, 12, 33", text: "text-white", role: "Text and dark surfaces" },
-  { name: "Indigo", hex: "#5B5AD1", rgb: "91, 90, 209", text: "text-white", role: "Primary. Logo, buttons, links" },
-  { name: "Green", hex: "#55B76F", rgb: "85, 183, 111", text: "text-[#0C0C21]", role: "Accents and success states" },
-  { name: "Cloud", hex: "#F7F7F7", rgb: "247, 247, 247", text: "text-[#0C0C21]", role: "Backgrounds and panels" },
-];
+const PartnerMark = () => <Image src="/images/brands/paystack.png" alt="Paystack" width={180} height={40} className="h-7 sm:h-9 w-auto" />;
 
-const ColourStack = () => {
-  const render = (i: number): React.ReactNode => {
-    const c = colours[i];
-    return (
-      <div
-        className={cn("relative h-full w-full p-5 md:p-8", i > 0 && "rounded-tl-2xl md:rounded-tl-3xl", c.text)}
-        style={{ background: c.hex }}
-      >
-        <p className="text-base md:text-lg font-semibold">{c.name}</p>
-        <p className="mt-1 text-xs md:text-sm opacity-70">HEX {c.hex}</p>
-        <p className="text-xs md:text-sm opacity-70">RGB {c.rgb}</p>
-        <p className="mt-2 hidden sm:block text-xs md:text-sm opacity-70">{c.role}</p>
-        {i < colours.length - 1 && (
-          <div className="absolute top-32 left-10 md:top-40 md:left-40 right-0 bottom-0">{render(i + 1)}</div>
-        )}
+const Times = () => <span className="text-[22px] font-light leading-none text-[#0B0B26]/50">×</span>;
+
+const cell = "border border-dashed border-[#5B5AD1]/25 -ml-px -mt-px";
+const tag = "absolute left-2 top-1.5 text-[12px] font-medium text-[#5B5AD1]/70";
+
+const CoBrandGuide = () => {
+  const u = 44;
+  const columns = `${u}px auto ${u * 1.5}px auto ${u}px`;
+  const rows = `${u}px ${u * 1.4}px ${u}px`;
+  const shaded = ["1 / 1", "1 / 3", "1 / 5", "3 / 1", "3 / 3", "3 / 5"];
+  return (
+    <div className="grid gap-4">
+      <div className="overflow-x-auto bg-[#F7F7F7] px-6 py-12">
+        <div className="mx-auto w-fit border border-dashed border-[#5B5AD1]/25 flex items-center" style={{ padding: u, gap: u * 0.75 }}>
+          <Lockup className="h-7 sm:h-9 w-auto" />
+          <Times />
+          <PartnerMark />
+        </div>
       </div>
-    );
-  };
-  return <div className="relative w-full aspect-[3/4] sm:aspect-[4/3] rounded-xl overflow-hidden">{render(0)}</div>;
+      <div className="overflow-x-auto bg-[#F7F7F7] px-6 py-12">
+        <div className="relative mx-auto w-fit grid pl-px pt-px" style={{ gridTemplateColumns: columns, gridTemplateRows: rows }}>
+          {Array.from({ length: 15 }).map((_, index) => {
+            const row = Math.floor(index / 5) + 1;
+            const col = (index % 5) + 1;
+            const area = `${row} / ${col}`;
+            return (
+              <div key={area} className={cn(cell, "relative", shaded.includes(area) && "bg-[#5B5AD1]/[0.08]")} style={{ gridArea: area }}>
+                {area === "1 / 1" && <span className={tag}>x</span>}
+                {area === "1 / 3" && <span className={tag}>1.5x</span>}
+                {area === "2 / 2" && <div className="flex h-full items-center px-1"><Lockup className="h-7 sm:h-9 w-auto" /></div>}
+                {area === "2 / 3" && <div className="flex h-full items-center justify-center"><Times /></div>}
+                {area === "2 / 4" && <div className="flex h-full items-center px-1"><PartnerMark /></div>}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 };
 
-const ways = [
-  { name: "Indigo on Cloud", bg: "#F7F7F7", logo: "indigo" },
-  { name: "White on Indigo", bg: "#5B5AD1", logo: "white" },
-  { name: "White on Ink", bg: "#0C0C21", logo: "white" },
-  { name: "Black on Cloud", bg: "#F7F7F7", logo: "black" },
-] as const;
 
-const HeroLogo = () => {
-  const [i, setI] = useState(0);
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % ways.length), 3200);
-    return () => clearTimeout(t);
-  }, [i, tick]);
-  const dark = ways[i].bg !== "#F7F7F7";
-  return (
-    <div className="relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-[16/7] transition-colors duration-700" style={{ background: ways[i].bg }}>
-      {ways.map((w, n) => (
-        <div key={w.name} className={cn("absolute inset-0 flex items-center justify-center transition-opacity duration-700", n === i ? "opacity-100" : "opacity-0")}>
-          <Lockup white={w.logo === "white"} black={w.logo === "black"} className="text-[22px] sm:text-[36px] lg:text-[46px]" />
+const Head = ({ title, text, light }: { title: string; text: string; light?: boolean }) => (
+  <div className="grid gap-4 md:grid-cols-[1fr_1.2fr] md:items-end">
+    <h2 className={`text-3xl md:text-5xl font-medium tracking-tight ${light ? "text-white" : "text-[#0C0C21]"}`}>{title}</h2>
+    <p className={`text-[16px] leading-relaxed ${light ? "text-white/70" : "text-[#0C0C21]/60"}`}>{text}</p>
+  </div>
+);
+
+const Wrap = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <div className={`w-full max-w-[1400px] mx-auto px-7 sm:px-14 lg:px-16 ${className}`}>{children}</div>
+);
+
+const Rules = ({ items, light }: { items: string[]; light?: boolean }) => (
+  <div className={`grid gap-6 sm:grid-cols-3 pt-8 text-[14px] leading-relaxed ${light ? "text-white/65" : "text-[#0C0C21]/60"}`}>
+    {items.map((t) => (
+      <p key={t}>{t}</p>
+    ))}
+  </div>
+);
+
+const BrandBook = () => (
+  <div className="bg-white text-[#0C0C21]">
+    <Wrap className="pt-36 pb-16">
+      <p className="text-[14px] font-medium text-[#5B5AD1]">Brand guidelines</p>
+      <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <h1 className="text-5xl md:text-7xl font-medium tracking-tight leading-[1.02]">The Code Space brand</h1>
+        <div>
+          <p className="text-lg text-[#0C0C21]/60 leading-relaxed">{intro}</p>
+          <KitButton className="mt-6" />
+        </div>
+      </div>
+    </Wrap>
+
+    <Grab img={art.WordmarkWhite} name="code-space-logo-white.png" dark className="bg-[#5B5AD1]">
+      <Wrap className="py-28 md:py-40 flex justify-center">
+        <Lockup white className="text-[28px] sm:text-[48px] lg:text-[64px]" />
+      </Wrap>
+    </Grab>
+
+    <Wrap className="py-24 space-y-10">
+      <Head title="Logo" text="Our mark and wordmark together. Use the full logo wherever there is room, and the mark on its own for small spaces." />
+      <div className="grid gap-4 md:grid-cols-3">
+        <Grab img={art.Wordmark} name="code-space-logo.png" className="md:col-span-2 aspect-[16/9] bg-[#F7F7F7] flex items-center justify-center"><Lockup className="text-[24px] sm:text-[34px]" /></Grab>
+        <Grab img={art.MarkWhite} name="code-space-mark-white.png" label="Download mark" dark className="aspect-[16/9] md:aspect-auto bg-[#0C0C21] flex items-center justify-center"><Image src={art.MarkWhite} alt="" className="w-20 h-auto" /></Grab>
+      </div>
+      <Rules items={logoRules} />
+    </Wrap>
+
+    <section className="bg-[#F7F7F7]">
+      <Wrap className="py-24 space-y-10">
+        <Head title="Clear space" text="Give it room. The clear zone is half the height of the mark, on every side." />
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="bg-white"><Guides><Lockup className="text-[20px]" /></Guides></div>
+          <div className="bg-white"><Guides><Image src={art.Mark} alt="" className="w-16 h-auto" /></Guides></div>
+        </div>
+        <Rules items={spaceRules} />
+      </Wrap>
+    </section>
+
+    <Wrap className="py-24 space-y-10">
+      <Head title="Co-branding" text="When we partner with someone, both logos share the stage at the same height." />
+      <CoBrandGuide />
+      <Rules items={coRules} />
+    </Wrap>
+
+    <section>
+      {colours.map((c) => (
+        <div key={c.name} style={{ background: c.hex, color: c.ink }}>
+          <Wrap className="py-10 md:py-14 grid gap-2 sm:grid-cols-4 sm:items-end">
+            <p className="text-3xl md:text-5xl font-medium tracking-tight">{c.name}</p>
+            <p className="text-[14px] opacity-75">HEX {c.hex}</p>
+            <p className="text-[14px] opacity-75">RGB {c.rgb}</p>
+            <p className="text-[14px] opacity-75">{c.role}</p>
+          </Wrap>
         </div>
       ))}
-      <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-4">
-        <span className={cn("text-[12px] font-medium transition-colors duration-700", dark ? "text-white/70" : "text-[#0C0C21]/50")}>{ways[i].name}</span>
-        <div className="flex gap-1.5">
-          {ways.map((w, n) => (
-            <button
-              key={w.name}
-              aria-label={w.name}
-              onClick={() => {
-                setI(n);
-                setTick((t) => t + 1);
-              }}
-              className={cn(
-                "h-1.5 rounded-full transition-all duration-500",
-                n === i ? "w-5" : "w-1.5",
-                dark ? (n === i ? "bg-white" : "bg-white/35") : n === i ? "bg-[#0C0C21]" : "bg-[#0C0C21]/20"
-              )}
-            />
+    </section>
+
+    <Wrap className="py-24 space-y-14">
+      <Head title="Typography" text="Graphik does most of the work. Duplicate Sans adds character to the big moments." />
+      {type.map((t) => (
+        <div key={t.name} className="grid gap-6 md:grid-cols-[1fr_2fr] border-t border-[#0C0C21]/10 pt-10">
+          <div>
+            <p className="text-[13px] text-[#0C0C21]/45">{t.role}</p>
+            <p className={`mt-2 text-2xl ${t.className}`}>{t.name}</p>
+            <p className="mt-2 text-[14px] text-[#0C0C21]/55">{t.use}</p>
+            <p className="mt-1 text-[13px] text-[#0C0C21]/40">{t.weights}</p>
+          </div>
+          <p className={`text-5xl md:text-7xl leading-[1.05] tracking-tight ${t.className}`}>Build what&apos;s next, together.</p>
+        </div>
+      ))}
+    </Wrap>
+
+    <section className="bg-[#0C0C21]">
+      <Wrap className="py-24 space-y-12">
+        <Head light title="Voice" text="We sound like a friend who's a few steps ahead: warm, plain and encouraging." />
+        <div className="grid gap-10 md:grid-cols-3">
+          {voice.map((v) => (
+            <div key={v.t}>
+              <p className="text-xl text-white font-medium">{v.t}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/60">{v.d}</p>
+            </div>
           ))}
         </div>
-      </div>
-    </div>
-  );
-};
-
-const Nav = ({ active }: { active: string }) => {
-  const [open, setOpen] = useState("trademarks");
-  return (
-    <nav className="hidden lg:block sticky top-28 self-start w-48 shrink-0">
-      <ul className="space-y-1">
-        {sections.map((s) => {
-          const on = active === s.id || s.items.some((i) => i.id === active);
-          const expanded = open === s.id && s.items.length > 0;
-          return (
-            <li key={s.id}>
-              <div className="flex items-center justify-between">
-                <a href={`#${s.id}`} className={cn("py-1.5 text-[17px] font-medium transition-colors", on ? "text-[#0C0C21]" : "text-[#0C0C21]/35 hover:text-[#0C0C21]/70")}>
-                  {s.label}
-                </a>
-                {s.items.length > 0 && (
-                  <button onClick={() => setOpen(expanded ? "" : s.id)} className="text-[#0C0C21]/35" aria-label={`Toggle ${s.label}`}>
-                    {expanded ? <Minus size={15} /> : <Plus size={15} />}
-                  </button>
-                )}
-              </div>
-              {expanded && (
-                <ul className="mb-2 mt-1 space-y-1 pl-3">
-                  {s.items.map((i) => (
-                    <li key={i.id}>
-                      <a href={`#${i.id}`} className={cn("block py-0.5 text-[14px] transition-colors", active === i.id ? "text-[#5B5AD1]" : "text-[#0C0C21]/40 hover:text-[#0C0C21]/70")}>
-                        {i.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
-  );
-};
-
-const useActive = () => {
-  const [active, setActive] = useState("introduction");
-  useEffect(() => {
-    const ids = sections.flatMap((s) => [s.id, ...s.items.map((i) => i.id)]);
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      { rootMargin: "-25% 0px -65% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  return active;
-};
-
-const BrandBook = () => {
-  const active = useActive();
-  return (
-    <div className="bg-white text-[#0C0C21]">
-      <div className="w-full max-w-[1400px] mx-auto px-7 sm:px-14 lg:px-16 pt-32 pb-24">
-        <div className="flex flex-col items-center text-center">
-              <SpaceBadge>Code Space brand guidelines</SpaceBadge>
-              <h1 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-medium leading-snug"><span className="sr-only">Code Space brand guidelines: </span>Design assets and guidelines</h1>
-              <p className="mt-3 max-w-xl text-lg subtitle">Everything you need to use the Code Space name, logo and colours the right way.</p>
-              <button onClick={downloadKit} className="mt-7 inline-flex h-12 items-center gap-2 rounded-none bg-[#5B5AD1] px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-white">
-                <Download size={16} />
-                Download brand kit
-              </button>
+        <div className="grid gap-6 sm:grid-cols-2 border-t border-white/10 pt-10">
+          <p className="text-xl text-white/35 line-through">{swap.from}</p>
+          <p className="text-xl text-white">{swap.to}</p>
         </div>
-        <div className="mt-16 flex gap-14">
-          <Nav active={active} />
-          <div className="min-w-0 flex-1 space-y-24">
-          <section id="introduction" className="scroll-mt-28">
-            <HeroLogo />
-            <Captions
-              items={[
-                "This page covers the basics of the Code Space identity: our logo, colours, type and voice, and how to use them so everything we make looks like it came from the same place.",
-                "Use it as a reference whenever you design for Code Space, write about us, or put our name next to yours at an event.",
-                <>
-                  <span className="font-medium text-[#0C0C21]">One ask:</span> keep the marks as they are. If something here doesn&apos;t cover what you need, email hello@codespaces.org before you improvise.
-                </>,
-              ]}
-            />
-          </section>
+      </Wrap>
+    </section>
 
-          <div id="trademarks" className="scroll-mt-28 space-y-24">
-              <Sheet
-                id="logo"
-                title="Logo"
-                intro="The Code Space logo pairs our mark with the wordmark. Use the full logo wherever there is room, and the mark on its own for small spaces."
-                captions={[
-                  "Use the full logo on websites, decks, flyers and anything with space for both parts.",
-                  "The mark alone is for avatars, favicons, stickers and app icons.",
-                  "Always use the supplied files. Never retype the wordmark or redraw the mark.",
-                ]}
-              >
-                <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
-                  <Tile className="group aspect-[16/9] flex items-center justify-center">
-                    <Lockup className="text-[22px] sm:text-[32px]" />
-                    <DownloadChip onClick={() => downloadOne(Wordmark, "code-space-logo.png")} />
-                  </Tile>
-                  <Tile className="group aspect-[16/9] md:aspect-auto flex items-center justify-center">
-                    <Image src={Mark} alt="Code Space mark" className="w-20 sm:w-24 h-auto" />
-                    <DownloadChip onClick={() => downloadOne(Mark, "code-space-mark.png")} />
-                  </Tile>
-                </div>
-              </Sheet>
-
-              <Sheet
-                id="clear-space"
-                title="Clear space"
-                intro="Give the logo room to breathe. Keep a clear zone around it equal to half the height of the mark."
-                captions={[
-                  "Nothing else goes inside the clear zone: no text, edges or other logos.",
-                  "The same rule applies to the mark on its own and to co-branded lockups.",
-                  "Minimum size: 96px wide for the full logo on screen, 24px for the mark.",
-                ]}
-              >
-                <div className="grid gap-4 md:grid-cols-2">
-                  <Tile>
-                    <Guides>
-                      <Lockup className="text-[18px] sm:text-[22px]" />
-                    </Guides>
-                  </Tile>
-                  <Tile>
-                    <Guides>
-                      <Image src={Mark} alt="" className="w-16 h-auto" />
-                    </Guides>
-                  </Tile>
-                </div>
-              </Sheet>
-
-              <Sheet
-                id="co-branding"
-                title="Co-branding"
-                intro="When we partner with another organisation, both logos sit at the same visual height with 1.5x clear space between them."
-                captions={[
-                  "Code Space sits on the left when we host. The partner sits on the left when they do.",
-                  "Don't merge the logos into one shape or add a divider line between them.",
-                  "Use the colourway that matches the background, for both logos.",
-                ]}
-              >
-                <Tile className="py-14 sm:py-20 px-6 flex items-center justify-center gap-8 sm:gap-14">
-                  <Lockup className="text-[16px] sm:text-[22px]" />
-                  <span className="text-[#0C0C21]/25 text-lg">&times;</span>
-                  <Image src="/images/brands/paystack.png" alt="Paystack" width={180} height={40} className="w-28 sm:w-40 h-auto" />
-                </Tile>
-              </Sheet>
-
-              <Sheet id="misuse" title="Misuse" intro="Our logo only works if it looks the same everywhere. Please don't do any of these.">
-                <div className="rounded-2xl bg-[#F7F7F7] p-3 sm:p-5 grid gap-3 md:grid-cols-2">
-                  <Dont label="Don't write our name as one word">
-                    <span className="text-2xl font-semibold tracking-tight text-[#5B5AD1]">CodeSpace</span>
-                  </Dont>
-                  <Dont label="Don't change the lockup arrangement">
-                    <div className="flex flex-col items-center gap-1.5">
-                      <Image src={Mark} alt="" className="w-7 h-auto" />
-                      <Image src={Wordtext} alt="" className="w-24 h-auto" />
-                    </div>
-                  </Dont>
-                  <Dont label="Don't flip or reshape the mark">
-                    <Image src={Mark} alt="" className="w-11 h-auto -scale-x-100" />
-                    <Image src={Mark} alt="" className="w-11 h-auto -scale-y-100" />
-                    <Image src={Mark} alt="" className="w-11 h-auto scale-x-[0.6]" />
-                  </Dont>
-                  <Dont label="Don't add shadows or effects">
-                    <Image src={Mark} alt="" className="w-11 h-auto [filter:drop-shadow(3px_4px_2px_rgba(0,0,0,0.4))]" />
-                    <Lockup className="text-[14px] [filter:drop-shadow(3px_4px_2px_rgba(0,0,0,0.4))]" />
-                  </Dont>
-                  <Dont label="Don't use colours outside our palette">
-                    <Image src={Mark} alt="" className="w-11 h-auto [filter:hue-rotate(150deg)_saturate(1.8)]" />
-                    <Lockup className="text-[14px] [filter:hue-rotate(80deg)_saturate(1.6)]" />
-                  </Dont>
-                  <Dont label="Don't outline the logo">
-                    <div className="w-11 h-11 [&_path]:fill-transparent [&_path]:stroke-[#5B5AD1] [&_path]:[stroke-width:1]">
-                      <MarkSvg width="100%" height="100%" viewBox="0 0 70 70" />
-                    </div>
-                    <span className="text-xl font-semibold tracking-wide text-transparent [-webkit-text-stroke:1px_#5B5AD1]">CODE SPACE</span>
-                  </Dont>
-                  <Dont label="Don't rotate the logo">
-                    <Image src={Mark} alt="" className="w-11 h-auto rotate-[30deg]" />
-                    <Lockup className="text-[14px] -rotate-[10deg]" />
-                  </Dont>
-                  <Dont label="Don't stretch or squash it">
-                    <Image src={Mark} alt="" className="w-16 h-9" />
-                    <Lockup className="text-[14px] scale-x-[1.35] scale-y-75" />
-                  </Dont>
-                </div>
-              </Sheet>
-            </div>
-
-            <Sheet
-              id="colour"
-              title="Colour"
-              intro="Indigo leads. It's the colour people should remember us by. Ink carries text and dark surfaces, green is a supporting accent, and Cloud keeps things light."
-            >
-              <ColourStack />
-            </Sheet>
-
-            <Sheet
-              id="typography"
-              title="Typography"
-              intro="We use two typefaces. Graphik does most of the work. Duplicate Sans adds character to big moments."
-              captions={[
-                "Graphik is for headlines, body copy, UI, captions and forms.",
-                "Duplicate Sans is for large display moments: section titles, numbers and event names.",
-                "Keep headlines short and tight. Let body copy breathe at 1.5 line height.",
-              ]}
-            >
-              <div className="grid gap-4 md:grid-cols-2">
-                <Tile className="p-8 sm:p-10">
-                  <p className="text-[13px] text-[#0C0C21]/45">Primary</p>
-                  <p className="mt-3 text-[88px] sm:text-[104px] leading-none font-semibold tracking-tight">Aa</p>
-                  <p className="mt-8 text-2xl font-medium">Graphik</p>
-                  <p className="mt-1 text-[13px] text-[#0C0C21]/50">Light, Regular, Medium, Semibold, Bold</p>
-                </Tile>
-                <Tile className="p-8 sm:p-10">
-                  <p className="text-[13px] text-[#0C0C21]/45">Display</p>
-                  <p className="mt-3 font-duplicateSans text-[88px] sm:text-[104px] leading-none">Aa</p>
-                  <p className="mt-8 font-duplicateSans text-2xl">Duplicate Sans</p>
-                  <p className="mt-1 text-[13px] text-[#0C0C21]/50">Light, Regular, Medium, Bold, Heavy</p>
-                </Tile>
-              </div>
-            </Sheet>
-
-            <Sheet id="voice" title="Voice" intro="We sound like a friend who's a few steps ahead: warm, plain and encouraging.">
-              <div className="grid gap-4 md:grid-cols-3">
-                {[
-                  { t: "Inclusive", d: "Write for a builder anywhere in Africa who is just getting started. No gatekeeping." },
-                  { t: "Plain", d: "Skip the jargon. If a 17 year old wouldn't get it on first read, rewrite it." },
-                  { t: "Motivating", d: "Every message should make someone want to build, apply or show up." },
-                ].map((x) => (
-                  <Tile key={x.t} className="p-6">
-                    <p className="text-lg font-medium">{x.t}</p>
-                    <p className="mt-2 text-[14px] leading-relaxed text-[#0C0C21]/60">{x.d}</p>
-                  </Tile>
-                ))}
-              </div>
-              <Tile className="mt-4 p-6 grid gap-5 sm:grid-cols-2">
-                <div>
-                  <p className="text-[12px] text-[#0C0C21]/40">Instead of</p>
-                  <p className="mt-1 text-[15px] text-[#0C0C21]/45 line-through">Sign up for our program.</p>
-                </div>
-                <div>
-                  <p className="text-[12px] text-[#0C0C21]/40">Write</p>
-                  <p className="mt-1 text-[15px]">Join a community where you can learn, grow and shape the future of tech.</p>
-                </div>
-              </Tile>
-            </Sheet>
-
-            <Sheet id="usage" title="Using our brand" intro="Our name and logo belong to the community. Here's how to use them fairly.">
-              <div className="grid gap-4 md:grid-cols-2">
-                {[
-                  { t: "General", d: "Don't use our name, logo or screenshots in a way that suggests we sponsor, endorse or partner with you unless we do. Your own brand should always be more prominent than ours." },
-                  { t: "Advertising and merchandise", d: "Talk to us before putting our logo on websites, products, packaging or anything commercial, especially if you've worked with us on an event or programme." },
-                  { t: "Education", d: "You're welcome to use our brand materials in teaching and articles, as long as it doesn't imply we're behind the work. We don't allow our logo on book covers." },
-                  { t: "Names and domains", d: "Don't use \"Code Space\" in your company, product or domain name, or combine our logo with yours. Our only official site is codespaces.org." },
-                ].map((x) => (
-                  <Tile key={x.t} className="p-6">
-                    <p className="text-lg font-medium">{x.t}</p>
-                    <p className="mt-2 text-[14px] leading-relaxed text-[#0C0C21]/60">{x.d}</p>
-                  </Tile>
-                ))}
-              </div>
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-[14px] text-[#0C0C21]/60">Questions about using the brand? hello@codespaces.org</p>
-                <button onClick={downloadKit} className="inline-flex h-12 items-center gap-2 rounded-none bg-[#5B5AD1] px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-white">
-                  <Download size={16} />
-                  Download brand kit
-                </button>
-              </div>
-            </Sheet>
+    <Wrap className="py-24 space-y-10">
+      <Head title="Please don't" text="The logo only works if it looks the same everywhere." />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {misuse.map((m) => (
+          <div key={m.label} className="relative bg-[#F7F7F7] px-5 pt-10 pb-5">
+            <span className="absolute right-4 top-4"><NoMark /></span>
+            <div className="flex h-16 items-center justify-center gap-5">{m.node}</div>
+            <p className="mt-5 text-[13px] text-[#0C0C21]/55">{m.label}</p>
           </div>
-        </div>
+        ))}
       </div>
-    </div>
-  );
-};
+    </Wrap>
+
+    <Wrap className="pb-24 space-y-10">
+      <Head title="Using our brand" text="Our name and logo belong to the community. Here's how to use them fairly." />
+      <div className="grid gap-x-14 md:grid-cols-2">
+        {usage.map((u) => (
+          <div key={u.t} className="border-t border-[#0C0C21]/10 py-7">
+            <p className="text-lg font-medium">{u.t}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-[#0C0C21]/60">{u.d}</p>
+          </div>
+        ))}
+      </div>
+    </Wrap>
+
+  </div>
+);
 
 export default BrandBook;
