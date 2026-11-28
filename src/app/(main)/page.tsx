@@ -2,6 +2,7 @@
 import useSwr from "swr";
 import BrandsSection from "@/components/brands-section";
 import WhatWeDoStack, { WhatWeDoIntro } from "@/components/what-we-do-stack";
+import MissionSection from "@/components/mission-section";
 import ImageCard from "@/components/image-card";
 import JoinSection from "@/components/join-section";
 import { Button } from "@/components/ui/button";
@@ -182,34 +183,7 @@ const Home = () => {
         </motion.div>
       </Container>
 
-      <section className="h-full bg-[#5c5ad1] flex items-center">
-        <Container className="h-full flex flex-col bg-cover py-20 bg-top bg-no-repeat bg-[url('/images/what-we-do-bg.svg')]">
-          <div className="space-y-4 w-full md:max-w-sm lg:max-w-md">
-            <h3 className="text-3xl text-white font-normal">Our Mission</h3>
-            <p className="text-white w-full">
-              We are a nonprofit community empowering Gen Z through mentorship,
-              education, and global tech opportunities. We believe in the power
-              of technology to change the world, and we are here to help the
-              next generation lead the charge.
-            </p>
-            <Button variant={"white"}>Get Involved</Button>
-          </div>
-
-          <div className="space-y-4 w-full md:max-w-sm lg:max-w-md self-end mt-16">
-            <h3 className="text-3xl text-white font-normal">
-              NETWORK. GROW. BUILD.
-            </h3>
-            <p className="text-white w-full">
-              We&apos;re all about empowering Code Spacers to thrive beyond
-              Africa. By connecting you to global opportunities and equipping
-              you with essential resources such as job opportunities,
-              mentorship, tech upskilling, data, laptops, and more, we help you
-              unlock your full potential and propel your career forward.
-            </p>
-            <Button variant={"white"}>Get Involved</Button>
-          </div>
-        </Container>
-      </section>
+      <MissionSection />
       <WhatWeDoIntro />
       <WhatWeDoStack />
       <div className="h-20" />
