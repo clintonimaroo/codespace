@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const shots = ["03", "17", "10", "26", "01", "36", "13", "24", "07", "30", "16", "37", "02", "27", "11", "35", "19", "04"].map((n) => `/images/highlights/ftf24-${n}.jpg`);
+const shots = ["04", "05", "12", "07", "02", "13", "17", "09", "08", "15", "14", "06", "19", "03", "11", "16", "18", "10", "20", "01"].map((n) => `/images/reel/reel-${n}.jpg`);
 
 export default function HeroReel() {
   const [i, setI] = useState(0);
