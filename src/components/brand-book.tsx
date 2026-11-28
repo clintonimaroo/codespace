@@ -2,7 +2,7 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { Download, X } from "lucide-react";
@@ -21,7 +21,6 @@ import MarkBlack from "@/assets/images/logo-black.png";
 const links = [
   { id: "logo", label: "Logo" },
   { id: "clear-space", label: "Clear space" },
-  { id: "colourways", label: "Colourways" },
   { id: "co-branding", label: "Co-branding" },
   { id: "misuse", label: "Misuse" },
   { id: "colour", label: "Colour" },
@@ -156,6 +155,53 @@ const ColourStack = () => {
   return <div className="relative w-full aspect-[3/4] sm:aspect-[4/3] rounded-xl overflow-hidden">{render(0)}</div>;
 };
 
+const ways = [
+  { name: "Indigo on Cloud", bg: "#F7F7F7", logo: "indigo" },
+  { name: "White on Indigo", bg: "#5B5AD1", logo: "white" },
+  { name: "White on Ink", bg: "#0C0C21", logo: "white" },
+  { name: "Black on Cloud", bg: "#F7F7F7", logo: "black" },
+] as const;
+
+const HeroLogo = () => {
+  const [i, setI] = useState(0);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % ways.length), 3200);
+    return () => clearTimeout(t);
+  }, [i, tick]);
+  const dark = ways[i].bg !== "#F7F7F7";
+  return (
+    <div className="mt-14 relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-[16/7] transition-colors duration-700" style={{ background: ways[i].bg }}>
+      {ways.map((w, n) => (
+        <div key={w.name} className={cn("absolute inset-0 flex items-center justify-center transition-opacity duration-700", n === i ? "opacity-100" : "opacity-0")}>
+          <Lockup white={w.logo === "white"} black={w.logo === "black"} className="text-[22px] sm:text-[36px] lg:text-[46px]" />
+        </div>
+      ))}
+      <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-4">
+        <span className={cn("text-[12px] font-medium transition-colors duration-700", dark ? "text-white/70" : "text-[#0C0C21]/50")}>{ways[i].name}</span>
+        <div className="flex gap-1.5">
+          {ways.map((w, n) => (
+            <button
+              key={w.name}
+              aria-label={w.name}
+              onClick={() => {
+                setI(n);
+                setTick((t) => t + 1);
+              }}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-500",
+                n === i ? "w-5" : "w-1.5",
+                dark ? (n === i ? "bg-white" : "bg-white/35") : n === i ? "bg-[#0C0C21]" : "bg-[#0C0C21]/20"
+              )}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const BrandBook = () => {
   return (
     <div className="bg-white text-[#0C0C21]">
@@ -171,9 +217,7 @@ const BrandBook = () => {
                 Download brand kit
               </button>
             </div>
-            <Tile className="mt-14 aspect-[16/9] sm:aspect-[21/9] flex items-center justify-center">
-              <Lockup className="text-[26px] sm:text-[40px] lg:text-[52px]" />
-            </Tile>
+            <HeroLogo />
             <Captions
               items={[
                 "This page covers the basics of the Code Space identity: our logo, colours, type and voice, and how to use them so everything we make looks like it came from the same place.",
@@ -236,26 +280,6 @@ const BrandBook = () => {
                       <Image src={Mark} alt="" className="w-16 h-auto" />
                     </Guides>
                   </Tile>
-                </div>
-              </Sheet>
-
-              <Sheet
-                id="colourways"
-                title="Colourways"
-                intro="Indigo on white is our default. Use the white logo on indigo or ink, and keep black for single-colour print."
-              >
-                <div className="space-y-3">
-                  {[
-                    { bg: "bg-[#F7F7F7]", white: false, black: false },
-                    { bg: "bg-[#5B5AD1]", white: true, black: false },
-                    { bg: "bg-[#0C0C21]", white: true, black: false },
-                    { bg: "bg-[#F7F7F7]", white: false, black: true },
-                  ].map((r, i) => (
-                    <div key={i} className={cn("rounded-xl h-24 sm:h-28 px-6 sm:px-12 flex items-center justify-between", r.bg)}>
-                      <Lockup white={r.white} black={r.black} className="text-[16px] sm:text-[22px]" />
-                      <Image src={r.white ? MarkWhite : r.black ? MarkBlack : Mark} alt="" className="w-9 sm:w-11 h-auto" />
-                    </div>
-                  ))}
                 </div>
               </Sheet>
 
