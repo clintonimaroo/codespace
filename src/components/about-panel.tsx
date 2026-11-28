@@ -12,45 +12,17 @@ export const aboutItems = [
   { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", icon: Shapes },
 ];
 
-const skyline: { h: number[]; c: string[] }[] = [
-  { h: [44], c: ["#4A49BC"] },
-  { h: [28, 30], c: ["#8F8EE8", "#6E6DDB"] },
-  { h: [62], c: ["#7C7BE3"] },
-  { h: [40, 34], c: ["#55B76F", "#4A49BC"] },
-  { h: [24], c: ["#C9C8F5"] },
-  { h: [70], c: ["#4A49BC"] },
-  { h: [36, 26], c: ["#6E6DDB", "#C9C8F5"] },
-  { h: [52], c: ["#8F8EE8"] },
-  { h: [30, 40], c: ["#4A49BC", "#7C7BE3"] },
-  { h: [64], c: ["#6E6DDB"] },
-  { h: [34], c: ["#55B76F"] },
-  { h: [48, 24], c: ["#8F8EE8", "#4A49BC"] },
-  { h: [58], c: ["#7C7BE3"] },
-  { h: [28], c: ["#C9C8F5"] },
-  { h: [66], c: ["#4A49BC"] },
-  { h: [38, 30], c: ["#6E6DDB", "#8F8EE8"] },
-  { h: [46], c: ["#7C7BE3"] },
-  { h: [26, 34], c: ["#C9C8F5", "#4A49BC"] },
-];
-
-const rays =
-  "repeating-conic-gradient(from 270deg at 50% 100%, rgba(255,255,255,0.07) 0deg 4deg, transparent 4deg 12deg)";
+const bands =
+  "repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 46px, transparent 46px 92px)";
 
 const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
   <div className="relative">
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: -headerHeight }}>
-    <div className="absolute inset-0" style={{ backgroundImage: rays }} />
-    <div className="absolute inset-x-0 bottom-0 flex items-end">
-      {skyline.map((col, i) => (
-        <div key={i} className="flex flex-1 flex-col justify-end">
-          {col.h.map((h, j) => (
-            <div key={j} style={{ height: h, backgroundColor: col.c[j] }} />
-          ))}
-        </div>
-      ))}
+      <div className="absolute inset-0" style={{ backgroundImage: bands }} />
+      <div className="absolute bottom-0 left-0 h-32 w-32 bg-[#4A49BC]" style={{ clipPath: "polygon(0 0, 0 100%, 100% 100%)" }} />
+      <div className="absolute bottom-0 right-0 h-20 w-20 bg-[#55B76F]" style={{ clipPath: "polygon(100% 0, 0 100%, 100% 100%)" }} />
     </div>
-    </div>
-    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-28 text-white">
+    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-16 text-white">
       <div>
         <p className="text-[15px] font-medium">About Us</p>
         <ul className="mt-5 space-y-5">
