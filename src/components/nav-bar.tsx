@@ -128,17 +128,17 @@ const NavBar = () => {
       {/* NavBar */}
       <div
         ref={wrapRef}
-        className={cn("relative z-40 transition-colors duration-300 ease-out", aboutOpen ? "bg-[#5B5AD1]" : "bg-transparent")}
+        className="relative z-40"
       >
       <Container className="container relative z-10 flex items-center justify-between py-8 md:pb-8 md:pt-4">
         <Link href={"/"} className="relative">
-          <span className={cn("block transition-opacity duration-300", aboutOpen ? "opacity-0" : "opacity-100")}>
+          <span className={cn("block transition-opacity duration-[250ms]", aboutOpen ? "opacity-0" : "opacity-100")}>
             <LogoLarge />
           </span>
-          <Image src={WordmarkWhite} alt="Code Space" priority className={cn("absolute left-0 top-1/2 h-[18px] w-auto -translate-y-1/2 transition-opacity duration-300", aboutOpen ? "opacity-100" : "pointer-events-none opacity-0")} />
+          <Image src={WordmarkWhite} alt="Code Space" priority className={cn("absolute left-0 top-1/2 h-[18px] w-auto -translate-y-1/2 transition-opacity duration-[250ms]", aboutOpen ? "opacity-100" : "pointer-events-none opacity-0")} />
         </Link>
 
-        <ul className={cn("lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans transition-colors duration-300", aboutOpen && "text-white")}>
+        <ul className={cn("lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans transition-colors duration-[250ms]", aboutOpen && "text-white")}>
           {links.map((link) =>
             link.href === "/about-us" ? (
               <li key={link.name}>
@@ -146,7 +146,7 @@ const NavBar = () => {
                   onClick={() => setAboutOpen((o) => !o)}
                   aria-expanded={aboutOpen}
                   className={cn(
-                    "inline-flex items-center gap-1 transition-colors duration-300",
+                    "inline-flex items-center gap-1 transition-colors duration-[250ms]",
                     aboutOpen ? "text-white" : aboutItems.some((i) => i.href !== "/events" && pathname.startsWith(i.href)) ? "text-primary" : "hover:text-primary",
                   )}
                 >
@@ -168,7 +168,7 @@ const NavBar = () => {
             ),
           )}
         </ul>
-        <Button size={"sm"} className={cn("hidden lg:block transition-colors duration-300", aboutOpen && "bg-white text-primary hover:bg-white/90")}>
+        <Button size={"sm"} className={cn("hidden lg:block transition-colors duration-[250ms]", aboutOpen && "bg-white text-primary hover:bg-white/90")}>
           <a
             href="https://forms.gle/hhuLVupnm2F1AGa96"
             target="_blank"
@@ -249,8 +249,10 @@ const NavBar = () => {
         </Sheet>
       </Container>
       <div
+        aria-hidden={!aboutOpen}
+        style={{ paddingTop: headH }}
         className={cn(
-          "absolute inset-x-0 top-full hidden lg:block bg-[#5B5AD1] transition-[opacity,visibility] duration-300 ease-out",
+          "absolute inset-x-0 top-0 hidden lg:block bg-[#5B5AD1] transition-[opacity,visibility] duration-[250ms] ease-out",
           aboutOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none",
         )}
       >
