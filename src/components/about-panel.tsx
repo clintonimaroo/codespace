@@ -42,7 +42,6 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
         {rayPaths.map((d, i) => (
           <path key={i} d={d} fill="#4A49BC" />
         ))}
-        <text x={1250} y={H + 40} textAnchor="middle" fontSize="470" fontWeight="900" fill="#6E6DDB">CS</text>
       </svg>
     </div>
     <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-20 text-white">
