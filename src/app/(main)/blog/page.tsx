@@ -87,13 +87,13 @@ export default async function BlogPage(props: Props) {
 
         {blogs.totalPages > 1 && (
           <div className="mt-20 flex items-center justify-between border-t border-[#EEEEF3] pt-8 text-[14px]">
-            {blogs.hasPrevPage ? <Link href={href(currentPage - 1)} className="rounded-full bg-[#F1F1F6] px-4 py-2 font-medium hover:bg-[#ECEBFB]">Previous</Link> : <span />}
+            {blogs.hasPrevPage ? <Link href={href(currentPage - 1)} className="inline-flex h-11 items-center bg-[#5B5AD1] px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-white">Previous</Link> : <span />}
             <div className="hidden gap-1 sm:flex">
               {Array.from({ length: blogs.totalPages }, (_, i) => i + 1).map((p) => (
                 <Link key={p} href={href(p)} className={`inline-flex size-9 items-center justify-center rounded-full ${p === currentPage ? "bg-[#0C0C21] text-white" : "text-[#5B6478] hover:bg-[#F1F1F6]"}`}>{p}</Link>
               ))}
             </div>
-            {blogs.hasNextPage ? <Link href={href(currentPage + 1)} className="rounded-full bg-[#F1F1F6] px-4 py-2 font-medium hover:bg-[#ECEBFB]">Next</Link> : <span />}
+            {blogs.hasNextPage ? <Link href={href(currentPage + 1)} className="inline-flex h-11 items-center bg-[#5B5AD1] px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-white">Next</Link> : <span />}
           </div>
         )}
       </Container>

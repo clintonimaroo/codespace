@@ -410,7 +410,7 @@ const MessageForm = () => {
 
                 <Button
                     type="submit"
-                    className="w-full py-6 rounded-lg text-base"
+                    className="w-full"
                     disabled={isSubmitting}
                 >
                     {isSubmitting ? 'Sending...' : 'Send Message'}

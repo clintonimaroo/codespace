@@ -46,12 +46,12 @@ export default function BlogNewsletterForm() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter email"
                     required
-                    className="flex-1 px-4 py-2.5 text-base border border-[#E5E9F2] rounded-lg focus:outline-none focus:border-primary"
+                    className="flex-1 px-4 py-2.5 text-base border border-[#E5E9F2] focus:outline-none"
                 />
                 <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="bg-primary text-white px-6 py-2.5 rounded-lg font-medium hover:bg-primary/90 transition-colors disabled:opacity-70"
+                    className="h-11 bg-[#5B5AD1] px-6 text-[13px] font-medium uppercase tracking-[0.3px] text-white disabled:opacity-70"
                 >
                     {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
                 </button>

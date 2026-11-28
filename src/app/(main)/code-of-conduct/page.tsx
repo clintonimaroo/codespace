@@ -39,7 +39,7 @@ export default function CodeOfConduct() {
           <div className="space-y-5 md:col-span-5">
             <p className="text-[15px] leading-[1.7] text-[#2A2F45]">This applies to every Code Space chat, event and space, online and in person.</p>
             <div className="flex flex-wrap items-center gap-4 text-[14px]">
-              <a href="mailto:hello@codespaces.org" className="rounded-full bg-[#5B5AD1] px-5 py-2.5 font-medium text-white hover:bg-[#4B4AC0]">Report something</a>
+              <a href="mailto:hello@codespaces.org" className="inline-flex h-11 items-center bg-[#5B5AD1] px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-white">Report something</a>
               <span className="font-medium text-[#2A2F45]">Last updated 28 November 2026</span>
             </div>
           </div>

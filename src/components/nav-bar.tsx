@@ -229,7 +229,7 @@ const NavBar = () => {
                     </div>
                   ))}
                 </nav>
-                <Button size="lg" className="w-full rounded-xl mt-8">
+                <Button size="lg" className="w-full mt-8">
                   <a
                     href="https://forms.gle/hhuLVupnm2F1AGa96"
                     target="_blank"

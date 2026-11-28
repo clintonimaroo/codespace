@@ -84,7 +84,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
         </p>
         <Link
           href="/donate"
-          className="mt-5 inline-flex h-10 items-center rounded-full bg-white px-5 text-[13px] font-medium text-[#5B5AD1]"
+          className="mt-5 inline-flex h-11 items-center bg-white px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-[#5B5AD1]"
         >
           Donate today
         </Link>

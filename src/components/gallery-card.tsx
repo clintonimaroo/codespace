@@ -28,7 +28,7 @@ const GalleryCard = ({ title, image, href }: GalleryCardProps) => {
                 <h3 className="text-lg text-primary">{title}</h3>
                 <Link href={href}>
                     <Button
-                        className="bg-primary hover:bg-primary/90 text-white gap-2"
+                        className="gap-2"
                         size="sm"
                     >
                         View Album
