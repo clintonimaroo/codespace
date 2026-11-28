@@ -51,7 +51,6 @@ const Sketch = ({ k, ink = INK }: { k: NoteKind; ink?: string }) => {
   const a = art[k];
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <g stroke={ink} strokeWidth="2.2" opacity="0.28" transform="translate(.9 .8)">{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
       <g stroke={ink} strokeWidth="2.2">{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
       <g stroke={ink} strokeWidth="1.3" opacity="0.8">{a.hatch.map((d, i) => <path key={i} d={d} />)}</g>
     </g>
