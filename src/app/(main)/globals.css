@@ -190,11 +190,11 @@ html.lenis {
 }
 
 ::selection {
-  background-color: #6d6cd6;
+  background-color: #5B5AD1;
   color: white;
 }
 
 ::-moz-selection {
-  background-color: #6d6cd6;
+  background-color: #5B5AD1;
   color: white;
 }

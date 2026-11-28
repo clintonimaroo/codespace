@@ -54,8 +54,8 @@ const NavBar = () => {
 
   // Sync mobile browser theme color with the announcement banner visibility on home
   React.useEffect(() => {
-    const defaultThemeColor = "#6d6cd6";
-    const bannerThemeColor = "#6d6cd6";
+    const defaultThemeColor = "#5B5AD1";
+    const bannerThemeColor = "#5B5AD1";
     const setThemeColor = (color: string) => {
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", color);
@@ -79,10 +79,10 @@ const NavBar = () => {
         <>
           <div
             aria-hidden
-            className="fixed inset-x-0 top-0 z-50 pointer-events-none bg-white sm:bg-[#6d6cd6]"
+            className="fixed inset-x-0 top-0 z-50 pointer-events-none bg-white sm:bg-[#5B5AD1]"
             style={{ height: "env(safe-area-inset-top)" }}
           />
-          <div className="relative w-full bg-white sm:bg-[#6d6cd6] text-base">
+          <div className="relative w-full bg-white sm:bg-[#5B5AD1] text-base">
             <Container>
               <Link
                 href="/gallery"
