@@ -32,30 +32,30 @@ const Footer = ({ variant = "light" }: FooterProps) => {
             Foundation Nonprofit EIN: 81-2908499.
           </p>
         </div>
-        <ul className="space-y-2 col-span-1">
+        <ul className="footer-col space-y-2 col-span-1">
           <li className="text-primary font-medium mb-3">Reach out to us</li>
           {socials.map((social) => (
-            <li key={social.name} className={linkColor}>
+            <li key={social.name} className={`footer-link origin-left ${linkColor}`}>
               <Link href={social.url} className="capitalize">
                 {social.name}
               </Link>
             </li>
           ))}
         </ul>
-        <ul className="space-y-2">
+        <ul className="footer-col space-y-2">
           <li className="text-primary font-medium mb-3">Quick Links</li>
           {quick_links.map((social) => (
-            <li key={social.name} className={linkColor}>
+            <li key={social.name} className={`footer-link origin-left ${linkColor}`}>
               <Link href={social.href} className="capitalize">
                 {social.name}
               </Link>
             </li>
           ))}
         </ul>
-        <ul className="space-y-2">
+        <ul className="footer-col space-y-2">
           <li className="text-primary font-medium mb-3">Others</li>
           {other_links.map((social) => (
-            <li key={social.name} className={linkColor}>
+            <li key={social.name} className={`footer-link origin-left ${linkColor}`}>
               <Link href={social.href} className="capitalize">
                 {social.name}
               </Link>

@@ -198,3 +198,21 @@ html.lenis {
   background-color: #5B5AD1;
   color: white;
 }
+
+.footer-col .footer-link {
+  transition:
+    opacity 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 300ms;
+}
+
+.footer-col .footer-link:has(a:hover, a:focus-visible) {
+  transform: translateX(3px);
+}
+
+.footer-col:has(.footer-link a:hover, .footer-link a:focus-visible) .footer-link:not(:has(a:hover, a:focus-visible)) {
+  opacity: 0.4;
+  filter: blur(1px);
+  transform: scale(0.97);
+}
