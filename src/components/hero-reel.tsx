@@ -9,7 +9,7 @@ export default function HeroReel() {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((n) => (n + 1) % shots.length), 700);
+    const t = setInterval(() => setI((n) => (n + 1) % shots.length), 1500);
     return () => clearInterval(t);
   }, []);
   return (
