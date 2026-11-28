@@ -73,13 +73,8 @@ const mix = (hex: string, to: string, t: number) => {
 const icons: Record<BlogDoc["category"], NoteKind> = { community: "people", events: "megaphone", people: "rocket", tech: "shapes" };
 
 export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: React.ReactNode; className?: string }) => {
-  const c = frameColor(b.id);
-  const line = mix(c, "#000000", 0.05);
   return (
-    <div
-      className={`relative overflow-hidden rounded-[4px] ${className}`}
-      style={{ background: c, backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: "32px 32px" }}
-    >
+    <div className={`relative overflow-hidden rounded-[4px] ${className}`} style={{ background: frameColor(b.id) }}>
       {children}
     </div>
   );
