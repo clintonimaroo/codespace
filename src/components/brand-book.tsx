@@ -5,7 +5,7 @@ import Image, { StaticImageData } from "next/image";
 import React, { useEffect, useState } from "react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-import { Download, X } from "lucide-react";
+import { Download, Plus, Minus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import SpaceBadge from "@/components/space-badge";
 import { Logo as MarkSvg } from "@/components/brand";
@@ -18,15 +18,22 @@ import Mark from "@/assets/images/logo.png";
 import MarkWhite from "@/assets/images/logo-white.png";
 import MarkBlack from "@/assets/images/logo-black.png";
 
-const links = [
-  { id: "logo", label: "Logo" },
-  { id: "clear-space", label: "Clear space" },
-  { id: "co-branding", label: "Co-branding" },
-  { id: "misuse", label: "Misuse" },
-  { id: "colour", label: "Colour" },
-  { id: "typography", label: "Typography" },
-  { id: "voice", label: "Voice" },
-  { id: "usage", label: "Usage" },
+const sections = [
+  { id: "introduction", label: "Introduction", items: [] as { id: string; label: string }[] },
+  {
+    id: "trademarks",
+    label: "Trademarks",
+    items: [
+      { id: "logo", label: "Logo" },
+      { id: "clear-space", label: "Clear space" },
+      { id: "co-branding", label: "Co-branding" },
+      { id: "misuse", label: "Misuse" },
+    ],
+  },
+  { id: "colour", label: "Colour", items: [] },
+  { id: "typography", label: "Typography", items: [] },
+  { id: "voice", label: "Voice", items: [] },
+  { id: "usage", label: "Usage", items: [] },
 ];
 
 const kit = [
@@ -172,7 +179,7 @@ const HeroLogo = () => {
   }, [i, tick]);
   const dark = ways[i].bg !== "#F7F7F7";
   return (
-    <div className="mt-14 relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-[16/7] transition-colors duration-700" style={{ background: ways[i].bg }}>
+    <div className="relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-[16/7] transition-colors duration-700" style={{ background: ways[i].bg }}>
       {ways.map((w, n) => (
         <div key={w.name} className={cn("absolute inset-0 flex items-center justify-center transition-opacity duration-700", n === i ? "opacity-100" : "opacity-0")}>
           <Lockup white={w.logo === "white"} black={w.logo === "black"} className="text-[22px] sm:text-[36px] lg:text-[46px]" />
@@ -202,13 +209,69 @@ const HeroLogo = () => {
   );
 };
 
+const Nav = ({ active }: { active: string }) => {
+  const [open, setOpen] = useState("trademarks");
+  return (
+    <nav className="hidden lg:block sticky top-28 self-start w-48 shrink-0">
+      <ul className="space-y-1">
+        {sections.map((s) => {
+          const on = active === s.id || s.items.some((i) => i.id === active);
+          const expanded = open === s.id && s.items.length > 0;
+          return (
+            <li key={s.id}>
+              <div className="flex items-center justify-between">
+                <a href={`#${s.id}`} className={cn("py-1.5 text-[17px] font-medium transition-colors", on ? "text-[#0C0C21]" : "text-[#0C0C21]/35 hover:text-[#0C0C21]/70")}>
+                  {s.label}
+                </a>
+                {s.items.length > 0 && (
+                  <button onClick={() => setOpen(expanded ? "" : s.id)} className="text-[#0C0C21]/35" aria-label={`Toggle ${s.label}`}>
+                    {expanded ? <Minus size={15} /> : <Plus size={15} />}
+                  </button>
+                )}
+              </div>
+              {expanded && (
+                <ul className="mb-2 mt-1 space-y-1 pl-3">
+                  {s.items.map((i) => (
+                    <li key={i.id}>
+                      <a href={`#${i.id}`} className={cn("block py-0.5 text-[14px] transition-colors", active === i.id ? "text-[#5B5AD1]" : "text-[#0C0C21]/40 hover:text-[#0C0C21]/70")}>
+                        {i.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+};
+
+const useActive = () => {
+  const [active, setActive] = useState("introduction");
+  useEffect(() => {
+    const ids = sections.flatMap((s) => [s.id, ...s.items.map((i) => i.id)]);
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id);
+      },
+      { rootMargin: "-25% 0px -65% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return active;
+};
+
 const BrandBook = () => {
+  const active = useActive();
   return (
     <div className="bg-white text-[#0C0C21]">
       <div className="w-full max-w-[1400px] mx-auto px-7 sm:px-14 lg:px-16 pt-32 pb-24">
-        <div className="space-y-24">
-          <section id="introduction" className="scroll-mt-28">
-            <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-center text-center">
               <SpaceBadge>Code Space brand guidelines</SpaceBadge>
               <h1 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-medium leading-snug">Design assets and guidelines</h1>
               <p className="mt-3 max-w-xl text-lg subtitle">Everything you need to use the Code Space name, logo and colours the right way.</p>
@@ -216,7 +279,11 @@ const BrandBook = () => {
                 <Download size={16} />
                 Download brand kit
               </button>
-            </div>
+        </div>
+        <div className="mt-16 flex gap-14">
+          <Nav active={active} />
+          <div className="min-w-0 flex-1 space-y-24">
+          <section id="introduction" className="scroll-mt-28">
             <HeroLogo />
             <Captions
               items={[
@@ -227,13 +294,6 @@ const BrandBook = () => {
                 </>,
               ]}
             />
-            <div className="mt-10 flex flex-wrap gap-2">
-              {links.map((l) => (
-                <a key={l.id} href={`#${l.id}`} className="inline-flex h-9 items-center rounded-full bg-[#F7F7F7] px-4 text-[13px] font-medium text-[#0C0C21]/70 hover:text-[#0C0C21] transition-colors">
-                  {l.label}
-                </a>
-              ))}
-            </div>
           </section>
 
           <div id="trademarks" className="scroll-mt-28 space-y-24">
@@ -423,6 +483,7 @@ const BrandBook = () => {
                 </button>
               </div>
             </Sheet>
+          </div>
         </div>
       </div>
     </div>
