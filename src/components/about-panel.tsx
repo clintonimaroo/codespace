@@ -17,10 +17,10 @@ const H = 700;
 
 const makeRays = () => {
   const cx = W / 2;
-  const cy = 820;
+  const cy = 840;
   const n = 15;
-  const a0 = (8 * Math.PI) / 180;
-  const a1 = (172 * Math.PI) / 180;
+  const a0 = 0.1;
+  const a1 = Math.PI - 0.1;
   const step = (a1 - a0) / n;
   const R = 2400;
   const pt = (r: number, ang: number) => `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy - r * Math.sin(ang)).toFixed(1)}`;
@@ -29,7 +29,7 @@ const makeRays = () => {
     const w = step * 0.5;
     const d = step * 0.22 * (i % 2 ? 1 : -1);
     const rm = 520 + (i % 3) * 190;
-    return `M${pt(120, t)} L${pt(rm, t)} L${pt(rm, t + d)} L${pt(R, t + d)} L${pt(R, t + d + w)} L${pt(rm, t + d + w)} L${pt(rm, t + w)} L${pt(120, t + w)}Z`;
+    return `M${pt(150, t)} L${pt(rm, t)} L${pt(rm, t + d)} L${pt(R, t + d)} L${pt(R, t + d + w)} L${pt(rm, t + d + w)} L${pt(rm, t + w)} L${pt(150, t + w)}Z`;
   });
 };
 
@@ -40,11 +40,12 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: -headerHeight }}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
         {rayPaths.map((d, i) => (
-          <path key={i} d={d} fill="#4F4DC4" />
+          <path key={i} d={d} fill="#4A49BC" />
         ))}
+        <path d={`M${W / 2 - 100} ${H} A100 100 0 0 1 ${W / 2 + 100} ${H}Z`} fill="#C9C8F5" />
       </svg>
     </div>
-    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-16 text-white">
+    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-24 text-white">
       <div>
         <p className="text-[15px] font-medium">About Us</p>
         <ul className="mt-5 space-y-5">
