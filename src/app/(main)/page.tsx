@@ -17,7 +17,7 @@ import Container from "@/components/container";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { UpcomingEvent, UpcomingEvents } from "@/types";
-import VideoPlayer from "@/components/ui/video";
+import HeroReel from "@/components/hero-reel";
 
 interface Stat {
   name: string;
@@ -169,19 +169,8 @@ const Home = () => {
             </Button>
           </motion.div>
         </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="relative w-full mt-8"
-        >
-          <VideoPlayer
-            src="https://res.cloudinary.com/djar0mexx/video/upload/v1749445414/cla8vipy2kkaaquicexh.mp4"
-            autoPlay
-            youtubeLink="https://www.youtube.com/watch?v=9wDcD6T6OqY&t=2s"
-          />
-        </motion.div>
       </Container>
+      <HeroReel />
 
       <section className="h-full bg-[#5c5ad1] flex items-center">
         <Container className="h-full flex flex-col bg-cover py-20 bg-top bg-no-repeat bg-[url('/images/what-we-do-bg.svg')]">
