@@ -3,7 +3,7 @@ import React from "react";
 
 const INK = "#1E1B4B";
 
-export type NoteKind = "people" | "rocket" | "megaphone" | "shapes";
+export type NoteKind = "people" | "rocket" | "megaphone" | "shapes" | "newspaper";
 
 const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
   people: {
@@ -35,6 +35,16 @@ const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
       "M42 44l9 5-3 2 8 4",
     ],
     hatch: ["M34 20l2 24M31 20l2 24"],
+  },
+  newspaper: {
+    lines: [
+      "M8 12h40v38c0 3-2 5-5 5H12c-3 0-4-2-4-4z",
+      "M48 20h6v30c0 3-2 5-5 5",
+      "M14 19h28",
+      "M14 26h12v11H14z",
+      "M30 27h12M30 32h12M30 37h10M14 43h28M14 48h22",
+    ],
+    hatch: ["M15 35l9-8M18 37l7-6"],
   },
   shapes: {
     lines: [
