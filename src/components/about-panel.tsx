@@ -50,7 +50,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
       ))}
     </div>
     </div>
-    <Container className="relative grid grid-cols-3 gap-14 pt-4 pb-28 text-white">
+    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-28 text-white">
       <div>
         <p className="text-[15px] font-medium">About Us</p>
         <ul className="mt-5 space-y-5">
@@ -86,7 +86,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
 
       <div>
         <p className="text-[15px] font-medium">Support the mission</p>
-        <p className="mt-5 max-w-xs text-[13px] text-white/75">
+        <p className="mt-5 max-w-[260px] text-[13px] text-white/75">
           Your donation funds hackathons, mentorship and learning resources for young builders across Africa.
         </p>
         <Link
