@@ -8,8 +8,8 @@ import Container from "@/components/container";
 export const aboutItems = [
   { name: "About Code Space", desc: "Who we are and why we started", href: "/about-us", icon: Users },
   { name: "Initiatives", desc: "Hackathons, events and programmes", href: "/events", icon: Rocket },
-  { name: "Press", desc: "Code Space in the news", href: "/press", icon: Newspaper },
-  { name: "Brand guidelines", desc: "Logos, colours and how to use them", href: "/brand-guidelines", icon: Shapes },
+  { name: "Media", desc: "Code Space in the news", href: "/press", icon: Newspaper },
+  { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", icon: Shapes },
 ];
 
 const skyline: { h: number[]; c: string[] }[] = [
