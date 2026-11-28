@@ -65,7 +65,7 @@ export default async function GalleryPage() {
       <Container className="pt-32 md:pt-40 pb-10 md:pb-14">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="space-y-4">
-            <SpaceBadge>Code Space gallery</SpaceBadge>
+            <SpaceBadge>Our gallery</SpaceBadge>
             <h1 className="font-medium text-3xl md:text-5xl leading-tight">Who can you spot here?</h1>
           </div>
           <p className="max-w-md text-lg subtitle">
@@ -86,7 +86,7 @@ export default async function GalleryPage() {
                       alt={album.coverImage.alt || album.event}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-cover"
                     />
                   )}
                 </div>
