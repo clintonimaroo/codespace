@@ -101,13 +101,14 @@ const Home = () => {
   return (
     <>
       {/* Hero Section */}
-      <Container className="text-center flex flex-col container gap-5 py-10 md:pb-32 md:pt-16 content-center">
+      <Container className="text-center flex flex-col container gap-5 pb-10 pt-16 md:pb-32 md:pt-28 content-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           className="space-y-3 md:space-y-5 flex-col flex items-start text-left md:text-center md:justify-center w-full md:items-center"
         >
+          {/*
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -117,6 +118,7 @@ const Home = () => {
               <SpaceBadge>Read clinton&apos;s letter</SpaceBadge>
             </Link>
           </motion.div>
+          */}
           <motion.h1
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
