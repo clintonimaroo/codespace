@@ -44,7 +44,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
         ))}
       </svg>
     </div>
-    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-12 text-white">
+    <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-32 text-white">
       <div>
         <p className="text-[15px] font-medium">About Us</p>
         <ul className="mt-5 space-y-5">
