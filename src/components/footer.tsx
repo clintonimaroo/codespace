@@ -46,7 +46,7 @@ const Footer = ({ variant = "light" }: FooterProps) => {
           <li className="text-primary font-medium mb-3">Quick Links</li>
           {quick_links.map((social) => (
             <li key={social.name} className={`footer-link origin-left ${linkColor}`}>
-              <Link href={social.href} className="capitalize">
+              <Link href={social.href}>
                 {social.name}
               </Link>
             </li>
@@ -56,7 +56,7 @@ const Footer = ({ variant = "light" }: FooterProps) => {
           <li className="text-primary font-medium mb-3">Others</li>
           {other_links.map((social) => (
             <li key={social.name} className={`footer-link origin-left ${linkColor}`}>
-              <Link href={social.href} className="capitalize">
+              <Link href={social.href}>
                 {social.name}
               </Link>
             </li>
