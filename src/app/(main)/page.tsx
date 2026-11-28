@@ -101,7 +101,7 @@ const Home = () => {
   return (
     <>
       {/* Hero Section */}
-      <Container className="text-center flex flex-col container gap-5 pb-10 pt-16 md:pb-32 md:pt-28 content-center">
+      <Container className="text-center flex flex-col container gap-5 pb-10 pt-24 md:pb-32 md:pt-44 content-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
