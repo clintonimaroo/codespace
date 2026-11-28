@@ -159,7 +159,7 @@ const ColourStack = () => {
 const BrandBook = () => {
   return (
     <div className="bg-white text-[#0C0C21]">
-      <div className="w-full max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16 pt-32 pb-24">
+      <div className="w-full max-w-[1400px] mx-auto px-7 sm:px-14 lg:px-16 pt-32 pb-24">
         <div className="space-y-24">
           <section id="introduction" className="scroll-mt-28">
             <div className="flex flex-col items-center text-center">
