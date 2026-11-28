@@ -8,8 +8,13 @@ import Container from "@/components/container";
 export const aboutItems = [
   { name: "About Code Space", desc: "Who we are and why we started", href: "/about-us", kind: "people" as NoteKind },
   { name: "Initiatives", desc: "Hackathons, events and programmes", href: "/events", kind: "rocket" as NoteKind },
-  { name: "Media", desc: "Code Space in the news", href: "/media", kind: "megaphone" as NoteKind },
+  { name: "Our Team", desc: "The people building Code Space", href: "/team", kind: "team" as NoteKind },
   { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", kind: "shapes" as NoteKind },
+];
+
+export const mediaItems = [
+  { name: "Blog", desc: "Stories and updates from the community", href: "/blog", kind: "notebook" as NoteKind },
+  { name: "Press", desc: "Code Space in the news", href: "/media", kind: "megaphone" as NoteKind },
 ];
 
 const W = 1600;
@@ -35,7 +40,7 @@ const makeRays = () => {
 
 export const rayPaths = makeRays();
 
-const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
+const AboutPanel = ({ headerHeight = 110, menu = "about" }: { headerHeight?: number; menu?: "about" | "media" }) => (
   <div className="relative">
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: -headerHeight }}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
@@ -46,9 +51,9 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
     </div>
     <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-[88px] text-white">
       <div>
-        <p className="text-[15px] font-medium">About Us</p>
+        <p className="text-[15px] font-medium">{menu === "media" ? "Media" : "About Us"}</p>
         <ul className="mt-5 space-y-5">
-          {aboutItems.map((item, idx) => {
+          {(menu === "media" ? mediaItems : aboutItems).map((item, idx) => {
             return (
               <li key={item.href}>
                 <Link href={item.href} className="group flex items-center gap-4">
@@ -66,29 +71,53 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
         </ul>
       </div>
 
-      <div>
-        <p className="text-[15px] font-medium">How Code Space started</p>
-        <Link href="/about-us" className="group mt-5 block">
-          <div className="relative aspect-[16/9] overflow-hidden">
-            <Image src="/images/about-dropdown.jpg" alt="Code Spacers cheering at Fusion Tech Fest" fill sizes="400px" loading="eager" className="object-cover" />
+      {menu === "media" ? (
+        <>
+          <div>
+            <p className="text-[15px] font-medium">Got a story to tell?</p>
+            <p className="mt-5 max-w-[260px] text-[13px] text-white/75">
+              Code, hot takes, your journey or the thing you built at 2am. We&apos;d love to put it on our blog with your name on it.
+            </p>
+            <Link href="/contact-us" className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Get in touch</Link>
           </div>
-          <p className="mt-4 text-[13px] text-white/75">Where we came from, what we&apos;ve built so far and where we&apos;re going next.</p>
-          <span className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Read our story</span>
-        </Link>
-      </div>
 
-      <div>
-        <p className="text-[15px] font-medium">Support the mission</p>
-        <p className="mt-5 max-w-[260px] text-[13px] text-white/75">
-          Your donation funds hackathons, mentorship and learning resources for young builders across Africa.
-        </p>
-        <Link
-          href="/donate"
-          className="mt-5 inline-flex h-11 items-center bg-white px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-[#5B5AD1]"
-        >
-          Donate today
-        </Link>
-      </div>
+          <div>
+            <p className="text-[15px] font-medium">Press enquiries</p>
+            <p className="mt-5 max-w-[260px] text-[13px] text-white/75">
+              Writing about Code Space? Our logos and brand rules are ready to use, and we&apos;re happy to talk.
+            </p>
+            <a href="mailto:hello@codespaces.org" className="mt-5 inline-flex h-11 items-center bg-white px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-[#5B5AD1]">
+              Email us
+            </a>
+          </div>
+        </>
+      ) : (
+        <>
+          <div>
+            <p className="text-[15px] font-medium">How Code Space started</p>
+            <Link href="/about-us" className="group mt-5 block">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image src="/images/about-dropdown.jpg" alt="Code Spacers cheering at Fusion Tech Fest" fill sizes="400px" loading="eager" className="object-cover" />
+              </div>
+              <p className="mt-4 text-[13px] text-white/75">Where we came from, what we&apos;ve built so far and where we&apos;re going next.</p>
+              <span className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Read our story</span>
+            </Link>
+          </div>
+
+          <div>
+            <p className="text-[15px] font-medium">Support the mission</p>
+            <p className="mt-5 max-w-[260px] text-[13px] text-white/75">
+              Your donation funds hackathons, mentorship and learning resources for young builders across Africa.
+            </p>
+            <Link
+              href="/donate"
+              className="mt-5 inline-flex h-11 items-center bg-white px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-[#5B5AD1]"
+            >
+              Donate today
+            </Link>
+          </div>
+        </>
+      )}
     </Container>
   </div>
 );

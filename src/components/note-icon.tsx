@@ -3,9 +3,20 @@ import React from "react";
 
 const INK = "#1E1B4B";
 
-export type NoteKind = "people" | "rocket" | "megaphone" | "shapes" | "newspaper" | "mic" | "camera" | "pen" | "quote" | "tv" | "notebook" | "spotlight" | "envelope" | "headphones" | "camcorder" | "clapper" | "magazines" | "lightbulb" | "paperplane" | "chat" | "tower" | "book" | "trophy" | "globe" | "coffee" | "pressbadge" | "reporter" | "interviewmic" | "flashcamera";
+export type NoteKind = "people" | "team" | "rocket" | "megaphone" | "shapes" | "newspaper" | "mic" | "camera" | "pen" | "quote" | "tv" | "notebook" | "spotlight" | "envelope" | "headphones" | "camcorder" | "clapper" | "magazines" | "lightbulb" | "paperplane" | "chat" | "tower" | "book" | "trophy" | "globe" | "coffee" | "pressbadge" | "reporter" | "interviewmic" | "flashcamera";
 
 const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
+  team: {
+    lines: [
+      "M25 19c0-4 3-7 7-7s7 3 7 7-3 7-7 7-7-3-7-7z",
+      "M18 52c0-9 6-15 14-15s14 6 14 15z",
+      "M8 25c0-3 2.500-5.500 5.500-5.500S19 22 19 25s-2.500 5.500-5.500 5.500S8 28 8 25z",
+      "M3 47c0-6.500 4.500-10.500 10.500-10.500 2 0 3.500.5 5 1.500",
+      "M45 25c0-3 2.500-5.500 5.500-5.500S56 22 56 25s-2.500 5.500-5.500 5.500S45 28 45 25z",
+      "M61 47c0-6.500-4.500-10.500-10.500-10.500-2 0-3.500.5-5 1.500",
+    ],
+    hatch: ["M22 49l7-7M27 51l10-10M35 51l7-7"],
+  },
   people: {
     lines: [
       "M16 22c0-5 3.500-8.500 8-8.500s8.500 3.500 8.500 8.500-3.500 8.500-8.500 8.500S16 27 16 22z",
@@ -192,7 +203,7 @@ const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
   },
 };
 
-const original: NoteKind[] = ["people", "rocket", "megaphone", "shapes"];
+const original: NoteKind[] = ["people", "team", "rocket", "megaphone", "shapes"];
 
 const Sketch = ({ k, ink = INK }: { k: NoteKind; ink?: string }) => {
   const a = art[k];

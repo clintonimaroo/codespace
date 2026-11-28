@@ -1,3 +1,4 @@
+// Clinton Imaro was here on 28th November 2026.
 "use client";
 import React from "react";
 import { LogoLarge } from "./brand";
@@ -17,14 +18,20 @@ import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import Container from "@/components/container";
 import SlideButton from "@/components/slide-button";
 import Image from "next/image";
-import AboutPanel, { aboutItems } from "@/components/about-panel";
+import AboutPanel, { aboutItems, mediaItems } from "@/components/about-panel";
 import WordmarkWhite from "@/assets/images/wordmark-white.png";
 import { ChevronDown } from "lucide-react";
 
 const NavBar = () => {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
-  const [aboutOpen, setAboutOpen] = React.useState(false);
+  const [menu, setMenu] = React.useState<"about" | "media" | null>(null);
+  const aboutOpen = menu !== null;
+  const [shown, setShown] = React.useState<"about" | "media">("about");
+  const menus: Record<string, { key: "about" | "media"; items: { href: string }[] }> = {
+    "/about-us": { key: "about", items: aboutItems.filter((i) => i.href !== "/events") },
+    "/media": { key: "media", items: mediaItems },
+  };
   const wrapRef = React.useRef<HTMLDivElement>(null);
   const [headH, setHeadH] = React.useState(110);
   React.useLayoutEffect(() => {
@@ -37,7 +44,7 @@ const NavBar = () => {
   React.useEffect(() => {
     if (!aboutOpen) return;
     const onDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setAboutOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setMenu(null);
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
@@ -47,11 +54,11 @@ const NavBar = () => {
 
   React.useEffect(() => {
     setOpen(false);
-    setAboutOpen(false);
+    setMenu(null);
   }, [pathname]);
 
   React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setAboutOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(null);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -141,18 +148,22 @@ const NavBar = () => {
 
         <ul className={cn("lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans transition-colors duration-[250ms]", aboutOpen && "text-white")}>
           {links.map((link) =>
-            link.href === "/about-us" ? (
+            menus[link.href] ? (
               <li key={link.name}>
                 <button
-                  onClick={() => setAboutOpen((o) => !o)}
-                  aria-expanded={aboutOpen}
+                  onClick={() => {
+                    const key = menus[link.href].key;
+                    setShown(key);
+                    setMenu((m) => (m === key ? null : key));
+                  }}
+                  aria-expanded={menu === menus[link.href].key}
                   className={cn(
                     "inline-flex items-center gap-1 transition-colors duration-[250ms]",
-                    aboutOpen ? "text-white" : aboutItems.some((i) => i.href !== "/events" && pathname.startsWith(i.href)) ? "text-primary" : "hover:text-primary",
+                    aboutOpen ? "text-white" : menus[link.href].items.some((i) => pathname.startsWith(i.href)) ? "text-primary" : "hover:text-primary",
                   )}
                 >
                   {link.name}
-                  <ChevronDown size={14} className={cn("transition-transform duration-200", aboutOpen && "rotate-180")} />
+                  <ChevronDown size={14} className={cn("transition-transform duration-200", menu === menus[link.href].key && "rotate-180")} />
                 </button>
               </li>
             ) : (
@@ -215,10 +226,10 @@ const NavBar = () => {
                       >
                         {link.name}
                       </Link>
-                      {link.href === "/about-us" && (
+                      {menus[link.href] && (
                         <div className="mt-3 ml-1 space-y-2.5">
-                          {aboutItems
-                            .filter((i) => i.href !== "/about-us")
+                          {(link.href === "/media" ? mediaItems : aboutItems)
+                            .filter((i) => i.href !== link.href)
                             .map((i) => (
                               <Link key={i.href} href={i.href} className="block text-base text-black/60 hover:text-primary">
                                 {i.name}
@@ -251,7 +262,7 @@ const NavBar = () => {
           aboutOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none",
         )}
       >
-        <AboutPanel headerHeight={headH} />
+        <AboutPanel headerHeight={headH} menu={shown} />
       </div>
       </div>
     </>

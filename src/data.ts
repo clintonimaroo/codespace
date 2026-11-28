@@ -203,7 +203,7 @@ export const links = [
   { name: "Donate", href: "/donate" },
   { name: "Events", href: "/events" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Blog", href: "/blog" },
+  { name: "Media", href: "/media" },
   { name: "Contact us", href: "/contact-us" },
 ];
 
