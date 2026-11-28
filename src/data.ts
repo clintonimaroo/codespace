@@ -216,6 +216,7 @@ export const quick_links = [
 ];
 
 export const other_links = [
+  { name: "Spacer's Hack", href: "https://hackathon.codespaces.org" },
   { name: "Code of Conduct", href: "/code-of-conduct" },
 ];
 
