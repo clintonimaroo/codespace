@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import Container from "@/components/container";
+import AboutMenu, { aboutItems } from "@/components/about-menu";
 
 const NavBar = () => {
   const pathname = usePathname();
@@ -97,24 +98,28 @@ const NavBar = () => {
       )}
 
       {/* NavBar */}
-      <Container className="container flex items-center justify-between py-8 md:pb-8 md:pt-4">
+      <Container className="container relative flex items-center justify-between py-8 md:pb-8 md:pt-4">
         <Link href={"/"}>
           <LogoLarge />
         </Link>
 
-        <ul className="lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans">
-          {links.map((link) => (
-            <li
-              key={link.name}
-              className={cn({
-                "text-primary": pathname.startsWith(link.href),
-              })}
-            >
-              <Link className="hover:text-primary" href={link.href}>
-                {link.name}
-              </Link>
-            </li>
-          ))}
+        <ul className="lg:flex flex-row items-center gap-x-5 hidden">
+          {links.map((link) =>
+            link.href === "/about-us" ? (
+              <AboutMenu key={link.name} />
+            ) : (
+              <li
+                key={link.name}
+                className={cn("font-duplicateSans", {
+                  "text-primary": pathname.startsWith(link.href),
+                })}
+              >
+                <Link className="hover:text-primary" href={link.href}>
+                  {link.name}
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
         <Button size={"sm"} className="hidden lg:block">
           <a
@@ -168,6 +173,17 @@ const NavBar = () => {
                       >
                         {link.name}
                       </Link>
+                      {link.href === "/about-us" && (
+                        <div className="mt-3 ml-1 space-y-2.5">
+                          {aboutItems
+                            .filter((i) => i.href !== "/about-us")
+                            .map((i) => (
+                              <Link key={i.href} href={i.href} className="block text-base text-black/60 hover:text-primary">
+                                {i.name}
+                              </Link>
+                            ))}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </nav>
