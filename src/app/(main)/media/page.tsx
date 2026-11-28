@@ -12,7 +12,7 @@ import { Pic, hand, mono } from "@/components/Blog/parts";
 
 export const metadata: Metadata = pageMeta("/media", "Media", "Press coverage and media resources for Code Space, the Gen Z tech community in Africa.");
 
-const email = "hello@codespaces.org";
+const email = "media@codespaces.org";
 
 async function getPress(): Promise<Press[]> {
   const res = await fetch(`${process.env.BASE_URL}/api/press?limit=50&depth=1&sort=-date`, { next: { revalidate: 60 } });
