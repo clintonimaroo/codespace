@@ -1,10 +1,9 @@
 "use client";
 import useSwr from "swr";
 import BrandsSection from "@/components/brands-section";
-import WhatWeDoStack from "@/components/what-we-do-stack";
+import WhatWeDoStack, { WhatWeDoIntro } from "@/components/what-we-do-stack";
 import ImageCard from "@/components/image-card";
 import JoinSection from "@/components/join-section";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { stats } from "@/data";
 import { CalendarClock, CirclePlayIcon } from "lucide-react";
@@ -211,27 +210,7 @@ const Home = () => {
           </div>
         </Container>
       </section>
-      <Container className="container py-10 w-full">
-        <div className="space-y-5">
-          <Badge>
-            <div className="size-1.5 rounded-full bg-primary" />
-            CODE SPACE
-          </Badge>
-          <h1 className="font-medium text-2xl leading-normal sm:w-4/5 ">
-            What We Do
-          </h1>
-          <p className="text-lg sm:max-w-lg">
-            We are driving the future forward by ensuring that Gen Z tech
-            talents across Africa can access the resources they need to thrive.
-            We are on a mission to connect, empower, and accelerate the careers
-            of Africa&apos;s next generation of tech leaders.
-          </p>
-          <p className="text-lg">
-            {" "}
-            Here&apos;s how we&apos;re making that happen:
-          </p>
-        </div>
-      </Container>
+      <WhatWeDoIntro />
       <WhatWeDoStack />
       <div className="my-20 flex w-full justify-center">
         <Button className="mx-auto" asChild>
