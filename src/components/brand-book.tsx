@@ -1,4 +1,4 @@
-// Created by Clinton Imaro on 27th November 2026.
+// Clinton Imaro was here on 28th November 2026.
 "use client";
 
 import Image, { StaticImageData } from "next/image";
@@ -275,7 +275,7 @@ const BrandBook = () => {
               <SpaceBadge>Code Space brand guidelines</SpaceBadge>
               <h1 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-medium leading-snug"><span className="sr-only">Code Space brand guidelines: </span>Design assets and guidelines</h1>
               <p className="mt-3 max-w-xl text-lg subtitle">Everything you need to use the Code Space name, logo and colours the right way.</p>
-              <button onClick={downloadKit} className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-[#5B5AD1] px-6 text-[14px] font-medium text-white">
+              <button onClick={downloadKit} className="mt-7 inline-flex h-12 items-center gap-2 rounded-none bg-[#5B5AD1] px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-white">
                 <Download size={16} />
                 Download brand kit
               </button>
@@ -477,7 +477,7 @@ const BrandBook = () => {
               </div>
               <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-[14px] text-[#0C0C21]/60">Questions about using the brand? hello@codespaces.org</p>
-                <button onClick={downloadKit} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#5B5AD1] px-6 text-[14px] font-medium text-white">
+                <button onClick={downloadKit} className="inline-flex h-12 items-center gap-2 rounded-none bg-[#5B5AD1] px-5 text-[13px] font-medium uppercase tracking-[0.3px] text-white">
                   <Download size={16} />
                   Download brand kit
                 </button>
