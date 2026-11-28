@@ -19,7 +19,7 @@ export const categories = [
 
 export const catLabel = (c: BlogDoc["category"]) => categories.find((x) => x.key === c)?.label || "Community";
 
-const frames = ["#5B5AD1", "#3E9E5C", "#E0A82E", "#3B8ED8", "#E26D8C", "#8F8EE8"];
+const frames = ["#ECEBFB", "#E4F7EC", "#FFF1C7", "#FDE4EE", "#E1F0FD", "#F3EFE7"];
 export const frameColor = (id: string) => frames[[...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % frames.length];
 
 export const authors = (b: BlogDoc) => {
@@ -74,7 +74,7 @@ const icons: Record<BlogDoc["category"], NoteKind> = { community: "people", even
 
 export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: React.ReactNode; className?: string }) => {
   const c = frameColor(b.id);
-  const line = mix(c, "#ffffff", 0.14);
+  const line = mix(c, "#000000", 0.05);
   return (
     <div
       className={`relative overflow-hidden rounded-[4px] ${className}`}
@@ -87,7 +87,7 @@ export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: R
 
 export const FrameNote = ({ b, size = 120 }: { b: BlogDoc; size?: number }) => {
   const c = frameColor(b.id);
-  return <NoteIcon kind={icons[b.category] || "people"} index={1} size={size} paper={mix(c, "#ffffff", 0.72)} grid={mix(c, "#ffffff", 0.5)} ink={mix(c, "#000000", 0.6)} />;
+  return <NoteIcon kind={icons[b.category] || "people"} index={1} size={size} paper={mix(c, "#000000", 0.08)} grid={mix(c, "#000000", 0.16)} ink={mix(c, "#000000", 0.72)} />;
 };
 
 const names: [string, number, number, number, number][] = [
