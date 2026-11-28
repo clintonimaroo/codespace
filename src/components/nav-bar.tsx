@@ -264,7 +264,7 @@ const NavBar = () => {
       >
         <div className="grid">
           {(["about", "media"] as const).map((m) => (
-            <div key={m} className={cn("[grid-area:1/1]", shown === m ? "visible" : "invisible")} aria-hidden={shown !== m}>
+            <div key={m} className={cn("[grid-area:1/1] [&>div]:h-full", shown === m ? "visible" : "invisible")} aria-hidden={shown !== m}>
               <AboutPanel headerHeight={headH} menu={m} />
             </div>
           ))}
