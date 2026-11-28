@@ -2,11 +2,12 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-import { Download, Plus, Minus, X } from "lucide-react";
+import { Download, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import SpaceBadge from "@/components/space-badge";
 import { Logo as MarkSvg } from "@/components/brand";
 
 import Wordmark from "@/assets/images/wordmark.png";
@@ -17,23 +18,16 @@ import Mark from "@/assets/images/logo.png";
 import MarkWhite from "@/assets/images/logo-white.png";
 import MarkBlack from "@/assets/images/logo-black.png";
 
-const sections = [
-  { id: "introduction", label: "Introduction", items: [] as { id: string; label: string }[] },
-  {
-    id: "trademarks",
-    label: "Trademarks",
-    items: [
-      { id: "logo", label: "Logo" },
-      { id: "clear-space", label: "Clear space" },
-      { id: "colourways", label: "Colourways" },
-      { id: "co-branding", label: "Co-branding" },
-      { id: "misuse", label: "Misuse" },
-    ],
-  },
-  { id: "colour", label: "Colour", items: [] },
-  { id: "typography", label: "Typography", items: [] },
-  { id: "voice", label: "Voice", items: [] },
-  { id: "usage", label: "Usage", items: [] },
+const links = [
+  { id: "logo", label: "Logo" },
+  { id: "clear-space", label: "Clear space" },
+  { id: "colourways", label: "Colourways" },
+  { id: "co-branding", label: "Co-branding" },
+  { id: "misuse", label: "Misuse" },
+  { id: "colour", label: "Colour" },
+  { id: "typography", label: "Typography" },
+  { id: "voice", label: "Voice" },
+  { id: "usage", label: "Usage" },
 ];
 
 const kit = [
@@ -134,67 +128,6 @@ const Dont = ({ label, children }: { label: string; children: React.ReactNode })
   </div>
 );
 
-const Nav = ({ active }: { active: string }) => {
-  const [open, setOpen] = useState("trademarks");
-  return (
-    <nav className="hidden lg:block sticky top-28 self-start w-48 shrink-0">
-      <ul className="space-y-1">
-        {sections.map((s) => {
-          const on = active === s.id || s.items.some((i) => i.id === active);
-          const expanded = open === s.id && s.items.length > 0;
-          return (
-            <li key={s.id}>
-              <div className="flex items-center justify-between">
-                <a href={`#${s.id}`} className={cn("py-1.5 text-[17px] font-medium transition-colors", on ? "text-[#0C0C21]" : "text-[#0C0C21]/35 hover:text-[#0C0C21]/70")}>
-                  {s.label}
-                </a>
-                {s.items.length > 0 && (
-                  <button onClick={() => setOpen(expanded ? "" : s.id)} className="text-[#0C0C21]/35" aria-label={`Toggle ${s.label}`}>
-                    {expanded ? <Minus size={15} /> : <Plus size={15} />}
-                  </button>
-                )}
-              </div>
-              {expanded && (
-                <ul className="mb-2 mt-1 space-y-1 pl-3">
-                  {s.items.map((i) => (
-                    <li key={i.id}>
-                      <a href={`#${i.id}`} className={cn("block py-0.5 text-[14px] transition-colors", active === i.id ? "text-[#5B5AD1]" : "text-[#0C0C21]/40 hover:text-[#0C0C21]/70")}>
-                        {i.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      <button onClick={downloadKit} className="mt-8 inline-flex h-10 items-center gap-2 rounded-full bg-[#5B5AD1] px-5 text-[13px] font-medium text-white">
-        <Download size={15} />
-        Brand kit
-      </button>
-    </nav>
-  );
-};
-
-const useActive = () => {
-  const [active, setActive] = useState("introduction");
-  useEffect(() => {
-    const ids = sections.flatMap((s) => [s.id, ...s.items.map((i) => i.id)]);
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      { rootMargin: "-25% 0px -65% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  return active;
-};
-
 const colours = [
   { name: "Ink", hex: "#0C0C21", rgb: "12, 12, 33", text: "text-white", role: "Text and dark surfaces" },
   { name: "Indigo", hex: "#5B5AD1", rgb: "91, 90, 209", text: "text-white", role: "Primary. Logo, buttons, links" },
@@ -224,38 +157,42 @@ const ColourStack = () => {
 };
 
 const BrandBook = () => {
-  const active = useActive();
-
   return (
     <div className="bg-white text-[#0C0C21]">
-      <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pt-32 pb-24">
-        <div className="flex gap-14">
-          <Nav active={active} />
-          <div className="min-w-0 flex-1 space-y-24">
-            <section id="introduction" className="scroll-mt-28">
-              <div className="relative overflow-hidden rounded-2xl bg-[#5B5AD1] px-6 sm:px-12 lg:px-14 pt-36 sm:pt-52 pb-10 sm:pb-14">
-                <div className="absolute -right-16 -top-16 w-72 sm:w-[420px] opacity-[0.14] [&_path]:fill-white">
-                  <MarkSvg width="100%" height="100%" viewBox="0 0 70 70" />
-                </div>
-                <div className="relative">
-                  <span className="inline-flex h-8 items-center rounded-full bg-white/15 px-3.5 text-[13px] font-medium text-white">Brand guidelines</span>
-                  <h1 className="mt-5 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-white">
-                    Connecting African Gen Zs for growth, impact and success.
-                  </h1>
-                </div>
-              </div>
-              <Captions
-                items={[
-                  "This page covers the basics of the Code Space identity: our logo, colours, type and voice, and how to use them so everything we make looks like it came from the same place.",
-                  "Use it as a reference whenever you design for Code Space, write about us, or put our name next to yours at an event.",
-                  <>
-                    <span className="font-medium text-[#0C0C21]">One ask:</span> keep the marks as they are. If something here doesn&apos;t cover what you need, email hello@codespaces.org before you improvise.
-                  </>,
-                ]}
-              />
-            </section>
+      <div className="w-full max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16 pt-32 pb-24">
+        <div className="space-y-24">
+          <section id="introduction" className="scroll-mt-28">
+            <div className="flex flex-col items-center text-center">
+              <SpaceBadge>Code Space brand guidelines</SpaceBadge>
+              <h1 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-medium leading-snug">Design assets and guidelines</h1>
+              <p className="mt-3 max-w-xl text-lg subtitle">Everything you need to use the Code Space name, logo and colours the right way.</p>
+              <button onClick={downloadKit} className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-[#5B5AD1] px-6 text-[14px] font-medium text-white">
+                <Download size={16} />
+                Download brand kit
+              </button>
+            </div>
+            <Tile className="mt-14 aspect-[16/9] sm:aspect-[21/9] flex items-center justify-center">
+              <Lockup className="text-[26px] sm:text-[40px] lg:text-[52px]" />
+            </Tile>
+            <Captions
+              items={[
+                "This page covers the basics of the Code Space identity: our logo, colours, type and voice, and how to use them so everything we make looks like it came from the same place.",
+                "Use it as a reference whenever you design for Code Space, write about us, or put our name next to yours at an event.",
+                <>
+                  <span className="font-medium text-[#0C0C21]">One ask:</span> keep the marks as they are. If something here doesn&apos;t cover what you need, email hello@codespaces.org before you improvise.
+                </>,
+              ]}
+            />
+            <div className="mt-10 flex flex-wrap gap-2">
+              {links.map((l) => (
+                <a key={l.id} href={`#${l.id}`} className="inline-flex h-9 items-center rounded-full bg-[#F7F7F7] px-4 text-[13px] font-medium text-[#0C0C21]/70 hover:text-[#0C0C21] transition-colors">
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </section>
 
-            <div id="trademarks" className="scroll-mt-28 space-y-24">
+          <div id="trademarks" className="scroll-mt-28 space-y-24">
               <Sheet
                 id="logo"
                 title="Logo"
@@ -462,7 +399,6 @@ const BrandBook = () => {
                 </button>
               </div>
             </Sheet>
-          </div>
         </div>
       </div>
     </div>
