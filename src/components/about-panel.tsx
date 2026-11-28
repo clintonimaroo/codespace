@@ -1,4 +1,4 @@
-// Clinton Imaro was here on 27th November 2026.
+// Clinton Imaro was here on 28th November 2026.
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -33,7 +33,7 @@ const makeRays = () => {
   });
 };
 
-const rayPaths = makeRays();
+export const rayPaths = makeRays();
 
 const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
   <div className="relative">

@@ -18,6 +18,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { UpcomingEvent, UpcomingEvents } from "@/types";
 import HeroReel from "@/components/hero-reel";
+import HeroRays from "@/components/hero-rays";
 
 interface Stat {
   name: string;
@@ -100,8 +101,9 @@ const Home = () => {
 
   return (
     <>
-      {/* Hero Section */}
-      <Container className="text-center flex flex-col container gap-5 pt-10 pb-12 md:pb-24 md:pt-16 content-center">
+      <div className="relative">
+        <HeroRays />
+      <Container className="relative text-center flex flex-col container gap-5 pt-10 pb-12 md:pb-24 md:pt-16 content-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -170,6 +172,7 @@ const Home = () => {
           </motion.div>
         </motion.div>
       </Container>
+      </div>
       <HeroReel />
 
       <section className="h-full bg-[#5c5ad1] flex items-center">
