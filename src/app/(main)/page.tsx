@@ -214,7 +214,7 @@ const Home = () => {
       <WhatWeDoStack />
       <div className="h-20" />
       {/* Goals */}
-      <Container className="container md:grid grid-cols-1 md:grid-cols-3 gap-5 hidden">
+      <Container className="container md:grid grid-cols-1 md:grid-cols-3 gap-5 hidden md:mb-32">
         <h1 className="md:text-5xl text-4xl col-span-1 font-duplicateSans">
           Our Goals
         </h1>
