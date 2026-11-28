@@ -1,7 +1,9 @@
 // Clinton Imaro was here on 28th November 2026.
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import NoteIcon, { NoteKind } from "@/components/note-icon";
 import Container from "@/components/container";
 
@@ -41,26 +43,26 @@ const makeRays = () => {
 export const rayPaths = makeRays();
 
 
-const StoryArt = () => (
-  <div className="relative aspect-[16/9] overflow-hidden bg-[#F1F0FC]" aria-label="Write for the Code Space blog" role="img">
-    <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(#E4E3FA 1px, transparent 1px), linear-gradient(90deg, #E4E3FA 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
-    <div className="absolute left-[8%] top-[14%] w-[58%] -rotate-2 bg-white p-[5%] shadow-[0_14px_30px_-18px_rgba(12,12,33,0.45)]">
-      <p className="text-[9px] font-medium uppercase tracking-[0.6px] text-[#5B5AD1]">Code Space blog</p>
-      <p className="mt-1.5 text-[15px] font-medium leading-[1.15] tracking-[-0.01em] text-[#0C0C21]">Your story goes here.</p>
-      <div className="mt-2.5 space-y-1.5">
-        <span className="block h-[5px] w-full bg-[#ECEBFB]" />
-        <span className="block h-[5px] w-[88%] bg-[#ECEBFB]" />
-        <span className="block h-[5px] w-[70%] bg-[#ECEBFB]" />
+type Post = { id: string; title: string; featuredImage?: { url?: string; alt?: string } };
+
+const LatestPost = () => {
+  const [post, setPost] = useState<Post | null>(null);
+  useEffect(() => {
+    fetch("/api/blog?limit=1&sort=-createdAt&depth=1")
+      .then((r) => r.json())
+      .then((d) => setPost(d?.docs?.[0] || null))
+      .catch(() => setPost(null));
+  }, []);
+  return (
+    <Link href={post ? `/blog/${post.id}` : "/blog"} className="group mt-5 block">
+      <div className="relative aspect-[16/9] overflow-hidden bg-white/10">
+        {post?.featuredImage?.url && <Image src={post.featuredImage.url} alt={post.featuredImage.alt || post.title} fill sizes="400px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
       </div>
-      <div className="mt-3 flex items-center gap-1.5">
-        <span className="size-3.5 bg-[#5B5AD1]" />
-        <span className="text-[9px] font-medium text-[#0C0C21]/60">by you</span>
-      </div>
-    </div>
-    <div className="absolute right-[7%] top-[10%] rotate-6"><NoteIcon kind="pen" index={1} size={64} /></div>
-    <div className="absolute bottom-[8%] right-[18%] -rotate-3"><NoteIcon kind="notebook" index={0} size={56} /></div>
-  </div>
-);
+      <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.3px] text-white/60">Latest on the blog</p>
+      <p className="mt-1 line-clamp-2 text-[14px] font-medium group-hover:underline underline-offset-4">{post?.title || "Stories from the community"}</p>
+    </Link>
+  );
+};
 
 const AboutPanel = ({ headerHeight = 110, menu = "about" }: { headerHeight?: number; menu?: "about" | "media" }) => (
   <div className="relative">
@@ -97,11 +99,9 @@ const AboutPanel = ({ headerHeight = 110, menu = "about" }: { headerHeight?: num
         <>
           <div>
             <p className="text-[15px] font-medium">Got a story to tell?</p>
-            <Link href="/contact-us" className="group mt-5 block">
-              <StoryArt />
-              <p className="mt-4 text-[13px] text-white/75">Code, hot takes, your journey or the thing you built at 2am. We&apos;d love it on our blog with your name on it.</p>
-              <span className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Get in touch</span>
-            </Link>
+            <LatestPost />
+            <p className="mt-4 text-[13px] text-white/75">Code, hot takes, your journey or the thing you built at 2am. We&apos;d love it on our blog with your name on it.</p>
+            <Link href="/contact-us" className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Get in touch</Link>
           </div>
 
           <div>
