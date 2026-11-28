@@ -12,15 +12,39 @@ export const aboutItems = [
   { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", icon: Shapes },
 ];
 
-const bands =
-  "repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 46px, transparent 46px 92px)";
+const W = 1000;
+const H = 380;
+
+const makeRays = () => {
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cx = 500;
+  const cy = 430;
+  const n = 30;
+  const a0 = 0.05;
+  const a1 = Math.PI - 0.05;
+  const step = (a1 - a0) / n;
+  const pt = (r: number, ang: number) => `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy - r * Math.sin(ang)).toFixed(1)}`;
+  return Array.from({ length: n }).map((_, i) => {
+    const t = a0 + i * step;
+    const w = step * (0.42 + rnd() * 0.16);
+    const rOut = 760 * (0.62 + rnd() * 0.38);
+    const k = (rnd() - 0.5) * step * 0.5;
+    const inner = rnd() * 0.05;
+    return `M${pt(120, t)} L${pt(rOut, t + k)} L${pt(rOut * (0.96 - inner), t + w + k)} L${pt(120, t + w)}Z`;
+  });
+};
+
+const rayPaths = makeRays();
 
 const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
   <div className="relative">
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: -headerHeight }}>
-      <div className="absolute inset-0" style={{ backgroundImage: bands }} />
-      <div className="absolute bottom-0 left-0 h-32 w-32 bg-[#4A49BC]" style={{ clipPath: "polygon(0 0, 0 100%, 100% 100%)" }} />
-      <div className="absolute bottom-0 right-0 h-20 w-20 bg-[#55B76F]" style={{ clipPath: "polygon(100% 0, 0 100%, 100% 100%)" }} />
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
+        {rayPaths.map((d, i) => (
+          <path key={i} d={d} fill="#4A49BC" />
+        ))}
+      </svg>
     </div>
     <Container className="relative grid grid-cols-3 gap-x-24 pt-4 pb-16 text-white">
       <div>
