@@ -1,6 +1,9 @@
+// Clinton Imaro was here on 28th November 2026.
 import { pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getPayload } from "payload";
+import configPromise from "@payload-config";
 import BrandsSection from "@/components/brands-section";
 import Container from "@/components/container";
 import { BlogsAPIResponse } from "@/types";
@@ -9,10 +12,16 @@ import { Card, Frame, FrameNote, Hero, Pic, Tags, authors, categories, date } fr
 export const metadata: Metadata = pageMeta("/blog", "Blog", "Stories, guides and updates from Code Space, the Gen Z tech community in Africa.");
 
 async function getBlogs(page: number, limit: number, category?: string): Promise<BlogsAPIResponse> {
-  const params = new URLSearchParams({ page: String(page), limit: String(limit), sort: "-createdAt" });
-  if (category) params.set("where[category][equals]", category);
-  const response = await fetch(`${process.env.BASE_URL}/api/blog?${params}`, { next: { revalidate: 60 } });
-  return response.json();
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const result = await payload.find({ collection: "blog", page, limit, depth: 1, select: { content: false }, sort: "-createdAt", overrideAccess: false, where: category ? { category: { equals: category } } : undefined });
+    return result as unknown as BlogsAPIResponse;
+  } catch {
+    const params = new URLSearchParams({ page: String(page), limit: String(limit), sort: "-createdAt" });
+    if (category) params.set("where[category][equals]", category);
+    const response = await fetch(`${process.env.BASE_URL}/api/blog?${params}`, { next: { revalidate: 60 } });
+    return response.json();
+  }
 }
 
 type Props = {

@@ -1,4 +1,8 @@
+// Clinton Imaro was here on 28th November 2026.
 import Container from "@/components/container";
+import { cache } from "react";
+import { getPayload } from "payload";
+import configPromise from "@payload-config";
 import Link from "next/link";
 import CopyLink from "@/components/Blog/CopyLink";
 import { Avatar, Card, Frame, Pic, ShareLinks, Tags, authors, date, mono } from "@/components/Blog/parts";
@@ -79,18 +83,30 @@ export async function generateMetadata(
 }
 
 async function getOthers(id: string): Promise<BlogDoc[]> {
-  const res = await fetch(`${process.env.BASE_URL}/api/blog?limit=4&sort=-createdAt&where[id][not_equals]=${id}`, { next: { revalidate: 60 } });
-  const data = await res.json();
-  return (data.docs || []).slice(0, 3);
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const { docs } = await payload.find({ collection: "blog", limit: 3, depth: 1, select: { content: false }, sort: "-createdAt", overrideAccess: false, where: { id: { not_equals: id } } });
+    return docs as unknown as BlogDoc[];
+  } catch {
+    const res = await fetch(`${process.env.BASE_URL}/api/blog?limit=4&sort=-createdAt&where[id][not_equals]=${id}`, { next: { revalidate: 60 } });
+    const data = await res.json();
+    return (data.docs || []).slice(0, 3);
+  }
 }
 
-async function getBlog(id: string): Promise<BlogDoc | null> {
+const getBlog = cache(async (id: string): Promise<BlogDoc | null> => {
   if (!id || id === "undefined") return null;
-  const response = await fetch(`${process.env.BASE_URL}/api/blog/${id}`, { next: { revalidate: 60 } });
-  if (!response.ok) return null;
-  const data = await response.json();
-  return data?.id ? data : null;
-}
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const doc = await payload.findByID({ collection: "blog", id, overrideAccess: false, disableErrors: true });
+    return (doc as unknown as BlogDoc) || null;
+  } catch {
+    const response = await fetch(`${process.env.BASE_URL}/api/blog/${id}`, { next: { revalidate: 60 } });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data?.id ? data : null;
+  }
+});
 
 export default async function BlogPage(props: Props) {
   const params = await props.params;
