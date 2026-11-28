@@ -2,14 +2,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { Users, Rocket, Newspaper, Shapes } from "lucide-react";
+import NoteIcon, { NoteKind } from "@/components/note-icon";
 import Container from "@/components/container";
 
 export const aboutItems = [
-  { name: "About Code Space", desc: "Who we are and why we started", href: "/about-us", icon: Users },
-  { name: "Initiatives", desc: "Hackathons, events and programmes", href: "/events", icon: Rocket },
-  { name: "Media", desc: "Code Space in the news", href: "/press", icon: Newspaper },
-  { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", icon: Shapes },
+  { name: "About Code Space", desc: "Who we are and why we started", href: "/about-us", kind: "people" as NoteKind },
+  { name: "Initiatives", desc: "Hackathons, events and programmes", href: "/events", kind: "rocket" as NoteKind },
+  { name: "Media", desc: "Code Space in the news", href: "/press", kind: "megaphone" as NoteKind },
+  { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", kind: "shapes" as NoteKind },
 ];
 
 const W = 1600;
@@ -48,13 +48,12 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
       <div>
         <p className="text-[15px] font-medium">About Us</p>
         <ul className="mt-5 space-y-5">
-          {aboutItems.map((item) => {
-            const Icon = item.icon;
+          {aboutItems.map((item, idx) => {
             return (
               <li key={item.href}>
-                <Link href={item.href} className="group flex items-start gap-3">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-[#5B5AD1]">
-                    <Icon size={18} strokeWidth={1.75} />
+                <Link href={item.href} className="group flex items-center gap-4">
+                  <span className="inline-flex size-[58px] shrink-0 items-center justify-center">
+                    <NoteIcon kind={item.kind} index={idx} />
                   </span>
                   <span>
                     <span className="block text-[14px] font-medium group-hover:underline underline-offset-4">{item.name}</span>
