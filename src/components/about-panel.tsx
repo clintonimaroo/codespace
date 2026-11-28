@@ -70,7 +70,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
         <p className="text-[15px] font-medium">How Code Space started</p>
         <Link href="/about-us" className="group mt-5 block">
           <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
-            <Image src="/images/reel/reel-19.jpg" alt="Code Space team at Fusion Tech Fest" fill sizes="400px" loading="eager" className="object-cover" />
+            <Image src="/images/highlights/ftf24-03.jpg" alt="Code Space community outside Fusion Tech Fest" fill sizes="400px" loading="eager" className="object-cover" />
           </div>
           <p className="mt-4 text-[13px] text-white/75">Where we came from, what we&apos;ve built so far and where we&apos;re going next.</p>
           <span className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Read our story</span>
