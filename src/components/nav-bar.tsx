@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import Container from "@/components/container";
+import SlideButton from "@/components/slide-button";
 import Image from "next/image";
 import AboutPanel, { aboutItems } from "@/components/about-panel";
 import WordmarkWhite from "@/assets/images/wordmark-white.png";
@@ -168,15 +169,9 @@ const NavBar = () => {
             ),
           )}
         </ul>
-        <Button size={"sm"} className={cn("hidden lg:block transition-colors duration-[250ms]", aboutOpen && "bg-white text-primary hover:bg-white/90")}>
-          <a
-            href="https://forms.gle/hhuLVupnm2F1AGa96"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Join the Community
-          </a>
-        </Button>
+        <SlideButton href="https://forms.gle/hhuLVupnm2F1AGa96" light={aboutOpen} className="hidden h-11 lg:inline-flex">
+          Join our Community
+        </SlideButton>
         <Sheet open={open} onOpenChange={setOpen}>
           <VisuallyHidden.Root>
             <SheetTitle>Menu</SheetTitle>
@@ -240,7 +235,7 @@ const NavBar = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Join the Community
+                    Join our Community
                   </a>
                 </Button>
               </div>

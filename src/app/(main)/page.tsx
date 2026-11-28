@@ -4,13 +4,13 @@ import useSwr from "swr";
 import BrandsSection from "@/components/brands-section";
 import WhatWeDoStack, { WhatWeDoIntro } from "@/components/what-we-do-stack";
 import MissionSection from "@/components/mission-section";
+import SlideButton from "@/components/slide-button";
+import HeroBg from "@/components/hero-bg";
 import ImageCard from "@/components/image-card";
 import JoinSection from "@/components/join-section";
-import { Button } from "@/components/ui/button";
 import { stats } from "@/data";
-import { CalendarClock, CirclePlayIcon } from "lucide-react";
+import { CalendarClock } from "lucide-react";
 import SpaceBadge from "@/components/space-badge";
-import Link from "next/link";
 import { cn, fetcher } from "@/lib/utils";
 import { getEventDateLabel } from "@/lib/event-display";
 import { useEffect, useRef, useState } from "react";
@@ -105,13 +105,16 @@ const Home = () => {
   return (
     <>
       {/* Hero Section */}
-      <Container className="text-center flex flex-col container gap-5 pb-10 pt-16 md:pb-32 md:pt-28 content-center">
+      <section className="relative overflow-hidden bg-white">
+      <HeroBg />
+      <Container className="relative text-center flex flex-col container gap-5 pb-10 pt-[108px] md:pb-32 md:pt-[172px] content-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           className="space-y-3 md:space-y-5 flex-col flex items-start text-left md:text-center md:justify-center w-full md:items-center"
         >
+          {/*
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -121,6 +124,7 @@ const Home = () => {
               <SpaceBadge>Read clinton&apos;s letter</SpaceBadge>
             </Link>
           </motion.div>
+          */}
           <motion.h1
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -140,39 +144,6 @@ const Home = () => {
             of code. Putting developers, designers and founders in the same
             room and giving them a real shot at what&apos;s next.
           </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="flex items-center gap-5 sm:flex-row flex-col sm:w-auto w-full"
-          >
-            <Button
-              className="w-full md:w-fit hover:scale-105 transition-transform"
-              asChild
-            >
-              <a
-                href="https://forms.gle/hhuLVupnm2F1AGa96"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Join the Community
-              </a>
-            </Button>
-            <Button
-              variant={"ghost"}
-              className="[&_svg]:size-6 w-full md:w-fit hover:scale-105 transition-transform"
-              asChild
-            >
-              <a
-                href="https://www.youtube.com/live/DNI2ewOZMTo?si=Vc7QacMn8C9jrQvQ"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <CirclePlayIcon strokeWidth={1.5} size={30} />
-                Watch 2024 Events
-              </a>
-            </Button>
-          </motion.div>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -187,6 +158,7 @@ const Home = () => {
           />
         </motion.div>
       </Container>
+      </section>
 
       <MissionSection />
       <WhatWeDoIntro />
@@ -412,9 +384,9 @@ const Home = () => {
             <h1 className="text-3xl text-center sm:text-left">
               Sponsor a Code Spacer
             </h1>
-            <Button className="font-normal" asChild>
-              <Link href="/donate">Donate Today</Link>
-            </Button>
+            <SlideButton href="/donate" newTab={false} className="h-11 w-fit">
+              Donate Today
+            </SlideButton>
           </div>
           <p className="md:text-right sm:text-left sm:mx-0 text-sm sm:text-base md:text-lg text-balance font-light lg:max-w-lg mx-auto text-center mt-8 md:mt-0 md:max-w-md">
             A lack of resources should never stand in the way of reaching
@@ -551,11 +523,9 @@ const EventCard = ({ event }: { event: UpcomingEvent }) => {
             ))}
           </div>
         )}
-        <Button asChild className="w-fit">
-          <Link href={event?.eventLink}>
-            {event?.callToAction || "Register Now"}
-          </Link>
-        </Button>
+        <SlideButton href={event?.eventLink || "#"} className="h-11 w-fit">
+          {event?.callToAction || "Register Now"}
+        </SlideButton>
       </div>
     </div>
   );

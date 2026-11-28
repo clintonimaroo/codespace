@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Button } from "./ui/button";
+import SlideButton from "@/components/slide-button";
 import Container from "@/components/container";
 
 const JoinSection = () => {
@@ -24,11 +24,9 @@ const JoinSection = () => {
           Be a part of our ever growing community by joining our Telegram
           channel and getting periodic updates.
         </p>
-        <Button className="w-fit mt-7" asChild>
-          <a href="https://forms.gle/hhuLVupnm2F1AGa96" target="_blank" rel="noopener noreferrer">
-            Join the community
-          </a>
-        </Button>
+        <SlideButton href="https://forms.gle/hhuLVupnm2F1AGa96" className="mt-7 h-11 w-fit">
+          Join the community
+        </SlideButton>
       </div>
     </Container>
   );
