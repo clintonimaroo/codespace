@@ -17,7 +17,7 @@ export function WhatWeDoIntro() {
       <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-20 md:grid-cols-12 md:gap-12 md:px-10 md:py-28">
         <div className="md:col-span-7">
           <p className="text-[14px] font-semibold uppercase tracking-[0.04em] text-[#5B5AD1]">What we do</p>
-          <h2 className={`${display.className} mt-5 text-[30px] leading-[1.45] text-[#0C0C21] sm:text-[40px] md:text-[52px]`}>Africa&apos;s next tech leaders are already here.</h2>
+          <h2 className="mt-3 max-w-[620px] text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#0C0C21] md:text-[48px]">Africa&apos;s next tech leaders are already here.</h2>
         </div>
         <div className="self-end md:col-span-5">
           <p className="text-[17px] leading-[1.7] text-[#4B5266] md:text-[18px]">We make sure Gen Z tech talent across Africa can reach the resources, people and opportunities they need to thrive. We connect them, back them and help them move faster, through hackathons, challenges and events built around real work.</p>
