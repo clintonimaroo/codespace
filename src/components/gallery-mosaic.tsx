@@ -1,11 +1,10 @@
-// Created by Clinton Imaro on 27th November 2026.
+// Clinton Imaro was here on 28th November 2026.
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { Pause, Play } from "lucide-react";
 
 export type MosaicItem = {
   src: string;
@@ -48,40 +47,22 @@ const buildRows = (items: MosaicItem[], width: number, target: number) => {
   return rows;
 };
 
-const R = 15;
-const C = 2 * Math.PI * R;
-
 const Slides = ({ item, index }: { item: MosaicItem; index: number }) => {
   const slides = item.slides ?? [item.src];
   const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const elapsed = useRef(0);
-  const first = useRef(true);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
-  useEffect(() => {
-    if (!playing) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      elapsed.current += now - last;
-      last = now;
-      const d = first.current ? 3000 + (index % 4) * 700 : 3000;
-      if (elapsed.current >= d) {
-        elapsed.current = 0;
-        first.current = false;
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let t: ReturnType<typeof setTimeout>;
+    const next = (d: number) => {
+      t = setTimeout(() => {
         setI((n) => (n + 1) % slides.length);
-        setProgress(0);
-      } else {
-        setProgress(elapsed.current / d);
-      }
-      raf = requestAnimationFrame(tick);
+        next(3000);
+      }, d);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing, slides.length, index]);
+    next(3000 + (index % 4) * 700);
+    return () => clearTimeout(t);
+  }, [slides.length, index]);
+
   return (
     <>
       {slides.map((src, n) => (
@@ -94,20 +75,6 @@ const Slides = ({ item, index }: { item: MosaicItem; index: number }) => {
           className={cn("object-cover transition-opacity duration-1000", n === i ? "opacity-100" : "opacity-0")}
         />
       ))}
-      <button
-        onClick={(e) => {
-          e.preventDefault();
-          setPlaying((p) => !p);
-        }}
-        aria-label={playing ? "Pause" : "Play"}
-        className="absolute right-3 bottom-3 z-10 inline-flex size-9 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-md"
-      >
-        <svg className="absolute inset-0 -rotate-90" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r={R} stroke="white" strokeOpacity="0.3" strokeWidth="2" />
-          <circle cx="18" cy="18" r={R} stroke="white" strokeWidth="2" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - progress)} />
-        </svg>
-        {playing ? <Pause size={12} fill="currentColor" strokeWidth={0} /> : <Play size={12} fill="currentColor" strokeWidth={0} className="ml-0.5" />}
-      </button>
     </>
   );
 };
