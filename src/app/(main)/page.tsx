@@ -1,12 +1,12 @@
 "use client";
 import useSwr from "swr";
 import BrandsSection from "@/components/brands-section";
-import GoalsCard from "@/components/goals-card";
+import WhatWeDoStack from "@/components/what-we-do-stack";
 import ImageCard from "@/components/image-card";
 import JoinSection from "@/components/join-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { stats, what_we_do } from "@/data";
+import { stats } from "@/data";
 import { CalendarClock, CirclePlayIcon } from "lucide-react";
 import SpaceBadge from "@/components/space-badge";
 import Link from "next/link";
@@ -230,18 +230,14 @@ const Home = () => {
             {" "}
             Here&apos;s how we&apos;re making that happen:
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-5">
-            {what_we_do.map((item) => (
-              <GoalsCard {...item} key={item.title} />
-            ))}
-          </div>
-          <div className="!my-20 w-full flex justify-center">
-            <Button className="mx-auto" asChild>
-              <Link href="/about-us">Explore more</Link>
-            </Button>
-          </div>
         </div>
       </Container>
+      <WhatWeDoStack />
+      <div className="my-20 flex w-full justify-center">
+        <Button className="mx-auto" asChild>
+          <Link href="/about-us">Explore more</Link>
+        </Button>
+      </div>
       {/* Goals */}
       <Container className="container md:grid grid-cols-1 md:grid-cols-3 gap-5 hidden">
         <h1 className="md:text-5xl text-4xl col-span-1 font-duplicateSans">
