@@ -1,7 +1,7 @@
 // Created by Clinton Imaro on 27th November 2026.
 import React from "react";
 
-const INK = "#1E1B4B";
+const INK = "#FFFFFF";
 
 export type NoteKind = "people" | "rocket" | "megaphone" | "shapes";
 
