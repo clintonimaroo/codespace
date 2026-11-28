@@ -1,37 +1,11 @@
 import Container from "@/components/container";
-import Image from "next/image";
+import Link from "next/link";
+import CopyLink from "@/components/Blog/CopyLink";
+import { Avatar, Card, Frame, Pic, ShareLinks, Tags, authors, date, mono } from "@/components/Blog/parts";
 import { BlogDoc } from "@/types";
 import { LexicalRenderer } from "@/components/lexical-renderer";
-import { ArrowUpRight } from "lucide-react";
 import { Metadata, ResolvingMetadata } from "next";
 import Script from "next/script";
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString)
-    .toLocaleDateString("en-US", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    })
-    .replace(",", "");
-};
-
-const formatAuthors = (blog: BlogDoc, isMobile: boolean = false) => {
-  if (isMobile || !blog.collaborators || blog.collaborators.length === 0) {
-    return blog.author.name;
-  }
-
-  const collaboratorNames = blog.collaborators.map(c => c.name);
-  if (collaboratorNames.length === 1) {
-    return `${blog.author.name} and ${collaboratorNames[0]}`;
-  } else if (collaboratorNames.length === 2) {
-    return `${blog.author.name}, ${collaboratorNames[0]} and ${collaboratorNames[1]}`;
-  } else {
-    const lastCollaborator = collaboratorNames[collaboratorNames.length - 1];
-    const otherCollaborators = collaboratorNames.slice(0, -1).join(", ");
-    return `${blog.author.name}, ${otherCollaborators}, and ${lastCollaborator}`;
-  }
-};
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -107,29 +81,11 @@ export async function generateMetadata(
   };
 }
 
-const SubscribeCard = () => {
-  return (
-    <div
-      className="rounded-[10px] p-6 md:p-12 text-center min-h-[250px] md:h-[300px] flex flex-col justify-center mb-8"
-      style={{
-        backgroundImage: "url(https://i.postimg.cc/htZ2Q45M/subscribe-bg.png)",
-        backgroundSize: "cover",
-      }}
-    >
-      <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-        Looking to Connect with Other&nbsp;Gen Zs&nbsp;
-        <br className="hidden md:block" /> in Tech?
-      </h3>
-
-      <button className="bg-white text-primary px-4 md:px-6 py-3 rounded-full font-medium mt-4 hover:bg-gray-100 transition-colors flex items-center gap-2 mx-auto group">
-        <a href="https://forms.gle/hhuLVupnm2F1AGa96" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-          Join the Community
-          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
-      </button>
-    </div>
-  );
-};
+async function getOthers(id: string): Promise<BlogDoc[]> {
+  const res = await fetch(`${process.env.BASE_URL}/api/blog?limit=4&sort=-createdAt&where[id][not_equals]=${id}`, { next: { revalidate: 60 } });
+  const data = await res.json();
+  return (data.docs || []).slice(0, 3);
+}
 
 async function getBlog(id: string): Promise<BlogDoc> {
   const BASE_URL = process.env.BASE_URL;
@@ -199,6 +155,8 @@ export default async function BlogPage(props: Props) {
     keywords: blog.tags?.join(", "),
   };
 
+  const others = await getOthers(blog.id);
+
   return (
     <>
       <Script
@@ -206,98 +164,54 @@ export default async function BlogPage(props: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Container className="container space-y-2 py-2 px-6 md:px-8">
-        <div className="flex flex-col md:flex-row gap-8">
-          <div className="flex-1">
-            <div className="mt-2 md:mt-20">
-              <div className="text-[#475467] text-[14px] mb-3 md:hidden flex items-center gap-2">
-                <span>{formatAuthors(blog, true)}</span>
-                <span>•</span>
-                <span>{formatDate(blog.createdAt)}</span>
-              </div>
-              <div className="flex flex-col gap-4">
-                <div className="text-[#475467] text-base hidden md:flex gap-2">
-                  <span>{formatAuthors(blog)}</span>
-                  <span>•</span>
-                  <span>{formatDate(blog.createdAt)}</span>
-                </div>
-                <h1 className="text-[32px] leading-[1.15] tracking-[-0.02em] md:text-4xl font-bold text-[#101828]">
-                  {blog.title}
-                </h1>
-                <div className="hidden md:block text-[#475467] text-xl">
-                  {blog.excerpt}
-                </div>
-              </div>
-              <div className="text-[16px] leading-[1.5] text-[#475467] mt-6 md:hidden line-clamp-2">
-                {blog.excerpt}
-              </div>
+      <style dangerouslySetInnerHTML={{ __html: ".cs-body .md\\:w-64{display:none}" }} />
+      <article className="cs-body bg-white pb-24">
+        <Container className="pt-12">
+          <p className={`text-[11px] uppercase tracking-[0.06em] text-[#4B5266] ${mono.className}`}>{date(blog)}</p>
+          <h1 className="mt-6 max-w-[1000px] text-[40px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#0C0C21] md:text-[68px]">{blog.title}</h1>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 text-[14px]">
+              <Avatar b={blog} />
+              <span className="font-semibold text-[#0C0C21]">{authors(blog)}</span>
             </div>
-
-            <div className="mt-4 md:mt-8 h-[250px] md:h-[600px] bg-[#f8f8f8] relative overflow-hidden rounded-lg">
-              {blog.featuredImage && (
-                <Image
-                  src={blog.featuredImage.url}
-                  alt={blog.featuredImage.alt || blog.title}
-                  fill
-                  className="object-cover w-full h-full rounded-lg"
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                  priority
-                />
+            <Tags b={blog} />
+          </div>
+          {blog.featuredImage && (
+            <Frame b={blog} className="mt-6 px-6 py-10 md:px-20 md:py-16">
+              <Pic src={blog.featuredImage.url} alt={blog.featuredImage.alt || blog.title} className="mx-auto aspect-[16/9] max-w-[900px] rotate-[-1.5deg] rounded-[6px]" sizes="1000px" priority />
+            </Frame>
+          )}
+          <div className="mt-16 grid gap-12 lg:grid-cols-[220px_1fr]">
+            <aside className="order-2 self-start lg:sticky lg:top-28 lg:order-1">
+              <div className="text-[13px] font-semibold text-[#0C0C21]">Share</div>
+              <div className="mt-3 flex items-center gap-2">
+                <CopyLink url={currentUrl} />
+                <ShareLinks x={twitterShareUrl} linkedin={linkedInShareUrl} />
+              </div>
+              {others.length > 0 && (
+                <>
+                  <div className="mt-8 border-t border-[#E6E6EE] pt-4 text-[13px] font-semibold text-[#0C0C21]">Read next</div>
+                  {others.map((r) => (
+                    <Link key={r.id} href={`/blog/${r.id}`} className="block border-t border-[#E6E6EE] py-4 text-[14px] leading-snug text-[#2B2F3A] first-of-type:border-t-0 hover:text-[#5B5AD1]">{r.title}</Link>
+                  ))}
+                </>
               )}
-            </div>
-
-            <div className="mt-6 md:mt-12 text-[18px] md:text-xl text-[#475467] leading-relaxed">
-              <LexicalRenderer content={blog.content} />
-            </div>
-
-            {/* Share article and subscribe section */}
-            <div className="flex flex-col md:flex-row gap-8 md:gap-14 mt-6">
-              <div className="w-full md:w-[232px]">
-                <h4 className="text-[#101828] mb-4 font-medium">
-                  Share article
-                </h4>
-                <div className="flex gap-4">
-                  <a
-                    href={twitterShareUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline flex items-center gap-1 group"
-                  >
-                    Twitter
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                  <a
-                    href={linkedInShareUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline flex items-center gap-1 group"
-                  >
-                    LinkedIn
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                </div>
-              </div>
-              <div className="flex-1">
-                <div className="mb-8">
-                  {blog.tags && blog.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {blog.tags.map((tag, index) => (
-                        <span
-                          key={index}
-                          className="px-3 py-1.5 text-[16px] md:text-sm bg-gray-100 text-gray-700 rounded-full hover:bg-primary hover:text-white transition-all duration-200 cursor-pointer"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-                <SubscribeCard />
-              </div>
+            </aside>
+            <div className="order-1 max-w-[720px] lg:order-2 lg:pl-8">
+              {blog.excerpt && <p className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0C0C21] md:text-[28px]">{blog.excerpt}</p>}
+              <div className="mt-10 text-[17px] leading-[1.7] text-[#2B2F3A]"><LexicalRenderer content={blog.content} /></div>
             </div>
           </div>
-        </div>
-      </Container>
+          {others.length > 0 && (
+            <>
+              <h2 className="mt-24 border-t border-[#E6E6EE] pt-12 text-[28px] font-semibold leading-none tracking-[-0.025em] text-[#0C0C21] md:text-[34px]">More stories</h2>
+              <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+                {others.map((r) => <Card key={r.id} b={r} />)}
+              </div>
+            </>
+          )}
+        </Container>
+      </article>
     </>
   );
 }

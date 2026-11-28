@@ -1,4 +1,4 @@
-// Created by Clinton Imaro on 27th November 2026.
+// Clinton Imaro was here on 28th November 2026.
 import React from "react";
 
 const INK = "#1E1B4B";
@@ -47,32 +47,32 @@ const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
   },
 };
 
-const Sketch = ({ k }: { k: NoteKind }) => {
+const Sketch = ({ k, ink = INK }: { k: NoteKind; ink?: string }) => {
   const a = art[k];
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <g stroke={INK} strokeWidth="2.2" opacity="0.28" transform="translate(.9 .8)">{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
-      <g stroke={INK} strokeWidth="2.2">{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
-      <g stroke={INK} strokeWidth="1.3" opacity="0.8">{a.hatch.map((d, i) => <path key={i} d={d} />)}</g>
+      <g stroke={ink} strokeWidth="2.2" opacity="0.28" transform="translate(.9 .8)">{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
+      <g stroke={ink} strokeWidth="2.2">{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
+      <g stroke={ink} strokeWidth="1.3" opacity="0.8">{a.hatch.map((d, i) => <path key={i} d={d} />)}</g>
     </g>
   );
 };
 
-const NoteIcon = ({ kind, index, size = 58 }: { kind: NoteKind; index: number; size?: number }) => {
-  const id = `note-${kind}`;
+const NoteIcon = ({ kind, index, size = 58, paper = "#C9C8F5", grid = "#A9A8EE", ink }: { kind: NoteKind; index: number; size?: number; paper?: string; grid?: string; ink?: string }) => {
+  const id = `note-${kind}-${paper.slice(1)}`;
   const shape = "M6 9H74V62Q62 61 58 74H6Z";
   return (
     <svg width={size} height={size} viewBox="0 0 80 80" style={{ transform: `rotate(${index % 2 ? 4 : -4}deg)`, overflow: "visible" }} aria-hidden>
       <defs>
         <pattern id={id} width="8" height="8" patternUnits="userSpaceOnUse">
-          <path d="M8 0H0V8" fill="none" stroke="#A9A8EE" strokeWidth="0.7" />
+          <path d="M8 0H0V8" fill="none" stroke={grid} strokeWidth="0.7" />
         </pattern>
       </defs>
-      <path d={shape} fill="#C9C8F5" />
+      <path d={shape} fill={paper} />
       <path d={shape} fill={`url(#${id})`} />
-      <g transform="translate(14 17) scale(0.78)"><Sketch k={kind} /></g>
-      <rect x="-4" y="1" width="26" height="9" fill="#C9C8F5" opacity="0.9" transform="rotate(-38 9 5)" />
-      <rect x="58" y="1" width="26" height="9" fill="#C9C8F5" opacity="0.9" transform="rotate(38 71 5)" />
+      <g transform="translate(14 17) scale(0.78)"><Sketch k={kind} ink={ink} /></g>
+      <rect x="-4" y="1" width="26" height="9" fill={paper} opacity="0.9" transform="rotate(-38 9 5)" />
+      <rect x="58" y="1" width="26" height="9" fill={paper} opacity="0.9" transform="rotate(38 71 5)" />
     </svg>
   );
 };

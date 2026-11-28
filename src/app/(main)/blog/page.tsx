@@ -1,83 +1,103 @@
+import Link from "next/link";
 import BrandsSection from "@/components/brands-section";
-import JoinSection from "@/components/join-section";
 import Container from "@/components/container";
-import Blog from "@/components/Blog/Index";
 import { BlogsAPIResponse } from "@/types";
-import BlogNewsletterForm from "@/components/Blog/BlogNewsletterForm";
+import { Card, Frame, FrameNote, Hero, Pic, Tags, authors, categories, date } from "@/components/Blog/parts";
 
-async function getBlogs(
-  currentPage: number,
-  limit: number
-): Promise<BlogsAPIResponse> {
-  const BASE_URL = process.env.BASE_URL;
-
-  const response = await fetch(
-    `${BASE_URL}/api/blog?page=${currentPage}&limit=${limit}`,
-    {
-      next: { 
-        revalidate: 60 // Cache for 1 minute
-      }
-    }
-  );
-  const data = await response.json();
-
-  return data;
+async function getBlogs(page: number, limit: number, category?: string): Promise<BlogsAPIResponse> {
+  const params = new URLSearchParams({ page: String(page), limit: String(limit), sort: "-createdAt" });
+  if (category) params.set("where[category][equals]", category);
+  const response = await fetch(`${process.env.BASE_URL}/api/blog?${params}`, { next: { revalidate: 60 } });
+  return response.json();
 }
 
 type Props = {
-  searchParams?: Promise<{
-    page?: string;
-  }>;
+  searchParams?: Promise<{ page?: string; category?: string }>;
 };
 
 export default async function BlogPage(props: Props) {
   const searchParams = await props.searchParams;
-  const LIMIT = 10;
   const currentPage = Number(searchParams?.page) || 1;
+  const category = categories.find((c) => c.key === searchParams?.category)?.key;
+  const blogs = await getBlogs(currentPage, 10, category);
+  const docs = blogs.docs || [];
+  const lead = currentPage === 1 ? docs.find((b) => b.isFeatured) || docs[0] : undefined;
+  const rest = docs.filter((b) => b.id !== lead?.id);
+  const side = lead ? rest.slice(0, 2) : [];
+  const grid = lead ? rest.slice(2) : rest;
+  const href = (p: number) => `/blog?${new URLSearchParams({ ...(category ? { category } : {}), ...(p > 1 ? { page: String(p) } : {}) })}`;
 
-  const blogs = await getBlogs(currentPage, LIMIT);
-
-  if (blogs.totalDocs < 1)
-    return (
-      <>
-        <div className="h-[calc(100vh-100px)] flex flex-col items-center justify-center">
-          <p>No blogs yet</p>
-          <p className="text-xl">We are cooking a masterpiece 🧑🏾‍🍳</p>
-        </div>
-        <BrandsSection />
-        <JoinSection />
-      </>
-    );
   return (
-    <div className="">
-      {/* Hero Section */}
-      <section className="py-12 md:py-20">
-        <Container className="space-y-5">
-          <div className="max-w-2xl">
-            <h1 className="font-graphik text-[2rem] md:text-[2.75rem] font-bold text-[#0A1F44] leading-tight mb-3">
-              The Code Space Blog
-            </h1>
-            <p className="text-[#4F6484] text-lg md:text-xl mb-6">
-              Dive into our Insights, stories, and updates from the heart of our community.
-            </p>
-            <BlogNewsletterForm />
-            <p className="text-[#4F6484] text-sm mt-2">
-              You can unsubscribe at any time. Learn more about our{" "}
-              <a href="/privacy-policy" className="text-primary hover:underline">
-                Privacy Policy
-              </a>
-            </p>
-          </div>
-        </Container>
-      </section>
+    <div className="bg-white text-[#0C0C21]">
+      <Hero />
+      <Container className="pb-24 pt-10">
+        <nav className="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#6B7385]">
+          {[{ key: undefined, label: "All" }, ...categories].map((c) => (
+            <Link key={c.label} href={c.key ? `/blog?category=${c.key}` : "/blog"} className={category === c.key ? "font-medium text-[#0C0C21]" : "hover:text-[#0C0C21]"}>{c.label}</Link>
+          ))}
+        </nav>
 
-      <div className="bg-white pb-20">
-        <Container className="mt-12 md:mt-24">
-          <Blog blogs={blogs} currentPage={currentPage} />
-        </Container>
-        <BrandsSection />
-        <JoinSection />
-      </div>
+        {docs.length === 0 && (
+          <div className="rounded-[4px] bg-[#F6F6FB] px-6 py-20 text-center">
+            <p className="text-[18px] font-semibold">No stories here yet</p>
+            <p className="mt-2 text-[14px] text-[#6B7385]">Check back soon, or browse <Link href="/blog" className="text-[#5B5AD1]">all stories</Link>.</p>
+          </div>
+        )}
+
+        {lead && (
+          <>
+            <Link href={`/blog/${lead.id}`} className="block">
+              <Frame b={lead} className="px-6 py-10 md:px-16 md:py-16">
+                <div className="relative mx-auto max-w-[820px] rotate-[-2deg]">
+                  <Pic src={lead.featuredImage?.url} alt={lead.featuredImage?.alt || lead.title} className="aspect-[16/9] rounded-[6px] ring-2 ring-white/80" sizes="900px" priority />
+                  {["-left-1.5 -top-1.5", "-right-1.5 -top-1.5", "-left-1.5 -bottom-1.5", "-right-1.5 -bottom-1.5"].map((c) => (
+                    <span key={c} className={`absolute size-3 bg-white ${c}`} />
+                  ))}
+                </div>
+                <div className="absolute bottom-10 right-16 hidden md:block">
+                  <FrameNote b={lead} />
+                </div>
+              </Frame>
+            </Link>
+            <div className={`mt-10 grid gap-12 md:gap-16 ${side.length ? "md:grid-cols-[1.05fr_1fr]" : ""}`}>
+              <Link href={`/blog/${lead.id}`} className="group block">
+                <h2 className="text-[40px] font-semibold leading-[1.02] tracking-[-0.035em] group-hover:text-[#5B5AD1] md:text-[60px]">{lead.title}</h2>
+                <p className="mt-5 text-[14px] text-[#6B7385]">{date(lead)}</p>
+                <p className="mt-4 text-[14px] font-medium">By {authors(lead)}</p>
+                {lead.excerpt && <p className="mt-4 max-w-[480px] text-[15px] leading-relaxed text-[#5B6478]">{lead.excerpt}</p>}
+                <div className="mt-6"><Tags b={lead} /></div>
+              </Link>
+              {side.length > 0 && (
+                <div className="grid gap-10 sm:grid-cols-2 sm:gap-6">
+                  {side.map((b) => <Card key={b.id} b={b} />)}
+                </div>
+              )}
+            </div>
+          </>
+        )}
+
+        {grid.length > 0 && (
+          <>
+            {lead && <h2 className="mt-24 text-[28px] font-semibold leading-none tracking-[-0.025em] md:text-[34px]">From the community</h2>}
+            <div className={`grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 ${lead ? "mt-10" : "mt-4"}`}>
+              {grid.map((b) => <Card key={b.id} b={b} />)}
+            </div>
+          </>
+        )}
+
+        {blogs.totalPages > 1 && (
+          <div className="mt-20 flex items-center justify-between border-t border-[#EEEEF3] pt-8 text-[14px]">
+            {blogs.hasPrevPage ? <Link href={href(currentPage - 1)} className="rounded-full bg-[#F1F1F6] px-4 py-2 font-medium hover:bg-[#ECEBFB]">Previous</Link> : <span />}
+            <div className="hidden gap-1 sm:flex">
+              {Array.from({ length: blogs.totalPages }, (_, i) => i + 1).map((p) => (
+                <Link key={p} href={href(p)} className={`inline-flex size-9 items-center justify-center rounded-full ${p === currentPage ? "bg-[#0C0C21] text-white" : "text-[#5B6478] hover:bg-[#F1F1F6]"}`}>{p}</Link>
+              ))}
+            </div>
+            {blogs.hasNextPage ? <Link href={href(currentPage + 1)} className="rounded-full bg-[#F1F1F6] px-4 py-2 font-medium hover:bg-[#ECEBFB]">Next</Link> : <span />}
+          </div>
+        )}
+      </Container>
+      <BrandsSection />
     </div>
   );
 }
