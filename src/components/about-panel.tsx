@@ -75,10 +75,13 @@ const AboutPanel = ({ headerHeight = 110, menu = "about" }: { headerHeight?: num
         <>
           <div>
             <p className="text-[15px] font-medium">Got a story to tell?</p>
-            <p className="mt-5 max-w-[260px] text-[13px] text-white/75">
-              Code, hot takes, your journey or the thing you built at 2am. We&apos;d love to put it on our blog with your name on it.
-            </p>
-            <Link href="/contact-us" className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Get in touch</Link>
+            <Link href="/contact-us" className="group mt-5 block">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image src="/images/highlights/ftf24-23.jpg" alt="A speaker sharing his story at Fusion Tech Fest" fill sizes="400px" loading="eager" className="object-cover" />
+              </div>
+              <p className="mt-4 text-[13px] text-white/75">Code, hot takes, your journey or the thing you built at 2am. We&apos;d love it on our blog with your name on it.</p>
+              <span className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Get in touch</span>
+            </Link>
           </div>
 
           <div>
