@@ -21,7 +21,7 @@ const JoinSection = () => {
           JOIN CODE SPACE!!
         </h3>
         <p className="text-gray-800 text-xl md:text-3xl font-duplicateSans">
-          Be a part of our ever growing community by joining our Telegram
+          Be a part of our ever growing community by joining our Slack
           channel and getting periodic updates.
         </p>
         <SlideButton href="https://forms.gle/hhuLVupnm2F1AGa96" className="mt-7 h-11 w-fit">

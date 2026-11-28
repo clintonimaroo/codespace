@@ -216,7 +216,6 @@ export const quick_links = [
 ];
 
 export const other_links = [
-  { name: "Ambassador", href: "/ambassador-program" },
   { name: "Code of Conduct", href: "/code-of-conduct" },
 ];
 
