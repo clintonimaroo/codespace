@@ -1,12 +1,12 @@
 // Created by Clinton Imaro on 28th November 2026.
-import Link from "next/link";
 import type { Metadata } from "next";
 import BrandsSection from "@/components/brands-section";
 import JoinSection from "@/components/join-section";
 import Container from "@/components/container";
 import { Press } from "@/types";
 import { formatDate } from "@/lib/utils";
-import { Canvas, CanvasNote, Hero, Pic, mono, scatter } from "@/components/Blog/parts";
+import { Canvas, CanvasNote, Pic, mono } from "@/components/Blog/parts";
+import NoteIcon from "@/components/note-icon";
 
 export const metadata: Metadata = {
   title: "Media",
@@ -23,15 +23,37 @@ const Source = ({ p }: { p: Press }) => (
   <span className={`rounded-full bg-[#F1F1F6] px-2.5 py-1 text-[10.5px] uppercase tracking-[0.04em] text-[#3B3F4C] ${mono.className}`}>{p.source}</span>
 );
 
+const rays = Array.from({ length: 8 }, (_, i) => {
+  const s = Math.PI * (0.05 + i * 0.12);
+  const e = s + 0.06;
+  return `600,420 ${600 + 900 * Math.cos(s)},${420 - 900 * Math.sin(s)} ${600 + 900 * Math.cos(e)},${420 - 900 * Math.sin(e)}`;
+});
+
+const Header = () => (
+  <section className="relative overflow-hidden border-b border-[#EEEEF3] bg-[#FAFAFC]">
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" className="absolute inset-0 size-full" aria-hidden>
+      {rays.map((p, i) => <polygon key={i} points={p} fill="#F1F1F5" />)}
+    </svg>
+    <Container className="relative grid items-center gap-12 py-16 md:grid-cols-2 md:py-20">
+      <div>
+        <p className="text-[14px] font-medium text-[#5B5AD1]">Media</p>
+        <h1 className="mt-3 max-w-[500px] text-[32px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0C0C21] md:text-[38px]">Where Code Space has been featured, and how to write about us.</h1>
+      </div>
+      <div className="hidden h-[260px] items-center justify-center md:flex">
+        <NoteIcon kind="megaphone" index={1} size={150} paper="#ECECF2" grid="#DCDCE6" />
+      </div>
+    </Container>
+  </section>
+);
+
 export default async function MediaPage() {
   const press = await getPress();
   const lead = press.find((p) => p.featured) || press[0];
   const rest = press.filter((p) => p.id !== lead?.id);
-  const words = Array.from(new Set([...press.map((p) => p.source), "Fusion Tech Fest", "Hackathons", "Gen Z", "Builders", "Lagos", "Community", "Africa", "Tech", "Events"]));
 
   return (
     <div className="bg-white text-[#0C0C21]">
-      <Hero label="Media" title="Where Code Space has been featured, and how to write about us." words={scatter(words)} />
+      <Header />
       <Container className="pb-24 pt-14">
         {press.length === 0 && (
           <div className="rounded-[4px] bg-[#F6F6FB] px-6 py-20 text-center">
@@ -79,18 +101,6 @@ export default async function MediaPage() {
           </>
         )}
 
-        <div className="mt-24 grid gap-4 md:grid-cols-2">
-          <Link href="/brand-guidelines" className="group rounded-[4px] bg-[#ECEBFB] p-8">
-            <p className="text-[13px] font-medium text-[#5B5AD1]">Brand assets</p>
-            <p className="mt-2 text-[22px] font-semibold leading-snug tracking-[-0.02em]">Logos, colours and how to use them</p>
-            <p className="mt-4 text-[14px] font-semibold text-[#5B5AD1] group-hover:underline">Get the brand assets</p>
-          </Link>
-          <a href="mailto:hello@codespaces.org" className="group rounded-[4px] bg-[#E4F7EC] p-8">
-            <p className="text-[13px] font-medium text-[#3E9E5C]">Press enquiries</p>
-            <p className="mt-2 text-[22px] font-semibold leading-snug tracking-[-0.02em]">Writing a story about Code Space? Talk to us.</p>
-            <p className="mt-4 text-[14px] font-semibold text-[#3E9E5C] group-hover:underline">hello@codespaces.org</p>
-          </a>
-        </div>
       </Container>
       <BrandsSection />
       <JoinSection />
