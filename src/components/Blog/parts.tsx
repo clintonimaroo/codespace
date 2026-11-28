@@ -87,7 +87,7 @@ export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: R
 
 export const FrameNote = ({ b, size = 120 }: { b: BlogDoc; size?: number }) => {
   const c = frameColor(b.id);
-  return <NoteIcon kind={icons[b.category] || "people"} index={1} size={size} paper={mix(c, "#000000", 0.08)} grid={mix(c, "#000000", 0.16)} ink="#5B5AD1" />;
+  return <NoteIcon kind={icons[b.category] || "people"} index={1} size={size} paper={mix(c, "#000000", 0.08)} grid={mix(c, "#000000", 0.16)} ink="#1E1B4B" />;
 };
 
 const names: [string, number, number, number, number][] = [
