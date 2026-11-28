@@ -12,26 +12,24 @@ export const aboutItems = [
   { name: "Brand assets", desc: "Logos, colours and how to use them", href: "/brand-guidelines", icon: Shapes },
 ];
 
-const W = 1000;
-const H = 380;
+const W = 1600;
+const H = 700;
 
 const makeRays = () => {
-  let seed = 11;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const cx = 500;
-  const cy = 430;
-  const n = 30;
-  const a0 = 0.05;
-  const a1 = Math.PI - 0.05;
+  const cx = W / 2;
+  const cy = 820;
+  const n = 15;
+  const a0 = (8 * Math.PI) / 180;
+  const a1 = (172 * Math.PI) / 180;
   const step = (a1 - a0) / n;
+  const R = 2400;
   const pt = (r: number, ang: number) => `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy - r * Math.sin(ang)).toFixed(1)}`;
   return Array.from({ length: n }).map((_, i) => {
     const t = a0 + i * step;
-    const w = step * (0.42 + rnd() * 0.16);
-    const rOut = 760 * (0.62 + rnd() * 0.38);
-    const k = (rnd() - 0.5) * step * 0.5;
-    const inner = rnd() * 0.05;
-    return `M${pt(120, t)} L${pt(rOut, t + k)} L${pt(rOut * (0.96 - inner), t + w + k)} L${pt(120, t + w)}Z`;
+    const w = step * 0.5;
+    const d = step * 0.22 * (i % 2 ? 1 : -1);
+    const rm = 520 + (i % 3) * 190;
+    return `M${pt(120, t)} L${pt(rm, t)} L${pt(rm, t + d)} L${pt(R, t + d)} L${pt(R, t + d + w)} L${pt(rm, t + d + w)} L${pt(rm, t + w)} L${pt(120, t + w)}Z`;
   });
 };
 
@@ -42,7 +40,7 @@ const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: -headerHeight }}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
         {rayPaths.map((d, i) => (
-          <path key={i} d={d} fill="#4A49BC" />
+          <path key={i} d={d} fill="#4F4DC4" />
         ))}
       </svg>
     </div>
