@@ -24,6 +24,11 @@ const NavBar = () => {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const [aboutOpen, setAboutOpen] = React.useState(false);
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const [headH, setHeadH] = React.useState(110);
+  React.useLayoutEffect(() => {
+    if (aboutOpen && wrapRef.current) setHeadH(wrapRef.current.offsetHeight);
+  }, [aboutOpen]);
   const [isAnnouncementBannerVisible, setIsAnnouncementBannerVisible] =
     React.useState(true);
 
@@ -110,10 +115,11 @@ const NavBar = () => {
 
       {/* NavBar */}
       <div
+        ref={wrapRef}
         className={cn("relative z-40 transition-colors duration-200", aboutOpen && "bg-[#5B5AD1]")}
         onMouseLeave={() => setAboutOpen(false)}
       >
-      <Container className="container flex items-center justify-between py-8 md:pb-8 md:pt-4">
+      <Container className="container relative z-10 flex items-center justify-between py-8 md:pb-8 md:pt-4">
         <Link href={"/"}>
           {aboutOpen ? (
             <Image src={WordmarkWhite} alt="Code Space" className="h-[18px] w-auto" priority />
@@ -239,7 +245,7 @@ const NavBar = () => {
           aboutOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none",
         )}
       >
-        <AboutPanel />
+        <AboutPanel headerHeight={headH} />
       </div>
       </div>
     </>

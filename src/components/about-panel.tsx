@@ -36,10 +36,11 @@ const skyline: { h: number[]; c: string[] }[] = [
 const rays =
   "repeating-conic-gradient(from 270deg at 50% 100%, rgba(255,255,255,0.07) 0deg 4deg, transparent 4deg 12deg)";
 
-const AboutPanel = () => (
-  <div className="relative overflow-hidden">
-    <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: rays }} />
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end">
+const AboutPanel = ({ headerHeight = 110 }: { headerHeight?: number }) => (
+  <div className="relative">
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: -headerHeight }}>
+    <div className="absolute inset-0" style={{ backgroundImage: rays }} />
+    <div className="absolute inset-x-0 bottom-0 flex items-end">
       {skyline.map((col, i) => (
         <div key={i} className="flex flex-1 flex-col justify-end">
           {col.h.map((h, j) => (
@@ -47,6 +48,7 @@ const AboutPanel = () => (
           ))}
         </div>
       ))}
+    </div>
     </div>
     <Container className="relative grid grid-cols-3 gap-14 pt-4 pb-28 text-white">
       <div>
