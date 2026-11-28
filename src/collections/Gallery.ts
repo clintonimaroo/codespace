@@ -30,6 +30,16 @@ export const Gallery: CollectionConfig = {
       relationTo: "media",
     },
     {
+      name: "photos",
+      label: "Photos",
+      type: "upload",
+      relationTo: "media",
+      hasMany: true,
+      admin: {
+        description: "Extra photos from this event to show in the gallery grid.",
+      },
+    },
+    {
       name: "date",
       label: "Date",
       type: "date",
