@@ -2,7 +2,7 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { Download, X } from "lucide-react";
@@ -159,8 +159,8 @@ const Guides = ({ children, className }: { children: React.ReactNode; className?
   </div>
 );
 
-const Grab = ({ img, name, label = "Download logo", dark, className, children }: { img: StaticImageData; name: string; label?: string; dark?: boolean; className?: string; children: React.ReactNode }) => (
-  <div className={cn("group relative", className)}>
+const Grab = ({ img, name, label = "Download logo", dark, className, style, children }: { img: StaticImageData; name: string; label?: string; dark?: boolean; className?: string; style?: React.CSSProperties; children: React.ReactNode }) => (
+  <div className={cn("group relative", className)} style={style}>
     {children}
     <button
       onClick={() => downloadOne(img, name)}
@@ -237,10 +237,55 @@ const Rules = ({ items, light }: { items: string[]; light?: boolean }) => (
   </div>
 );
 
+const ways = [
+  { name: "White on Indigo", bg: "#5B5AD1", logo: "white", img: art.WordmarkWhite, file: "code-space-logo-white.png" },
+  { name: "Indigo on Cloud", bg: "#F7F7F7", logo: "indigo", img: art.Wordmark, file: "code-space-logo.png" },
+  { name: "White on Ink", bg: "#0C0C21", logo: "white", img: art.WordmarkWhite, file: "code-space-logo-white.png" },
+  { name: "Black on Cloud", bg: "#F7F7F7", logo: "black", img: art.WordmarkBlack, file: "code-space-logo-black.png" },
+] as const;
+
+const HeroBand = () => {
+  const [i, setI] = useState(0);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % ways.length), 3200);
+    return () => clearTimeout(t);
+  }, [i, tick]);
+  const dark = ways[i].bg !== "#F7F7F7";
+  return (
+    <Grab img={ways[i].img} name={ways[i].file} dark={dark} className="transition-colors duration-700" style={{ background: ways[i].bg }}>
+      <div className="relative h-[260px] sm:h-[380px] md:h-[440px]">
+        {ways.map((w, n) => (
+          <div key={w.name} className={cn("absolute inset-0 flex items-center justify-center transition-opacity duration-700", n === i ? "opacity-100" : "opacity-0")}>
+            <Lockup white={w.logo === "white"} black={w.logo === "black"} className="text-[28px] sm:text-[48px] lg:text-[64px]" />
+          </div>
+        ))}
+        <div className="absolute left-5 bottom-4 flex items-center gap-4">
+          <div className="flex gap-1.5">
+            {ways.map((w, n) => (
+              <button
+                key={w.name}
+                aria-label={w.name}
+                onClick={() => {
+                  setI(n);
+                  setTick((t) => t + 1);
+                }}
+                className={cn("h-1.5 rounded-full transition-all duration-500", n === i ? "w-5" : "w-1.5", dark ? (n === i ? "bg-white" : "bg-white/35") : n === i ? "bg-[#0C0C21]" : "bg-[#0C0C21]/20")}
+              />
+            ))}
+          </div>
+          <span className={cn("text-[13px] font-medium transition-colors duration-700", dark ? "text-white/70" : "text-[#0C0C21]/50")}>{ways[i].name}</span>
+        </div>
+      </div>
+    </Grab>
+  );
+};
+
 const BrandBook = () => (
   <div className="bg-white text-[#0C0C21]">
     <Wrap className="pt-36 pb-16">
-      <p className="text-[14px] font-medium text-[#5B5AD1]">Brand guidelines</p>
+      <p className="text-[13px] font-medium uppercase tracking-[0.3px] text-[#5B5AD1]">Brand guidelines</p>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <h1 className="text-5xl md:text-7xl font-medium tracking-tight leading-[1.02]">The Code Space brand</h1>
         <div>
@@ -250,11 +295,7 @@ const BrandBook = () => (
       </div>
     </Wrap>
 
-    <Grab img={art.WordmarkWhite} name="code-space-logo-white.png" dark className="bg-[#5B5AD1]">
-      <Wrap className="py-28 md:py-40 flex justify-center">
-        <Lockup white className="text-[28px] sm:text-[48px] lg:text-[64px]" />
-      </Wrap>
-    </Grab>
+    <HeroBand />
 
     <Wrap className="py-24 space-y-10">
       <Head title="Logo" text="Our mark and wordmark together. Use the full logo wherever there is room, and the mark on its own for small spaces." />
