@@ -13,7 +13,7 @@ export default function HeroReel() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="relative mt-10 aspect-[16/9] max-h-[88vh] w-full overflow-hidden bg-[#0C0C21] md:aspect-[16/8]">
+    <section className="relative aspect-[16/9] max-h-[88vh] w-full overflow-hidden bg-[#0C0C21] md:aspect-[16/8]">
       {shots.map((src, n) => (
         <Image
           key={src}
