@@ -42,7 +42,7 @@ const NavBar = () => {
     return () => document.removeEventListener("mousedown", onDown);
   }, [aboutOpen]);
   const [isAnnouncementBannerVisible, setIsAnnouncementBannerVisible] =
-    React.useState(true);
+    React.useState(false);
 
   React.useEffect(() => {
     setOpen(false);
