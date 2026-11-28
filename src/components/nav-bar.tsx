@@ -15,16 +15,28 @@ import {
 } from "@/components/ui/sheet";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import Container from "@/components/container";
+import Image from "next/image";
+import AboutPanel, { aboutItems } from "@/components/about-panel";
+import WordmarkWhite from "@/assets/images/wordmark-white.png";
+import { ChevronDown } from "lucide-react";
 
 const NavBar = () => {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const [aboutOpen, setAboutOpen] = React.useState(false);
   const [isAnnouncementBannerVisible, setIsAnnouncementBannerVisible] =
     React.useState(true);
 
   React.useEffect(() => {
     setOpen(false);
+    setAboutOpen(false);
   }, [pathname]);
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setAboutOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // Prefetch the most common routes
   React.useEffect(() => {
@@ -97,26 +109,51 @@ const NavBar = () => {
       )}
 
       {/* NavBar */}
+      <div
+        className={cn("relative z-40 transition-colors duration-200", aboutOpen && "bg-[#5B5AD1]")}
+        onMouseLeave={() => setAboutOpen(false)}
+      >
       <Container className="container flex items-center justify-between py-8 md:pb-8 md:pt-4">
         <Link href={"/"}>
-          <LogoLarge />
+          {aboutOpen ? (
+            <Image src={WordmarkWhite} alt="Code Space" className="h-[18px] w-auto" priority />
+          ) : (
+            <LogoLarge />
+          )}
         </Link>
 
-        <ul className="lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans">
-          {links.map((link) => (
-            <li
-              key={link.name}
-              className={cn({
-                "text-primary": pathname.startsWith(link.href),
-              })}
-            >
-              <Link className="hover:text-primary" href={link.href}>
-                {link.name}
-              </Link>
-            </li>
-          ))}
+        <ul className={cn("lg:flex flex-row items-center gap-x-5 hidden font-duplicateSans", aboutOpen && "text-white")}>
+          {links.map((link) =>
+            link.href === "/about-us" ? (
+              <li key={link.name} onMouseEnter={() => setAboutOpen(true)}>
+                <button
+                  onClick={() => setAboutOpen((o) => !o)}
+                  aria-expanded={aboutOpen}
+                  className={cn(
+                    "inline-flex items-center gap-1",
+                    aboutOpen ? "text-white" : aboutItems.some((i) => pathname.startsWith(i.href)) ? "text-primary" : "hover:text-primary",
+                  )}
+                >
+                  {link.name}
+                  <ChevronDown size={14} className={cn("transition-transform duration-200", aboutOpen && "rotate-180")} />
+                </button>
+              </li>
+            ) : (
+              <li
+                key={link.name}
+                onMouseEnter={() => setAboutOpen(false)}
+                className={cn({
+                  "text-primary": !aboutOpen && pathname.startsWith(link.href),
+                })}
+              >
+                <Link className={aboutOpen ? "hover:opacity-80" : "hover:text-primary"} href={link.href}>
+                  {link.name}
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
-        <Button size={"sm"} className="hidden lg:block">
+        <Button size={"sm"} className={cn("hidden lg:block", aboutOpen && "bg-white text-primary hover:bg-white/90")}>
           <a
             href="https://forms.gle/hhuLVupnm2F1AGa96"
             target="_blank"
@@ -168,6 +205,17 @@ const NavBar = () => {
                       >
                         {link.name}
                       </Link>
+                      {link.href === "/about-us" && (
+                        <div className="mt-3 ml-1 space-y-2.5">
+                          {aboutItems
+                            .filter((i) => i.href !== "/about-us")
+                            .map((i) => (
+                              <Link key={i.href} href={i.href} className="block text-base text-black/60 hover:text-primary">
+                                {i.name}
+                              </Link>
+                            ))}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </nav>
@@ -185,6 +233,15 @@ const NavBar = () => {
           </SheetContent>
         </Sheet>
       </Container>
+      <div
+        className={cn(
+          "absolute inset-x-0 top-full hidden lg:block bg-[#5B5AD1] transition-all duration-200",
+          aboutOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none",
+        )}
+      >
+        <AboutPanel />
+      </div>
+      </div>
     </>
   );
 };
