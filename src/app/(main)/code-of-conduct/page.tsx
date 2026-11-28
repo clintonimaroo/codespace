@@ -1,10 +1,8 @@
 // Created by Clinton Imaro on 28th November 2026.
 import type { Metadata } from "next";
-import { Caveat } from "next/font/google";
 import Container from "@/components/container";
+import InkPhoto from "@/components/ink-photo";
 import { sections, S } from "@/components/code-of-conduct-content";
-
-const hand = Caveat({ subsets: ["latin"], weight: ["400"] });
 
 export const metadata: Metadata = {
   title: "Code of Conduct",
@@ -31,21 +29,24 @@ const Items = ({ s }: { s: S }) =>
 export default function CodeOfConduct() {
   return (
     <div className="bg-white text-[#0C0C21]">
-      <Container className="grid gap-10 pb-16 pt-16 md:grid-cols-12 md:pt-24">
-        <div className="md:col-span-7">
-          <p className={`text-[30px] leading-none text-[#5B5AD1] ${hand.className}`}>the house rules</p>
-          <h1 className="mt-3 text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">Code of conduct</h1>
-        </div>
-        <div className="flex flex-col justify-end gap-4 md:col-span-5">
-          <p className={body}>How we keep every Code Space space safe, welcoming and respectful, online and in person.</p>
-          <div className="flex flex-wrap items-center gap-6 text-[14px]">
-            <span className="text-[#8A8FA3]">Last updated 28 November 2026</span>
-            <a href="mailto:hello@codespaces.org" className="font-medium text-[#5B5AD1] hover:text-[#0C0C21]">Report something: hello@codespaces.org</a>
+      <section className="relative overflow-hidden">
+        <InkPhoto src="/images/media/crowd-run.jpg" />
+        <Container className="relative grid min-h-[480px] items-center gap-10 py-24 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="text-[14px] font-semibold uppercase tracking-[0.04em] text-[#5B5AD1]">Code of conduct</p>
+            <h1 className="mt-3 max-w-[560px] text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">Keeping Code Space safe, welcoming and respectful for everyone.</h1>
           </div>
-        </div>
-      </Container>
+          <div className="space-y-5 md:col-span-5">
+            <p className="text-[15px] leading-[1.7] text-[#2A2F45]">This applies to every Code Space chat, event and space, online and in person.</p>
+            <div className="flex flex-wrap items-center gap-4 text-[14px]">
+              <a href="mailto:hello@codespaces.org" className="rounded-full bg-[#5B5AD1] px-5 py-2.5 font-medium text-white hover:bg-[#4B4AC0]">Report something</a>
+              <span className="font-medium text-[#2A2F45]">Last updated 28 November 2026</span>
+            </div>
+          </div>
+        </Container>
+      </section>
 
-      <Container className="grid gap-10 pb-24 md:grid-cols-12">
+      <Container className="grid gap-10 pb-24 pt-20 md:grid-cols-12">
         <nav className="hidden md:col-span-3 md:block">
           <ul className="footer-col sticky top-28 space-y-2.5 text-[14px]">
             {sections.map((s, i) => (
