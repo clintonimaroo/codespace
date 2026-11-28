@@ -131,7 +131,7 @@ const NavBar = () => {
                   aria-expanded={aboutOpen}
                   className={cn(
                     "inline-flex items-center gap-1",
-                    aboutOpen ? "text-white" : aboutItems.some((i) => pathname.startsWith(i.href)) ? "text-primary" : "hover:text-primary",
+                    aboutOpen ? "text-white" : aboutItems.some((i) => i.href !== "/events" && pathname.startsWith(i.href)) ? "text-primary" : "hover:text-primary",
                   )}
                 >
                   {link.name}
