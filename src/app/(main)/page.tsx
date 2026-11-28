@@ -389,17 +389,10 @@ const Home = () => {
             </SlideButton>
           </div>
           <p className="md:text-right sm:text-left sm:mx-0 text-sm sm:text-base md:text-lg text-balance font-light lg:max-w-lg mx-auto text-center mt-8 md:mt-0 md:max-w-md">
-            A lack of resources should never stand in the way of reaching
-            one&apos;s full potential. But for many tech talents, it does. When
-            you sponsor a Code Spacer you break that barrier and help someone to
-            become a step closer to fulfilling their dreams. Wouldn&apos;t you
-            like to take that chance? If you donate as little as $5, you help a
-            Code Spacer get access to data for a month. A $150 - $200 donation
-            opens the door to tech training and mentorship, allowing a Code
-            Spacer to thrive. And with your continued generosity, we can get
-            Code Spacers laptops to ensure their careers are not put on hold
-            because of a lack of essential resources. Together, we can keep a
-            Code Spacer&apos;s dream alive!
+            Talent shouldn&apos;t be held back by a lack of resources. $5
+            covers a Code Spacer&apos;s data for a month, $150 to $200 opens the
+            door to training and mentorship, and ongoing support helps us put
+            laptops in their hands.
           </p>
         </div>
         <div className="w-full aspect-video relative mt-20">
