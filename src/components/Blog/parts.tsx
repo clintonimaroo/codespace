@@ -72,9 +72,26 @@ const mix = (hex: string, to: string, t: number) => {
 
 const icons: Record<BlogDoc["category"], NoteKind> = { community: "people", events: "megaphone", people: "rocket", tech: "shapes" };
 
+const stop = new Set("the and for with from that this have were was our you your are all into over more than just about their there they them what when will been even here also very one its it's has had not but out who how can".split(" "));
+
+const keywords = (b: BlogDoc) => {
+  const seen = new Set<string>();
+  return `${b.title} ${b.excerpt || ""} ${(b.tags || []).join(" ")}`
+    .split(/[^A-Za-z0-9']+/)
+    .filter((w) => w.length > 3 && !stop.has(w.toLowerCase()) && !/^\d+$/.test(w))
+    .filter((w) => !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase()))
+    .slice(0, 14);
+};
+
 export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: React.ReactNode; className?: string }) => {
+  const c = frameColor(b.id);
   return (
-    <div className={`relative overflow-hidden rounded-[4px] ${className}`} style={{ background: frameColor(b.id) }}>
+    <div className={`relative overflow-hidden rounded-[4px] ${className}`} style={{ background: c }}>
+      <div className={`pointer-events-none absolute inset-0 hidden md:block ${hand.className}`} aria-hidden>
+        {keywords(b).map((w, i) => (
+          <span key={w} className="absolute whitespace-nowrap" style={{ left: `${i % 2 ? 80 + ((i * 7) % 12) : 2 + ((i * 7) % 12)}%`, top: `${4 + ((Math.floor(i / 2) * 97) % 86)}%`, fontSize: 22 + ((i * 7) % 12), transform: `rotate(${((i * 11) % 24) - 12}deg)`, color: mix(c, "#000000", 0.2) }}>{w}</span>
+        ))}
+      </div>
       {children}
     </div>
   );
