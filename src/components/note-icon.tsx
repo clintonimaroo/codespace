@@ -57,7 +57,7 @@ const Sketch = ({ k, ink = INK }: { k: NoteKind; ink?: string }) => {
   );
 };
 
-const NoteIcon = ({ kind, index, size = 58, paper = "#C9C8F5", grid = "#A9A8EE", ink }: { kind: NoteKind; index: number; size?: number; paper?: string; grid?: string; ink?: string }) => {
+const NoteIcon = ({ kind, index, size = 58, paper = "#C9C8F5", grid = "#A9A8EE", ink, tape }: { kind: NoteKind; index: number; size?: number; paper?: string; grid?: string; ink?: string; tape?: string }) => {
   const id = `note-${kind}-${paper.slice(1)}`;
   const shape = "M6 9H74V62Q62 61 58 74H6Z";
   return (
@@ -70,8 +70,8 @@ const NoteIcon = ({ kind, index, size = 58, paper = "#C9C8F5", grid = "#A9A8EE",
       <path d={shape} fill={paper} />
       <path d={shape} fill={`url(#${id})`} />
       <g transform="translate(14 17) scale(0.78)"><Sketch k={kind} ink={ink} /></g>
-      <rect x="-4" y="1" width="26" height="9" fill={paper} opacity="0.9" transform="rotate(-38 9 5)" />
-      <rect x="58" y="1" width="26" height="9" fill={paper} opacity="0.9" transform="rotate(38 71 5)" />
+      <rect x="-4" y="1" width="26" height="9" fill={tape || paper} opacity="0.9" transform="rotate(-38 9 5)" />
+      <rect x="58" y="1" width="26" height="9" fill={tape || paper} opacity="0.9" transform="rotate(38 71 5)" />
     </svg>
   );
 };
