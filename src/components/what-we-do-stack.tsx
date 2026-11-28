@@ -1,11 +1,14 @@
 // Created by Clinton Imaro on 28th November 2026.
 import Image from "next/image";
+import { Boldonse } from "next/font/google";
 import { what_we_do } from "@/data";
 
-const panels: Record<string, { photo: string; line: string }> = {
-  Hackathons: { photo: "/images/reel/reel-02.jpg", line: "Build for real people with real problems" },
-  Challenges: { photo: "/images/reel/reel-12.jpg", line: "Fun, time-bound tasks that sharpen your skills" },
-  "Virtual Events": { photo: "/images/reel/reel-05.jpg", line: "Spaces and webinars with young builders doing iconic work" },
+const display = Boldonse({ subsets: ["latin"], weight: "400" });
+
+const panels: Record<string, { photo: string; head: [string, string]; line: string }> = {
+  Hackathons: { photo: "/images/highlights/ftf24-36.jpg", head: ["Build It,", "Ship It, Win It"], line: "Hackathons for real people with real problems" },
+  Challenges: { photo: "/images/reel/reel-12.jpg", head: ["Sharpen", "Your Skills"], line: "Challenges that are fun, fast and time-bound" },
+  "Virtual Events": { photo: "/images/reel/reel-05.jpg", head: ["Learn From", "Real Builders"], line: "Virtual events with young builders doing iconic work" },
 };
 
 export default function WhatWeDoStack() {
@@ -13,15 +16,20 @@ export default function WhatWeDoStack() {
     <div className="relative">
       {what_we_do.map((item, i) => {
         const p = panels[item.title];
+        if (!p) return null;
         return (
-          <section key={item.title} className="sticky top-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-[#0C0C21]" style={{ zIndex: i + 1 }}>
-            {p && <Image src={p.photo} alt="" fill sizes="100vw" quality={72} className="object-cover" />}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/45" />
+          <section key={item.title} className="sticky top-0 h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#0C0C21]" style={{ zIndex: i + 1 }}>
+            <Image src={p.photo} alt="" fill sizes="100vw" quality={72} className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/45" />
             <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-16 md:px-10 md:pb-14 md:pt-24">
-              <h3 className="max-w-[900px] font-duplicateSans text-[52px] font-extrabold leading-[0.92] tracking-[-0.02em] text-white sm:text-[72px] md:text-[104px]">{item.title}</h3>
-              <div className="w-full max-w-[560px] self-end bg-[#ECEBFB] p-6 text-[#1E1B4B] md:p-9">
-                {p && <p className="text-[17px] italic md:text-[19px]">{p.line}</p>}
-                <p className="mt-5 text-[15px] leading-[1.65] md:text-[17px]">{item.description}</p>
+              <h3 className={`${display.className} text-[34px] leading-[1.4] text-[#EDEDED] sm:text-[52px] md:text-[72px] lg:text-[80px]`}>
+                {p.head[0]}
+                <br />
+                {p.head[1]}
+              </h3>
+              <div className="w-full max-w-[620px] self-end bg-[#ECEBFB] p-6 text-[#1E1B4B] md:p-10">
+                <p className="text-[18px] italic md:text-[22px]">{p.line}</p>
+                <p className="mt-6 text-[16px] leading-[1.6] md:text-[20px]">{item.description}</p>
               </div>
             </div>
           </section>
