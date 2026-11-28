@@ -562,6 +562,7 @@ const EventCard = ({ event }: { event: UpcomingEvent }) => {
             src={event?.coverImage?.url}
             alt={event?.eventTitle}
             fill
+            sizes="(max-width: 768px) 100vw, 384px"
             className="object-cover h-full w-auto"
           />
         </div>

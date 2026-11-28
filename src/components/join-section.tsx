@@ -11,6 +11,7 @@ const JoinSection = () => {
             src={"/images/isabella.jpg"}
             alt={"Isabella @ 2024 Fusion Tech Fest"}
             fill
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover h-full w-auto"
           />
         </div>

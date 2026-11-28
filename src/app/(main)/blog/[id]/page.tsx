@@ -240,6 +240,7 @@ export default async function BlogPage(props: Props) {
                   alt={blog.featuredImage.alt || blog.title}
                   fill
                   className="object-cover w-full h-full rounded-lg"
+                  sizes="(max-width: 768px) 100vw, 1200px"
                   priority
                 />
               )}

@@ -60,6 +60,7 @@ export default async function Page({ params, searchParams }: Props) {
               src={event.coverImage.url}
               alt={event.eventTitle}
               fill
+              sizes="(max-width: 768px) 100vw, 384px"
               className="object-cover rounded-sm"
             />
           </div>
