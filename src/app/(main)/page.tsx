@@ -1,4 +1,5 @@
 "use client";
+import { Boldonse } from "next/font/google";
 import useSwr from "swr";
 import BrandsSection from "@/components/brands-section";
 import WhatWeDoStack, { WhatWeDoIntro } from "@/components/what-we-do-stack";
@@ -31,6 +32,8 @@ interface AnimatedValueProps {
   suffix?: string;
 }
 
+
+const display = Boldonse({ subsets: ["latin"], weight: "400" });
 const AnimatedValue = ({ value, suffix = "" }: AnimatedValueProps) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
@@ -123,7 +126,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="font-bold text-3xl sm:text-4xl lg:text-5xl max-w-4xl"
+            className={`${display.className} text-[24px] leading-[1.45] sm:text-[32px] lg:text-[44px] max-w-5xl`}
           >
             Connecting African Gen Zs for Growth, Impact, and Success.
           </motion.h1>
