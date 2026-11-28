@@ -3,7 +3,7 @@ import React from "react";
 
 const INK = "#1E1B4B";
 
-export type NoteKind = "people" | "rocket" | "megaphone" | "shapes" | "newspaper" | "mic" | "camera" | "pen" | "quote" | "tv" | "notebook" | "spotlight" | "envelope" | "headphones" | "camcorder" | "clapper" | "magazines" | "lightbulb" | "paperplane" | "chat" | "tower" | "book" | "trophy" | "globe" | "coffee";
+export type NoteKind = "people" | "rocket" | "megaphone" | "shapes" | "newspaper" | "mic" | "camera" | "pen" | "quote" | "tv" | "notebook" | "spotlight" | "envelope" | "headphones" | "camcorder" | "clapper" | "magazines" | "lightbulb" | "paperplane" | "chat" | "tower" | "book" | "trophy" | "globe" | "coffee" | "pressbadge" | "reporter" | "interviewmic" | "flashcamera";
 
 const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
   people: {
@@ -165,6 +165,22 @@ const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
     lines: ["M10 22c11-1 23-1 34 0 0 12-3 24-9 28-5 2-11 2-16 0-6-4-9-16-9-28z", "M44 26c5-1 9 1 9 6s-4 8-10 8", "M20 6c-3 3 3 6 0 10M28 4c-3 3 3 6 0 10M36 6c-3 3 3 6 0 10", "M6 54c14 2 28 2 42 0"],
     hatch: ["M14 30c1 6 3 12 6 16M18 30c1 5 2 10 4 13"],
   },
+  pressbadge: {
+    lines: ["M22 3c2 6 4 10 8 12 4-2 6-6 8-12", "M14 16c11-1 21-1 32 0 1 12 1 25 0 37-11 1-21 1-32 0-1-12-1-25 0-37z", "M27 12c2 0 4 0 6 0v5h-6z", "M19 23c3 0 6 0 8 0 0 3 0 6 0 8-3 0-6 0-8 0z", "M31 25h9M31 30h7", "M18 39c8 0 16 0 24 0 0 3 0 6 0 9-8 0-16 0-24 0z"],
+    hatch: ["M20 47l6-6M26 47l6-6M32 47l6-6"],
+  },
+  reporter: {
+    lines: ["M8 14c9-1 19-1 28 0 1 12 1 25 0 38-9 1-19 1-28 0-1-13-1-26 0-38z", "M13 9c0 3 0 5 1 6M21 9c0 3 0 5 1 6M29 9c0 3 0 5 1 6", "M13 24c3-2 6 2 9 0s6 2 9 0M13 31c3-2 6 2 9 0s4 2 7 0M13 38c3-2 5 2 8 0", "M40 54l2-9 13-17c1-2 3-2 4-1s1 3 0 4L46 49z", "M42 45l4 4"],
+    hatch: ["M44 46l11-14"],
+  },
+  interviewmic: {
+    lines: ["M30 5c7 0 12 5 12 12s-5 12-12 12-12-5-12-12 5-12 12-12z", "M18 25c4 2 8 3 12 3l-2 7c-4 0-8-1-12-3z", "M22 34l-12 20c-1 2 0 3 2 3l3-1 12-19", "M47 9c3 3 3 7 0 10M52 5c5 5 5 13 0 18"],
+    hatch: ["M23 10l12 12M21 15l9 9M27 7l10 10"],
+  },
+  flashcamera: {
+    lines: ["M6 26c4-1 8-1 11 0l3-6c5-1 10-1 14 0l3 6c4 0 7 0 10 1 2 1 3 2 3 4v18c0 2-1 4-3 4-13 1-27 1-41 0-2 0-3-2-3-4V30c0-2 1-4 3-4z", "M27 32c5 0 9 4 9 8s-4 9-9 9-9-4-9-9 4-8 9-8z", "M48 2l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"],
+    hatch: ["M21 44l6-7M24 47l8-9"],
+  },
   shapes: {
     lines: [
       "M22 8l14 25H8z",
@@ -176,12 +192,15 @@ const art: Record<NoteKind, { lines: string[]; hatch: string[] }> = {
   },
 };
 
+const original: NoteKind[] = ["people", "rocket", "megaphone", "shapes"];
+
 const Sketch = ({ k, ink = INK }: { k: NoteKind; ink?: string }) => {
   const a = art[k];
+  const w = original.includes(k) ? 2.2 : 2.9;
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <g stroke={ink} strokeWidth="2.2">{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
-      <g stroke={ink} strokeWidth="1.3" opacity="0.8">{a.hatch.map((d, i) => <path key={i} d={d} />)}</g>
+      <g stroke={ink} strokeWidth={w}>{a.lines.map((d, i) => <path key={i} d={d} />)}</g>
+      <g stroke={ink} strokeWidth={w === 2.2 ? 1.3 : 1.8} opacity="0.8">{a.hatch.map((d, i) => <path key={i} d={d} />)}</g>
     </g>
   );
 };
