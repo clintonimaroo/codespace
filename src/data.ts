@@ -212,12 +212,12 @@ export const quick_links = [
   { name: "Donate", href: "/donate" },
   { name: "Brand Guideline", href: "/brand-guidelines" },
   { name: "Privacy & Terms", href: "/privacy-policy" },
-  { name: "Press", href: "/press" },
+  { name: "Media", href: "/media" },
 ];
 
 export const other_links = [
   { name: "Ambassador", href: "/ambassador-program" },
-  { name: "Press", href: "/press" },
+  { name: "Media", href: "/media" },
 ];
 
 export const socials = [

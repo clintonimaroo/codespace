@@ -83,12 +83,12 @@ const keywords = (b: BlogDoc) => {
     .slice(0, 14);
 };
 
-export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: React.ReactNode; className?: string }) => {
-  const c = frameColor(b.id);
+export const Canvas = ({ seed, words, children, className = "" }: { seed: string; words: string[]; children: React.ReactNode; className?: string }) => {
+  const c = frameColor(seed);
   return (
     <div className={`relative overflow-hidden rounded-[4px] ${className}`} style={{ background: c }}>
       <div className={`pointer-events-none absolute inset-0 hidden md:block ${hand.className}`} aria-hidden>
-        {keywords(b).map((w, i) => (
+        {words.map((w, i) => (
           <span key={w} className="absolute whitespace-nowrap" style={{ left: `${i % 2 ? 80 + ((i * 7) % 12) : 2 + ((i * 7) % 12)}%`, top: `${4 + ((Math.floor(i / 2) * 97) % 86)}%`, fontSize: 22 + ((i * 7) % 12), transform: `rotate(${((i * 11) % 24) - 12}deg)`, color: mix(c, "#000000", 0.2) }}>{w}</span>
         ))}
       </div>
@@ -97,10 +97,21 @@ export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: R
   );
 };
 
+export const Frame = ({ b, children, className = "" }: { b: BlogDoc; children: React.ReactNode; className?: string }) => (
+  <Canvas seed={b.id} words={keywords(b)} className={className}>{children}</Canvas>
+);
+
+export const CanvasNote = ({ seed, kind, size = 120 }: { seed: string; kind: NoteKind; size?: number }) => {
+  const c = frameColor(seed);
+  return <NoteIcon kind={kind} index={1} size={size} paper={mix(c, "#000000", 0.08)} grid={mix(c, "#000000", 0.16)} ink="#1E1B4B" />;
+};
+
 export const FrameNote = ({ b, size = 120 }: { b: BlogDoc; size?: number }) => {
   const c = frameColor(b.id);
   return <NoteIcon kind={icons[b.category] || "people"} index={1} size={size} paper={mix(c, "#000000", 0.08)} grid={mix(c, "#000000", 0.16)} ink="#1E1B4B" />;
 };
+
+export const scatter = (list: string[]): [string, number, number, number, number][] => list.map((w, i) => [w, ...names[i % names.length].slice(1)] as [string, number, number, number, number]);
 
 const names: [string, number, number, number, number][] = [
   ["Tunde", 46, 14, -8, 30], ["Amara", 58, 62, 6, 34], ["Zainab", 70, 22, -4, 40], ["Kwame", 84, 70, 8, 30], ["Chidi", 92, 16, -10, 28],
@@ -108,16 +119,16 @@ const names: [string, number, number, number, number][] = [
   ["Ada", 96, 66, -5, 36], ["Halima", 80, 10, 3, 26], ["Ibrahim", 47, 46, -3, 24], ["Dayo", 72, 64, 9, 28], ["Esther", 90, 86, -4, 26], ["Yemi", 56, 8, 7, 24],
 ];
 
-export const Hero = () => (
+export const Hero = ({ label = "Blog", title = "Stories, ideas, and experiences from the people who make our community.", words = names }: { label?: string; title?: string; words?: [string, number, number, number, number][] } = {}) => (
   <section className="relative overflow-hidden border-b border-[#EEEEF3] bg-white">
     <div className={`pointer-events-none absolute inset-0 hidden md:block ${hand.className}`} aria-hidden>
-      {names.map(([n, x, y, r, f], i) => (
+      {words.map(([n, x, y, r, f], i) => (
         <span key={n} className="absolute whitespace-nowrap text-[#5B5AD1]" style={{ left: `${x}%`, top: `${y}%`, fontSize: f, transform: `rotate(${r}deg)`, opacity: i % 3 === 0 ? 0.5 : 0.3 }}>{n}</span>
       ))}
     </div>
     <Container className="relative py-16 md:py-20">
-      <p className="text-[14px] font-medium text-[#5B5AD1]">Blog</p>
-      <h1 className="mt-3 max-w-[500px] text-[32px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0C0C21] md:text-[38px]">Stories, ideas, and experiences from the people who make our community.</h1>
+      <p className="text-[14px] font-medium text-[#5B5AD1]">{label}</p>
+      <h1 className="mt-3 max-w-[500px] text-[32px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0C0C21] md:text-[38px]">{title}</h1>
     </Container>
   </section>
 );
