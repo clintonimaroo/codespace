@@ -47,12 +47,12 @@ export default function VideoPlayer({
       />
 
       <button
-        className="absolute right-[15px] top-[15px] rounded-full w-10 h-10 flex flex-col items-center justify-center bg-white border-2 border-[rgba(14, 15, 12, .12)] text-gray-400"
+        className="absolute right-[15px] top-[15px] rounded-full w-10 h-10 flex flex-col items-center justify-center bg-white/25 text-white backdrop-blur-md transition-colors hover:bg-white/35"
         onClick={handlePlay}
       >
         {isPlaying ? (
           <svg
-            className="fill-[#868685]"
+            className="fill-white"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 8 12"
             height={12}
@@ -63,7 +63,7 @@ export default function VideoPlayer({
           </svg>
         ) : (
           <svg
-            className="fill-[#868685]"
+            className="fill-white"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 12 12"
             height={12}
