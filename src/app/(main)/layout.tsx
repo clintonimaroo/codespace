@@ -7,8 +7,7 @@ import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smoothscroll";
 import ScrollToTop from "@/components/scroll-to-top";
 import EdgeBlur from "@/components/edge-blur";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import GoogleAnalytics from "@/components/google-analytics";
 import Script from "next/script";
 
 const duplicateSans = localFont({
@@ -175,8 +174,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <EdgeBlur />
-        <Analytics />
-        <SpeedInsights />
+        <GoogleAnalytics />
       </body>
     </html>
   );

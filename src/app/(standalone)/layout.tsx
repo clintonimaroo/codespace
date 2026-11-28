@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../(main)/globals.css";
 import SmoothScroll from "@/components/smoothscroll";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import GoogleAnalytics from "@/components/google-analytics";
 
 const duplicateSans = localFont({
     src: [
@@ -90,8 +89,7 @@ export default function StandaloneLayout({
             <body className={`${graphikSans.className} ${duplicateSans.variable} antialiased lenis lenis-smooth`}>
                 <SmoothScroll />
                 {children}
-                <Analytics />
-                <SpeedInsights />
+                <GoogleAnalytics />
             </body>
         </html>
     );
