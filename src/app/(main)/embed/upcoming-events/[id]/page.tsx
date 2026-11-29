@@ -112,16 +112,16 @@ export default async function Page({ params }: Props) {
         </div>
         <div className="py-5 flex flex-col space-y-2 justify-around">
           <h2 className="text-2xl font-normal">{event.eventTitle}</h2>
-          <p className="text-lg text-gray-700 font-light">
+          <p className="text-[15px] sm:text-lg text-gray-700 font-light">
             {event.description}
           </p>
-          <p className="text-lg">
+          <p className="text-[15px] sm:text-lg">
             Date{" "}
             <span className="text-gray-600 ml-2">
               {getEventDateLabel(event.date, event.dateTBA)}
             </span>
           </p>
-          <p className="text-lg">
+          <p className="text-[15px] sm:text-lg">
             Location{" "}
             <span className="text-gray-600 ml-2">{event.location}</span>
           </p>

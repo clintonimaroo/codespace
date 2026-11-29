@@ -23,7 +23,7 @@ const AboutUs = () => {
           <span className="text-primary font-semibold">ABOUT US</span>
           <h1 className="sr-only">About Code Space</h1>
 
-          <p className="text-xl md:text-2xl text-gray-800 text-balance leading-normal">
+          <p className="text-lg sm:text-xl md:text-2xl text-gray-800 text-balance leading-normal">
             Code Space is a tech-driven community empowering Gen Z tech talents
             across Africa with resources, mentorship, and global opportunities,
             fostering a supportive ecosystem for growth and career success.
@@ -108,7 +108,7 @@ const AboutUs = () => {
         <section className="container py-20">
           <div className="space-y-5 flex flex-col items-center justify-center max-w-xl mx-auto text-center">
             <h3 className="text-4xl font-light text-white">Become a Member</h3>
-            <p className="text-gray-400 text-lg">
+            <p className="text-gray-400 text-[15px] sm:text-lg">
               Be part of a community that prioritizes you, and your career
               growth. Join us, and connect with thousands of African tech
               talents on their journey.

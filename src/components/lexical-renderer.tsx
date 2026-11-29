@@ -197,7 +197,7 @@ const renderNode = (node: LexicalNode): JSX.Element | string | null => {
             }
 
             return (
-                <p className="mb-4 md:mb-6 text-[#4B5563] leading-relaxed text-[18px] md:text-base">
+                <p className="mb-4 md:mb-6 text-[#4B5563] leading-relaxed text-base">
                     {node.children?.map((child, i) => (
                         <Fragment key={i}>{renderNode(child)}</Fragment>
                     ))}

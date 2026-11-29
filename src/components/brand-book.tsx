@@ -298,7 +298,7 @@ const BrandBook = () => (
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <h1 className="text-5xl md:text-7xl font-medium tracking-tight leading-[1.02]">The Code Space brand</h1>
         <div>
-          <p className="text-lg text-[#0C0C21]/60 leading-relaxed">{intro}</p>
+          <p className="text-base sm:text-lg text-[#0C0C21]/60 leading-relaxed">{intro}</p>
           <KitButton className="mt-6" />
         </div>
       </div>

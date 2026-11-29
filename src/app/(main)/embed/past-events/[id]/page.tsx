@@ -123,7 +123,7 @@ export default async function Page({ params }: Props) {
                 </div>
                 <div className="py-5 flex flex-col space-y-2 justify-around">
                     <h2 className="text-2xl font-normal">{event.eventTitle}</h2>
-                    <p className="text-xl text-gray-700 font-light">{event.description}</p>
+                    <p className="text-base sm:text-xl text-gray-700 font-light">{event.description}</p>
                     <Badge>{formatDate(event.date)}</Badge>
                     <Button asChild className="w-fit">
                         <a

@@ -191,7 +191,7 @@ const Home = () => {
             />
           </svg>
 
-          <p className="p-2 text-lg md:text-2xl">
+          <p className="p-2 text-base sm:text-lg md:text-2xl">
             Our goal is to create a unified platform that connects tech-savvy
             teenagers from all over Africa. We aim to provide a space where they
             can come together to share opportunities, collaborate on impressive
@@ -372,7 +372,7 @@ const Home = () => {
               {stat.name}
             </h4>
 
-            <p className="w-full md:max-w-md lg:max-w-lg md:text-right text-balance text-lg font-light">
+            <p className="w-full md:max-w-md lg:max-w-lg md:text-right text-balance text-[15px] sm:text-lg font-light">
               {stat.description}
             </p>
           </div>
@@ -488,13 +488,13 @@ const EventCard = ({ event }: { event: UpcomingEvent }) => {
         <p className="lg:text-lg text-gray-700 font-light">
           {event?.description}
         </p>
-        <p className="text-lg">
+        <p className="text-[15px] sm:text-lg">
           Date{" "}
           <span className="text-gray-600 ml-2">
             {getEventDateLabel(event?.date, event?.dateTBA)}
           </span>
         </p>
-        <p className="text-lg">
+        <p className="text-[15px] sm:text-lg">
           Location <span className="text-gray-600 ml-2">{event?.location}</span>
         </p>
         {event?.stats && (

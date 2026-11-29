@@ -149,7 +149,7 @@ export default async function Events() {
           <h1 className="font-medium text-3xl md:text-5xl leading-snug">
             <span className="sr-only">Code Space events: </span>We Are Always Cooking Something New!
           </h1>
-          <p className="text-xl subtitle font-normal">
+          <p className="text-base sm:text-xl subtitle font-normal">
             When we host tech events, they inspire and transform careers. Save
             the date for upcoming events and catch the live stream replays of
             our past sessions.
@@ -160,7 +160,7 @@ export default async function Events() {
       <Container className="container space-y-2 py-20">
         <SpaceBadge>UPCOMING</SpaceBadge>
         <h2 className="font-normal text-2xl leading-normal">Upcoming Events</h2>
-        <p className="text-xl subtitle sm:w-1/2">
+        <p className="text-base sm:text-xl subtitle sm:w-1/2">
           Join us for our upcoming events at Code Space, where you can connect,
           learn, and elevate your tech journey!
         </p>
@@ -178,7 +178,7 @@ export default async function Events() {
       <Container className="container space-y-2">
         <SpaceBadge>PAST</SpaceBadge>
         <h2 className="font-normal text-2xl leading-normal">Past Events</h2>
-        <p className="text-xl subtitle sm:w-4/6">
+        <p className="text-base sm:text-xl subtitle sm:w-4/6">
           Relive the excitement of our past events and explore the
           thought-provoking moments that inspired innovation and growth. You
           never know, you might discover a fresh insight or two!
@@ -214,7 +214,7 @@ const EventCard = ({ event }: { event: PastEvent }) => {
       </div>
       <div className="py-5 flex flex-col space-y-2 justify-around">
         <h2 className="text-2xl font-normal">{event?.eventTitle}</h2>
-        <p className="text-xl text-gray-700 font-light">{event?.description}</p>
+        <p className="text-base sm:text-xl text-gray-700 font-light">{event?.description}</p>
         <Badge>{formatDate(event?.date)}</Badge>
         <Button asChild className="w-fit">
           <Link href={event?.recapLink}>
@@ -249,14 +249,14 @@ const UpcomingEvent = ({
       </div>
       <div className="py-5 flex flex-col space-y-2 justify-around">
         <h2 className="text-2xl font-normal">{event?.eventTitle}</h2>
-        <p className="text-lg text-gray-700 font-light">{event?.description}</p>
-        <p className="text-lg">
+        <p className="text-[15px] sm:text-lg text-gray-700 font-light">{event?.description}</p>
+        <p className="text-[15px] sm:text-lg">
           Date{" "}
           <span className="text-gray-600 ml-2">
             {getEventDateLabel(event?.date, event?.dateTBA)}
           </span>
         </p>
-        <p className="text-lg">
+        <p className="text-[15px] sm:text-lg">
           Location <span className="text-gray-600 ml-2">{event?.location}</span>
         </p>
         {event?.stats && (

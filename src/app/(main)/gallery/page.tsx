@@ -1,4 +1,4 @@
-// Clinton Imaro was here on 28th November 2026.
+// Clinton Imaro was here on 29th November 2026.
 import { pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import BrandsSection from "@/components/brands-section";
@@ -83,7 +83,7 @@ export default async function GalleryPage() {
             <SpaceBadge>Our gallery</SpaceBadge>
             <h1 className="font-medium text-3xl md:text-5xl leading-tight"><span className="sr-only">Code Space gallery: </span>Who can you spot here?</h1>
           </div>
-          <p className="max-w-md text-lg subtitle">
+          <p className="max-w-md text-[15px] sm:text-lg subtitle">
             Events end, but the memories, connections and friendships you built live on. Find your event and relive it.
           </p>
         </div>
