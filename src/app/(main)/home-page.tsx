@@ -129,7 +129,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className={`${display.className} text-[clamp(32px,10vw,42px)] leading-[1.2] tracking-[-0.01em] sm:text-[48px] sm:leading-[1.3] lg:text-[64px]`}
+            className={`${display.className} text-[34px] leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
           >
             <span className="sr-only">Code Space: </span>
             <span className="md:block">Where Africa&apos;s Gen Z </span>
