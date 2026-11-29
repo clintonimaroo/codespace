@@ -32,10 +32,16 @@ interface LexicalNode {
     videoID?: string; // Some editors store just the ID
     // Additional fields for Payload CMS Lexical format
     fields?: {
-        url?: {
+        url?: string | {
             url: string;
             linkType?: string;
         };
+        linkType?: string;
+        newTab?: boolean;
+        doc?: { relationTo?: string; value?: string | { id?: string } };
+        blockType?: string;
+        code?: string;
+        language?: string;
         rel?: string;
         target?: string;
         image?: MediaValue;
@@ -175,6 +181,8 @@ const renderNode = (node: LexicalNode): JSX.Element | string | null => {
             if (format & 4) content = <u key="underline">{content}</u>;
             if (format & 8) content = <code key="code" className="bg-gray-100 rounded px-1.5 py-0.5 text-[16px] md:text-base">{content}</code>;
             if (format & 16) content = <del key="strikethrough">{content}</del>;
+            if (format & 32) content = <sub key="sub">{content}</sub>;
+            if (format & 64) content = <sup key="sup">{content}</sup>;
             return content;
         }
 
@@ -238,17 +246,22 @@ const renderNode = (node: LexicalNode): JSX.Element | string | null => {
             );
         }
 
+        case 'autolink':
         case 'link': {
-            const rawUrl = node.fields?.url?.url || node.url || '#';
+            const f = node.fields;
+            const doc = f?.doc;
+            const docId = typeof doc?.value === 'string' ? doc.value : doc?.value?.id;
+            const internal = f?.linkType === 'internal' && docId ? (doc?.relationTo === 'blog' ? `/blog/${docId}` : '') : '';
+            const rawUrl = internal || (typeof f?.url === 'string' ? f.url : f?.url?.url) || node.url || '#';
             const url = resolveUrl(rawUrl);
-            const target = node.fields?.target || node.target;
+            const target = f?.target || node.target || (f?.newTab ? '_blank' : undefined);
             const rel = node.fields?.rel || node.rel;
             const isExternal = url.startsWith('http');
 
             return (
                 <a
                     href={url}
-                    className="text-primary no-underline hover:opacity-80 transition-opacity"
+                    className="text-primary underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity"
                     target={target || (isExternal ? "_blank" : undefined)}
                     rel={rel || (isExternal ? "noopener noreferrer" : undefined)}
                 >
@@ -297,6 +310,58 @@ const renderNode = (node: LexicalNode): JSX.Element | string | null => {
                 </div>
             );
 
+        case 'linebreak':
+            return <br />;
+
+        case 'horizontalrule':
+            return <hr className="my-8 border-0 h-px bg-[#E5E7EB]" />;
+
+        case 'block': {
+            if (node.fields?.blockType === 'Code' && node.fields.code) {
+                return (
+                    <div className="my-6 not-prose">
+                        <SyntaxHighlighter language={node.fields.language || 'typescript'}>
+                            {node.fields.code}
+                        </SyntaxHighlighter>
+                    </div>
+                );
+            }
+            return null;
+        }
+
+        case 'table':
+            return (
+                <div className="my-6 overflow-x-auto">
+                    <table className="w-full text-left text-base text-[#4B5563] border-collapse">
+                        <tbody>
+                            {node.children?.map((child, i) => (
+                                <Fragment key={i}>{renderNode(child)}</Fragment>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            );
+
+        case 'tablerow':
+            return (
+                <tr className="border-b border-[#E5E7EB]">
+                    {node.children?.map((child, i) => (
+                        <Fragment key={i}>{renderNode(child)}</Fragment>
+                    ))}
+                </tr>
+            );
+
+        case 'tablecell': {
+            const Cell = (node as { headerState?: number }).headerState ? 'th' : 'td';
+            return (
+                <Cell className={`px-3 py-2 align-top [&>p]:mb-0 ${Cell === 'th' ? 'font-semibold text-[#111827] bg-[#F9FAFB]' : ''}`}>
+                    {node.children?.map((child, i) => (
+                        <Fragment key={i}>{renderNode(child)}</Fragment>
+                    ))}
+                </Cell>
+            );
+        }
+
         case 'upload':
         case 'image': {
             let src = '';
@@ -311,7 +376,7 @@ const renderNode = (node: LexicalNode): JSX.Element | string | null => {
                 alt = node.fields.image.alt || node.fields.image.filename || '';
             }
             else if (node.fields?.url) {
-                src = node.fields.url.url;
+                src = typeof node.fields.url === 'string' ? node.fields.url : node.fields.url.url;
             }
             else if (node.src) {
                 src = node.src;
