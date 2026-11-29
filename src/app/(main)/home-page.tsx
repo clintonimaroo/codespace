@@ -368,10 +368,10 @@ const Home = () => {
               strokeLinejoin="round"
             />
           </svg>
-          <SpaceBadge>IN NUMBERS</SpaceBadge>
-          <h3 className="text-2xl sm:text-3xl font-medium">Code Space in numbers</h3>
-          <p className="subtitle text-base sm:text-xl">
-            Since 2021, building the room we never had.
+          <SpaceBadge>OUR JOURNEY</SpaceBadge>
+          <h3 className="text-2xl sm:text-3xl font-medium">How far we&apos;ve come</h3>
+          <p className="subtitle max-w-xl text-base sm:text-xl">
+            We started in 2021 with a simple idea: give Africa&apos;s young builders a room to learn, ship and get seen. Here&apos;s how far that room has grown.
           </p>
         </div>
 
