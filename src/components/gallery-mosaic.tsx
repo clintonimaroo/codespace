@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export type MosaicItem = {
@@ -110,21 +110,23 @@ const Tile = ({ item, height, index }: { item: MosaicItem; height: number; index
 
 const GalleryMosaic = ({ items }: { items: MosaicItem[] }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(1272);
-  useEffect(() => {
+  const [width, setWidth] = useState<number | null>(null);
+  useLayoutEffect(() => {
     if (!ref.current) return;
+    setWidth(ref.current.clientWidth);
     const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
     ro.observe(ref.current);
     return () => ro.disconnect();
   }, []);
   const [all, setAll] = useState(false);
-  const narrow = width < 640;
+  const w = width ?? 0;
+  const narrow = w < 640;
   const target = narrow ? 200 : width < 1024 ? 260 : 340;
   const clipped = narrow && !all && items.length > 6;
-  const rows = buildRows(clipped ? items.slice(0, 6) : items, width, target);
+  const rows = width === null ? [] : buildRows(clipped ? items.slice(0, 6) : items, w, target);
 
   return (
-    <div ref={ref} className="w-full">
+    <div ref={ref} className={cn("w-full", width === null && "min-h-[480px]")}>
       <div className="flex flex-col" style={{ gap: GAP }}>
         {rows.map((r, i) => (
           <div key={i} className="flex" style={{ gap: GAP }}>
@@ -134,7 +136,7 @@ const GalleryMosaic = ({ items }: { items: MosaicItem[] }) => {
           </div>
         ))}
       </div>
-      {clipped && (
+      {width !== null && clipped && (
         <button
           type="button"
           onClick={() => setAll(true)}
