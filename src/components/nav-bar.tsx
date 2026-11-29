@@ -193,7 +193,7 @@ const NavBar = ({ latestPost = null }: { latestPost?: LatestPost }) => {
               <MenuIcon size={20} />
             </button>
           </SheetTrigger>
-          <SheetContent side="top" className="h-[100dvh] w-full border-0 p-0 [&>button.absolute]:hidden">
+          <SheetContent side="top" overlayClassName="bg-[#5B5AD1]" className="h-[100dvh] w-full border-0 bg-[#5B5AD1] p-0 shadow-none [&>button.absolute]:hidden">
             <MobileMenu pathname={pathname} onClose={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
