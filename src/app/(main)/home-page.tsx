@@ -381,15 +381,15 @@ const Home = () => {
       {/* sponsor */}
       <Container className="container pb-20 gap-5">
         <div className="flex md:flex-row flex-col justify-between">
-          <div className="space-y-4 flex flex-col items-start">
-            <h2 className="text-3xl text-left">
+          <div className="contents md:flex md:flex-col md:items-start md:space-y-4">
+            <h2 className="order-1 text-3xl text-left">
               Sponsor a Code Spacer
             </h2>
-            <SlideButton href="/donate" newTab={false} className="h-11 w-fit">
+            <SlideButton href="/donate" newTab={false} className="order-3 mt-6 h-11 w-fit">
               Donate Today
             </SlideButton>
           </div>
-          <p className="text-left md:text-right text-base md:text-lg text-balance font-light lg:max-w-lg mt-6 md:mt-0 md:max-w-md">
+          <p className="order-2 md:order-none text-left md:text-right text-base md:text-lg text-balance font-light lg:max-w-lg mt-4 md:mt-0 md:max-w-md">
             Talent shouldn&apos;t be held back by a lack of resources. $5
             covers a Code Spacer&apos;s data for a month, $150 to $200 opens the
             door to training and mentorship, and ongoing support helps us put
