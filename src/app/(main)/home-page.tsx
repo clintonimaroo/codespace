@@ -368,10 +368,10 @@ const Home = () => {
               strokeLinejoin="round"
             />
           </svg>
-          <SpaceBadge>MILESTONES</SpaceBadge>
-          <h3 className="text-2xl sm:text-3xl font-medium">Our Reach So Far</h3>
+          <SpaceBadge>OUR IMPACT</SpaceBadge>
+          <h3 className="text-2xl sm:text-3xl font-medium">What we&apos;ve built together</h3>
           <p className="text-lg sm:text-xl">
-            Your Tech Journey is much <br /> Smoother with Us!
+            Five years of hackathons, programmes and young builders <br className="hidden sm:block" /> shipping their first projects.
           </p>
         </div>
 
