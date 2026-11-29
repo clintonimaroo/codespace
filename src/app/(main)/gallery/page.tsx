@@ -77,7 +77,7 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <Container className="pt-32 md:pt-40 pb-10 md:pb-14">
+      <Container className="pt-10 md:pt-40 pb-10 md:pb-14">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="space-y-4">
             <SpaceBadge>Our gallery</SpaceBadge>
@@ -91,7 +91,7 @@ export default async function GalleryPage() {
 
       {albums.length > 0 && (
         <Container className="pb-20 md:pb-28">
-          <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
+          <div className="grid gap-x-6 gap-y-10 md:gap-y-12 md:grid-cols-2">
             {albums.map((album) => (
               <Link key={album.id} href={album.albumLink || "#"} target="_blank" className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F7F7F7]">
@@ -105,12 +105,12 @@ export default async function GalleryPage() {
                     />
                   )}
                 </div>
-                <div className="mt-5 flex items-start justify-between gap-4">
+                <div className="mt-4 flex items-center justify-between gap-4 md:mt-5 md:items-start">
                   <div>
-                    <h2 className="text-xl md:text-2xl font-medium">{album.event}</h2>
+                    <h2 className="text-lg md:text-2xl font-medium leading-snug">{album.event}</h2>
                     {album.date && <p className="mt-1 text-[14px] text-[#0C0C21]/50">{formatDate(album.date)}</p>}
                   </div>
-                  <span className="inline-flex h-10 shrink-0 items-center gap-2 bg-[#F7F7F7] px-4 text-[13px] font-medium uppercase tracking-[0.3px] text-[#0C0C21] transition-colors group-hover:bg-[#5B5AD1] group-hover:text-white">
+                  <span className="inline-flex h-9 shrink-0 items-center gap-2 bg-[#F7F7F7] px-3 text-[12px] md:h-10 md:px-4 md:text-[13px] font-medium uppercase tracking-[0.3px] text-[#0C0C21] transition-colors group-hover:bg-[#5B5AD1] group-hover:text-white">
                     View album
                     <ExternalLink size={14} />
                   </span>
