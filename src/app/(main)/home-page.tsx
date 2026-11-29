@@ -1,5 +1,5 @@
 "use client";
-import localFont from "next/font/local";
+import { Boldonse } from "next/font/google";
 import useSwr from "swr";
 import BrandsSection from "@/components/brands-section";
 import WhatWeDoStack, { WhatWeDoIntro } from "@/components/what-we-do-stack";
@@ -33,7 +33,7 @@ interface AnimatedValueProps {
 }
 
 
-const display = localFont({ src: [{ path: "../fonts/ArgentumSans-Bold.woff2", weight: "700" }, { path: "../fonts/ArgentumSans-ExtraBold.woff2", weight: "800" }], display: "swap" });
+const display = Boldonse({ subsets: ["latin"], weight: "400" });
 
 const AnimatedValue = ({ value, suffix = "" }: AnimatedValueProps) => {
   const [count, setCount] = useState(0);
@@ -129,11 +129,11 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className={`${display.className} text-[34px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[48px] lg:text-[64px]`}
+            className={`${display.className} text-[clamp(22px,6.2vw,34px)] leading-[1.4] sm:leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
           >
             <span className="sr-only">Code Space: </span>
-            <span className="md:block">Where Africa&apos;s Gen Z </span>
-            <span className="md:block">builds what&apos;s next.</span>
+            <span className="block whitespace-nowrap">Where Africa&apos;s Gen Z </span>
+            <span className="block whitespace-nowrap">builds what&apos;s next.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
