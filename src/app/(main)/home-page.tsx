@@ -112,7 +112,7 @@ const Home = () => {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex min-h-[calc(100svh-180px)] w-full flex-col items-center justify-center space-y-5 text-center md:min-h-0"
+          className="flex w-full flex-col items-center justify-center space-y-5 pt-8 text-center md:pt-0"
         >
           {/*
           <motion.div
