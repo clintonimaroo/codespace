@@ -15,7 +15,7 @@ const groups: Record<string, typeof aboutItems> = { "/about-us": aboutItems, "/m
 
 const MobileMenu = ({ pathname, onClose }: { pathname: string; onClose: () => void }) => {
   const current = Object.keys(groups).find((k) => groups[k].some((i) => pathname.startsWith(i.href)));
-  const [open, setOpen] = React.useState<string | null>(current || "/about-us");
+  const [open, setOpen] = React.useState<string | null>(current ?? null);
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#5B5AD1] text-white">
