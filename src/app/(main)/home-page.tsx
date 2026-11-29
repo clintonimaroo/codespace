@@ -129,7 +129,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className={`${display.className} text-[clamp(30px,9.6vw,42px)] leading-[1.15] tracking-[-0.01em] sm:text-[48px] sm:leading-[1.3] lg:text-[64px]`}
+            className={`${display.className} text-[clamp(30px,9.2vw,40px)] leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
           >
             <span className="sr-only">Code Space: </span>
             <span className="block whitespace-nowrap sm:hidden">Where Africa&apos;s</span>
@@ -153,7 +153,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="flex w-full flex-col gap-3 pt-3 sm:hidden"
+            className="flex w-full flex-col gap-3 pt-4 sm:hidden"
           >
             <SlideButton href="https://forms.gle/hhuLVupnm2F1AGa96" className="h-12 w-full">Join our community</SlideButton>
             <SlideButton href="/donate" newTab={false} light className="h-12 w-full bg-[#F1F1F6] text-[#0C0C21]">Donate</SlideButton>
