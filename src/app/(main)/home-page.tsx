@@ -5,6 +5,7 @@ import BrandsSection from "@/components/brands-section";
 import WhatWeDoStack, { WhatWeDoIntro } from "@/components/what-we-do-stack";
 import MissionSection from "@/components/mission-section";
 import SlideButton from "@/components/slide-button";
+import RollingNumber from "@/components/rolling-number";
 import HeroBg from "@/components/hero-bg";
 import ImageCard from "@/components/image-card";
 import JoinSection from "@/components/join-section";
@@ -13,7 +14,6 @@ import { CalendarClock } from "lucide-react";
 import SpaceBadge from "@/components/space-badge";
 import { cn, fetcher } from "@/lib/utils";
 import { getEventDateLabel } from "@/lib/event-display";
-import { useEffect, useRef, useState } from "react";
 import Container from "@/components/container";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -27,74 +27,7 @@ interface Stat {
   description?: string;
 }
 
-interface AnimatedValueProps {
-  value: number | string;
-  suffix?: string;
-}
-
-
 const display = Boldonse({ subsets: ["latin"], weight: "400" });
-
-const AnimatedValue = ({ value, suffix = "" }: AnimatedValueProps) => {
-  const [count, setCount] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 },
-    );
-
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isVisible) return;
-
-    const endValue = Number(value);
-    const duration = 2000; // 2 seconds
-    const frameDuration = 1000 / 60; // 60fps
-    const totalFrames = Math.round(duration / frameDuration);
-    const valueIncrement = endValue / totalFrames;
-
-    let currentFrame = 0;
-    const counter = setInterval(() => {
-      currentFrame++;
-      const currentValue = Math.min(
-        Math.round(valueIncrement * currentFrame),
-        endValue,
-      );
-      setCount(currentValue);
-
-      if (currentFrame === totalFrames) {
-        clearInterval(counter);
-      }
-    }, frameDuration);
-
-    return () => clearInterval(counter);
-  }, [value, isVisible]);
-
-  return (
-    <span ref={ref} className="inline-flex">
-      {count}
-      <span className="text-primary">{suffix}</span>
-    </span>
-  );
-};
 
 const Home = () => {
   const { data: upcomingEvents, isLoading } = useSwr<UpcomingEvents>(
@@ -381,7 +314,7 @@ const Home = () => {
             className="w-full flex flex-col gap-5 md:flex-row border-b py-5 justify-between items-start md:items-end"
           >
             <h4 className="text-3xl sm:text-5xl font-light">
-              <AnimatedValue value={stat.value} suffix={stat.suffix} /> <br />
+              <RollingNumber value={stat.value} suffix={stat.suffix} /> <br />
               {stat.name}
             </h4>
 
