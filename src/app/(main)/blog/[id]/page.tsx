@@ -171,7 +171,7 @@ export default async function BlogPage(props: Props) {
       <article className="cs-body bg-white pb-24">
         <Container className="pt-12">
           <p className={`text-[11px] uppercase tracking-[0.06em] text-[#4B5266] ${mono.className}`}>{date(blog)}</p>
-          <h1 className="mt-6 max-w-[1000px] text-[40px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#0C0C21] md:text-[68px]">{blog.title}</h1>
+          <h1 className="mt-6 max-w-[1000px] text-[32px] sm:text-[40px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#0C0C21] md:text-[68px]">{blog.title}</h1>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3 text-[14px]">
               <Avatar b={blog} />

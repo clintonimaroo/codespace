@@ -296,7 +296,7 @@ const BrandBook = () => (
     <Wrap className="pt-10 pb-16 md:pt-36">
       <p className="text-[13px] font-medium uppercase tracking-[0.3px] text-[#5B5AD1]">Brand guidelines</p>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-        <h1 className="text-5xl md:text-7xl font-medium tracking-tight leading-[1.02]">The Code Space brand</h1>
+        <h1 className="text-[36px] sm:text-5xl md:text-7xl font-medium tracking-tight leading-[1.05]">The Code Space brand</h1>
         <div>
           <p className="text-base sm:text-lg text-[#0C0C21]/60 leading-relaxed">{intro}</p>
           <KitButton className="mt-6" />
