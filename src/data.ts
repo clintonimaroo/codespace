@@ -173,10 +173,10 @@ export const stats = [
   },
   {
     name: "Virtual Events",
-    value: 20,
+    value: 50,
     suffix: "+",
     description:
-      "Over 20 virtual events, including workshops, panels, and coding challenges, have kept our community engaged and learning year-round.",
+      "Over 50 virtual events, including workshops, panels, and coding challenges, have kept our community engaged and learning year-round.",
   },
 ];
 
