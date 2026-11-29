@@ -168,8 +168,8 @@ export default async function BlogPage(props: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <style dangerouslySetInnerHTML={{ __html: ".cs-body .md\\:w-64{display:none}" }} />
-      <article className="cs-body bg-white pb-24">
-        <Container className="pt-12">
+      <article className="cs-body bg-white pb-12 md:pb-24">
+        <Container className="pt-8 md:pt-12">
           <p className={`text-[11px] uppercase tracking-[0.06em] text-[#4B5266] ${mono.className}`}>{date(blog)}</p>
           <h1 className="mt-6 max-w-[1000px] text-[32px] sm:text-[40px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#0C0C21] md:text-[68px]">{blog.title}</h1>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
@@ -180,11 +180,11 @@ export default async function BlogPage(props: Props) {
             <Tags b={blog} />
           </div>
           {blog.featuredImage && (
-            <Frame b={blog} className="mt-6 px-6 py-10 md:px-20 md:py-16">
+            <Frame b={blog} className="mt-6 px-5 py-7 md:px-20 md:py-16">
               <Pic src={blog.featuredImage.url} alt={blog.featuredImage.alt || blog.title} className="mx-auto aspect-[16/9] max-w-[900px] rotate-[-1.5deg] rounded-[6px]" sizes="1000px" priority />
             </Frame>
           )}
-          <div className="mt-16 grid gap-12 lg:grid-cols-[220px_1fr]">
+          <div className="mt-10 grid gap-10 md:mt-16 md:gap-12 lg:grid-cols-[220px_1fr]">
             <aside className="order-2 self-start lg:sticky lg:top-28 lg:order-1">
               <div className="text-[13px] font-semibold text-[#0C0C21]">Share</div>
               <div className="mt-3 flex items-center gap-2">
@@ -201,14 +201,14 @@ export default async function BlogPage(props: Props) {
               )}
             </aside>
             <div className="order-1 max-w-[840px] lg:order-2 lg:pl-8">
-              {blog.excerpt && <p className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0C0C21] md:text-[28px]">{blog.excerpt}</p>}
+              {blog.excerpt && <p className="text-[18px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#0C0C21] md:text-[28px]">{blog.excerpt}</p>}
               <div className="mt-8 text-base leading-[1.7] md:mt-10 md:text-[17px] text-[#2B2F3A]"><LexicalRenderer content={blog.content} /></div>
             </div>
           </div>
           {others.length > 0 && (
             <>
-              <h2 className="mt-24 border-t border-[#E6E6EE] pt-12 text-[28px] font-semibold leading-none tracking-[-0.025em] text-[#0C0C21] md:text-[34px]">More stories</h2>
-              <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              <h2 className="mt-16 border-t border-[#E6E6EE] pt-10 text-[24px] md:mt-24 md:pt-12 font-semibold leading-none tracking-[-0.025em] text-[#0C0C21] md:text-[34px]">More stories</h2>
+              <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-y-14 md:mt-10 lg:grid-cols-3">
                 {others.map((r) => <Card key={r.id} b={r} />)}
               </div>
             </>

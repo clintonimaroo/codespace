@@ -23,16 +23,16 @@ const Footer = ({ variant = "light" }: FooterProps) => {
   return (
     <div className={bgColor}>
       <Container
-        className={`container grid grid-cols-2 md:grid-cols-7 gap-10 pt-20`}
+        className={`container grid grid-cols-2 md:grid-cols-7 gap-10 pt-14 md:pt-20`}
       >
         <div className="col-span-2 w-full space-y-5">
           <LogoLarge />
-          <p className={`text-base ${textColor}`}>
+          <p className={`text-[15px] sm:text-base ${textColor}`}>
             Code Space is a nonprofit community fiscally sponsored by The Hack
             Foundation Nonprofit EIN: 81-2908499.
           </p>
         </div>
-        <ul className="footer-col space-y-2 col-span-1">
+        <ul className="footer-col space-y-2 col-span-1 text-[15px] sm:text-base">
           <li className="text-primary font-medium mb-3">Reach out to us</li>
           {socials.map((social) => (
             <li key={social.name} className={`footer-link origin-left ${linkColor}`}>
@@ -42,7 +42,7 @@ const Footer = ({ variant = "light" }: FooterProps) => {
             </li>
           ))}
         </ul>
-        <ul className="footer-col space-y-2">
+        <ul className="footer-col space-y-2 text-[15px] sm:text-base">
           <li className="text-primary font-medium mb-3">Quick Links</li>
           {quick_links.map((social) => (
             <li key={social.name} className={`footer-link origin-left ${linkColor}`}>
@@ -52,7 +52,7 @@ const Footer = ({ variant = "light" }: FooterProps) => {
             </li>
           ))}
         </ul>
-        <ul className="footer-col space-y-2">
+        <ul className="footer-col space-y-2 text-[15px] sm:text-base">
           <li className="text-primary font-medium mb-3">Others</li>
           {other_links.map((social) => (
             <li key={social.name} className={`footer-link origin-left ${linkColor}`}>

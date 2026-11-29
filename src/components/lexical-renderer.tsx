@@ -100,7 +100,7 @@ const ShareableTakeaway = ({ children }: { children: React.ReactNode }) => {
                 </svg>
                 <span className="text-[#6B7280] text-sm font-semibold tracking-wide uppercase">Key Takeaway</span>
             </div>
-            <div className="text-[#111827] text-xl font-medium leading-relaxed mb-6">
+            <div className="text-[#111827] text-lg md:text-xl font-medium leading-relaxed mb-6">
                 {children}
             </div>
             <div className="flex flex-col gap-2.5">
@@ -263,7 +263,7 @@ const renderNode = (node: LexicalNode): JSX.Element | string | null => {
             const ListTag = node.listType === 'number' ? 'ol' : 'ul';
             const listClass = node.listType === 'number' ? 'list-decimal' : 'list-disc';
             return (
-                <ListTag className={`mb-4 md:mb-6 pl-5 md:pl-6 ${listClass} text-[#4B5563] space-y-2 text-[18px] md:text-base`}>
+                <ListTag className={`mb-4 md:mb-6 pl-5 md:pl-6 ${listClass} text-[#4B5563] space-y-2 text-base`}>
                     {node.children?.map((child, i) => (
                         <Fragment key={i}>{renderNode(child)}</Fragment>
                     ))}
@@ -281,7 +281,7 @@ const renderNode = (node: LexicalNode): JSX.Element | string | null => {
 
         case 'quote':
             return (
-                <blockquote className="border-l-4 border-[#E5E7EB] pl-4 md:pl-5 my-4 md:my-6 text-[#4B5563] italic text-[18px] md:text-base">
+                <blockquote className="border-l-4 border-[#E5E7EB] pl-4 md:pl-5 my-4 md:my-6 text-[#4B5563] italic text-base">
                     {node.children?.map((child, i) => (
                         <Fragment key={i}>{renderNode(child)}</Fragment>
                     ))}
