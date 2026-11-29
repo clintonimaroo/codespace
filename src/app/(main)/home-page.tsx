@@ -112,7 +112,7 @@ const Home = () => {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="space-y-3 md:space-y-5 flex-col flex items-center text-center justify-center w-full"
+          className="flex min-h-[calc(100svh-180px)] w-full flex-col items-center justify-center space-y-5 text-center md:min-h-0"
         >
           {/*
           <motion.div
@@ -129,11 +129,11 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className={`${display.className} text-[clamp(22px,6.2vw,34px)] leading-[1.4] sm:leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
+            className={`${display.className} text-[clamp(32px,10vw,42px)] leading-[1.2] tracking-[-0.01em] sm:text-[48px] sm:leading-[1.3] lg:text-[64px]`}
           >
             <span className="sr-only">Code Space: </span>
-            <span className="block whitespace-nowrap">Where Africa&apos;s Gen Z </span>
-            <span className="block whitespace-nowrap">builds what&apos;s next.</span>
+            <span className="md:block">Where Africa&apos;s Gen Z </span>
+            <span className="md:block">builds what&apos;s next.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -146,6 +146,15 @@ const Home = () => {
             of code. Putting developers, designers and founders in the same
             room and giving them a real shot at what&apos;s next.</span>
           </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="flex w-full flex-col gap-3 pt-3 sm:hidden"
+          >
+            <SlideButton href="https://forms.gle/hhuLVupnm2F1AGa96" className="h-12 w-full">Join our community</SlideButton>
+            <SlideButton href="/donate" newTab={false} light className="h-12 w-full bg-[#F1F1F6] text-[#0C0C21]">Donate</SlideButton>
+          </motion.div>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
