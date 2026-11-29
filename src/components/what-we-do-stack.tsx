@@ -1,4 +1,4 @@
-// Created by Clinton Imaro on 28th November 2026.
+// Clinton Imaro was here on 29th November 2026.
 import Image from "next/image";
 import { Boldonse } from "next/font/google";
 import { what_we_do } from "@/data";
@@ -34,7 +34,8 @@ export default function WhatWeDoStack() {
         const p = panels[item.title];
         if (!p) return null;
         return (
-          <section key={item.title} className="sticky top-0 h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#0C0C21]" style={{ zIndex: i + 1 }}>
+          <section key={item.title} className="sticky top-0 h-[100svh] min-h-[600px] w-full overflow-hidden" style={{ zIndex: i + 1 }}>
+            <div className="absolute inset-0 bg-[#0C0C21]" />
             <Image src={p.photo} alt="" fill sizes="100vw" quality={72} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/45" />
             <div className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col justify-between px-7 pb-8 pt-16 sm:px-14 md:pb-14 md:pt-24 lg:px-16">
