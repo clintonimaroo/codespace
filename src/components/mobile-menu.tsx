@@ -17,6 +17,31 @@ const MobileMenu = ({ pathname, onClose }: { pathname: string; onClose: () => vo
   const current = Object.keys(groups).find((k) => groups[k].some((i) => pathname.startsWith(i.href)));
   const [open, setOpen] = React.useState<string | null>(current ?? null);
 
+  React.useEffect(() => {
+    const color = "#5B5AD1";
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.backgroundColor;
+    const prevBody = body.style.backgroundColor;
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const created = !meta;
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      document.head.appendChild(meta);
+    }
+    const prevMeta = meta.content;
+    html.style.backgroundColor = color;
+    body.style.backgroundColor = color;
+    meta.content = color;
+    return () => {
+      html.style.backgroundColor = prevHtml;
+      body.style.backgroundColor = prevBody;
+      if (created) meta?.remove();
+      else if (meta) meta.content = prevMeta;
+    };
+  }, []);
+
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#5B5AD1] text-white">
       <div className="relative flex items-center justify-between px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
