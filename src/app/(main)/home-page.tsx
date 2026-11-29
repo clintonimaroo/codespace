@@ -141,9 +141,10 @@ const Home = () => {
             transition={{ delay: 0.4 }}
             className="max-w-[330px] text-[15px] leading-relaxed sm:max-w-2xl sm:text-lg md:text-xl subtitle"
           >
-            We are backing Africa&apos;s young builders from their first line
+            <span className="sm:hidden">Backing Africa&apos;s young builders from their first line of code to what&apos;s next.</span>
+            <span className="hidden sm:inline">We are backing Africa&apos;s young builders from their first line
             of code. Putting developers, designers and founders in the same
-            room and giving them a real shot at what&apos;s next.
+            room and giving them a real shot at what&apos;s next.</span>
           </motion.p>
         </motion.div>
         <motion.div
