@@ -18,6 +18,7 @@ import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import Container from "@/components/container";
 import SlideButton from "@/components/slide-button";
 import Image from "next/image";
+import MobileMenu from "@/components/mobile-menu";
 import AboutPanel, { aboutItems, mediaItems } from "@/components/about-panel";
 import type { LatestPost } from "@/lib/latest-post";
 import WordmarkWhite from "@/assets/images/wordmark-white.png";
@@ -197,61 +198,8 @@ const NavBar = ({ latestPost = null }: { latestPost?: LatestPost }) => {
               <MenuIcon size={24} />
             </Button>
           </SheetTrigger>
-          <SheetContent side="top" className="w-full h-[100dvh] border-0 p-0">
-            <div className="flex flex-col h-full bg-white">
-              <div className="flex justify-between items-center p-4">
-                <Link href="/" onClick={() => setOpen(false)}>
-                  <LogoLarge />
-                </Link>
-                <Button
-                  size="icon-sm"
-                  variant="ghost"
-                  onClick={() => setOpen(false)}
-                  className="bg-primary hover:bg-primary/95 hover:text-white text-white"
-                >
-                  <X size={24} />
-                </Button>
-              </div>
-              <div className="flex flex-col px-4">
-                <nav className="space-y-6">
-                  {links.map((link) => (
-                    <div key={link.name}>
-                      <Link
-                        href={link.href}
-                        className={cn(
-                          "block text-2xl hover:text-primary transition-colors",
-                          pathname.startsWith(link.href)
-                            ? "text-primary"
-                            : "text-black",
-                        )}
-                      >
-                        {link.name}
-                      </Link>
-                      {menus[link.href] && (
-                        <div className="mt-3 ml-1 space-y-2.5">
-                          {(link.href === "/media" ? mediaItems : aboutItems)
-                            .filter((i) => i.href !== link.href)
-                            .map((i) => (
-                              <Link key={i.href} href={i.href} className="block text-base text-black/60 hover:text-primary">
-                                {i.name}
-                              </Link>
-                            ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </nav>
-                <Button size="lg" className="w-full mt-8">
-                  <a
-                    href="https://forms.gle/hhuLVupnm2F1AGa96"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Join our Community
-                  </a>
-                </Button>
-              </div>
-            </div>
+          <SheetContent side="top" className="h-[100dvh] w-full border-0 p-0 [&>button.absolute]:hidden">
+            <MobileMenu pathname={pathname} onClose={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
       </Container>
