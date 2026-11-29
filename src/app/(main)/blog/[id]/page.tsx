@@ -1,6 +1,7 @@
 // Clinton Imaro was here on 29th November 2026.
 import Container from "@/components/container";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
 import Link from "next/link";
@@ -82,7 +83,9 @@ export async function generateMetadata(
   };
 }
 
-async function getOthers(id: string): Promise<BlogDoc[]> {
+const getOthers = unstable_cache(fetchOthers, ["blog-others"], { revalidate: 60, tags: ["blog"] });
+
+async function fetchOthers(id: string): Promise<BlogDoc[]> {
   try {
     const payload = await getPayload({ config: configPromise });
     const { docs } = await payload.find({ collection: "blog", limit: 3, depth: 1, select: { content: false }, sort: "-createdAt", overrideAccess: false, where: { id: { not_equals: id } } });
@@ -94,7 +97,7 @@ async function getOthers(id: string): Promise<BlogDoc[]> {
   }
 }
 
-const getBlog = cache(async (id: string): Promise<BlogDoc | null> => {
+const getBlog = cache(unstable_cache(async (id: string): Promise<BlogDoc | null> => {
   if (!id || id === "undefined") return null;
   try {
     const payload = await getPayload({ config: configPromise });
@@ -106,7 +109,7 @@ const getBlog = cache(async (id: string): Promise<BlogDoc | null> => {
     const data = await response.json();
     return data?.id ? data : null;
   }
-});
+}, ["blog-post"], { revalidate: 60, tags: ["blog"] }));
 
 export default async function BlogPage(props: Props) {
   const params = await props.params;
@@ -201,8 +204,7 @@ export default async function BlogPage(props: Props) {
               )}
             </aside>
             <div className="order-1 max-w-[840px] lg:order-2 lg:pl-8">
-              {blog.excerpt && <p className="text-[18px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#0C0C21] md:text-[28px]">{blog.excerpt}</p>}
-              <div className="mt-8 text-base leading-[1.7] md:mt-10 md:text-[17px] text-[#2B2F3A]"><LexicalRenderer content={blog.content} /></div>
+              <div className="text-base leading-[1.7] md:text-[17px] text-[#2B2F3A]"><LexicalRenderer content={blog.content} /></div>
             </div>
           </div>
           {others.length > 0 && (

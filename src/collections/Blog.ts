@@ -1,5 +1,6 @@
 import { checkIsCodespaceUser } from "@/lib/utils";
 import { CollectionConfig } from "payload";
+import { revalidateTag } from "next/cache";
 import { sendBlogBroadcast } from "@/lib/send-blog-broadcast";
 
 const retryOperation = async (operation: () => Promise<any>, maxRetries = 3, delay = 1000) => {
@@ -20,6 +21,7 @@ const retryOperation = async (operation: () => Promise<any>, maxRetries = 3, del
 export const Blog: CollectionConfig = {
   slug: "blog",
   hooks: {
+    afterDelete: [() => { try { revalidateTag("blog", "max"); } catch {} }],
     beforeChange: [
       async ({ req, operation, data }) => {
         if (req.user) {
@@ -89,6 +91,7 @@ export const Blog: CollectionConfig = {
       },
     ],
     afterChange: [
+      () => { try { revalidateTag("blog", "max"); } catch {} },
       async ({ doc, previousDoc, req }) => {
         try {
           const isNowPublished = doc?._status === "published";

@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPayload } from "payload";
+import { unstable_cache } from "next/cache";
 import configPromise from "@payload-config";
 import BrandsSection from "@/components/brands-section";
 import Container from "@/components/container";
@@ -11,7 +12,9 @@ import { Card, Frame, FrameNote, Hero, Pic, Tags, authors, categories, date } fr
 
 export const metadata: Metadata = pageMeta("/blog", "Blog", "Stories, guides and updates from Code Space, the Gen Z tech community in Africa.");
 
-async function getBlogs(page: number, limit: number, category?: string): Promise<BlogsAPIResponse> {
+const getBlogs = unstable_cache(fetchBlogs, ["blog-list"], { revalidate: 60, tags: ["blog"] });
+
+async function fetchBlogs(page: number, limit: number, category?: string): Promise<BlogsAPIResponse> {
   try {
     const payload = await getPayload({ config: configPromise });
     const result = await payload.find({ collection: "blog", page, limit, depth: 1, select: { content: false }, sort: "-createdAt", overrideAccess: false, where: category ? { category: { equals: category } } : undefined });
