@@ -2,6 +2,37 @@
 
 import { Button } from "@/components/ui/button";
 import { useState, useRef, useEffect } from "react";
+import { ChevronDown } from "lucide-react";
+
+const phoneFormats: Record<string, string> = {
+    "+1": "201-555-0123",
+    "+234": "802 123 4567",
+    "+233": "23 123 4567",
+    "+254": "712 123456",
+    "+27": "71 123 4567",
+    "+44": "7400 123456",
+    "+20": "100 123 4567",
+    "+250": "720 123 456",
+    "+256": "712 345678",
+    "+255": "621 234 567",
+    "+237": "6 71 23 45 67",
+    "+221": "70 123 45 67",
+    "+225": "01 23 45 6789",
+    "+251": "91 123 4567",
+    "+260": "95 512 3456",
+    "+263": "71 234 5678",
+    "+229": "01 90 01 12 34",
+    "+228": "90 11 23 45",
+    "+91": "81234 56789",
+    "+49": "1512 3456789",
+    "+33": "6 12 34 56 78",
+    "+32": "470 12 34 56",
+    "+31": "6 12345678",
+    "+353": "85 012 3456",
+    "+971": "50 123 4567",
+    "+86": "131 2345 6789",
+    "+61": "412 345 678",
+};
 
 const MessageForm = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -9,6 +40,10 @@ const MessageForm = () => {
     const [errorMessage, setErrorMessage] = useState<string>('');
     const [mountTime, setMountTime] = useState<number>(0);
     const formRef = useRef<HTMLFormElement>(null);
+    const phoneRef = useRef<HTMLInputElement>(null);
+    const [countryCode, setCountryCode] = useState("+1");
+    const example = phoneFormats[countryCode];
+    const digits = example ? example.replace(/\D/g, "").length : 0;
 
     useEffect(() => {
         setMountTime(Date.now());
@@ -132,9 +167,15 @@ const MessageForm = () => {
                 <div className="space-y-1">
                     <label className="text-sm">Phone Number</label>
                     <div className="flex space-x-2">
+                        <div className="relative w-[42%] shrink-0 sm:w-1/4">
                         <select
                             name="countryCode"
-                            className="w-[42%] shrink-0 px-3 py-3 rounded-lg bg-[#F9FAFB] border-0 sm:w-1/4 sm:px-4"
+                            value={countryCode}
+                            onChange={(e) => {
+                                setCountryCode(e.target.value);
+                                if (phoneRef.current) phoneRef.current.value = "";
+                            }}
+                            className="w-full appearance-none truncate rounded-lg border-0 bg-[#F9FAFB] py-3 pl-3 pr-10 sm:pl-4"
                         >
                             <option value="+1">+1 (USA)</option>
                             <option value="+93">+93 (Afghanistan)</option>
@@ -367,12 +408,17 @@ const MessageForm = () => {
                             <option value="+260">+260 (Zambia)</option>
                             <option value="+263">+263 (Zimbabwe)</option>
                         </select>
+                        <ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#0C0C21]" />
+                        </div>
                         <input
+                            ref={phoneRef}
                             name="phoneNumber"
                             type="tel"
-                            pattern="[0-9]{3}[0-9]{3}[0-9]{4}"
-                            maxLength={10}
-                            placeholder="123-456-7890"
+                            inputMode="numeric"
+                            pattern={digits ? `[0-9]{${digits}}` : "[0-9]{6,15}"}
+                            maxLength={digits || 15}
+                            placeholder={example || "Phone number"}
+                            title={digits ? `Enter ${digits} digits` : "Enter 6 to 15 digits"}
                             className="w-full px-4 py-3 rounded-lg bg-[#F9FAFB] border-0"
                             onKeyPress={(e) => {
                                 if (!/[0-9]/.test(e.key)) {
