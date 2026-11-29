@@ -19,10 +19,11 @@ import Container from "@/components/container";
 import SlideButton from "@/components/slide-button";
 import Image from "next/image";
 import AboutPanel, { aboutItems, mediaItems } from "@/components/about-panel";
+import type { LatestPost } from "@/lib/latest-post";
 import WordmarkWhite from "@/assets/images/wordmark-white.png";
 import { ChevronDown } from "lucide-react";
 
-const NavBar = () => {
+const NavBar = ({ latestPost = null }: { latestPost?: LatestPost }) => {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const [menu, setMenu] = React.useState<"about" | "media" | null>(null);
@@ -265,7 +266,7 @@ const NavBar = () => {
         <div className="grid">
           {(["about", "media"] as const).map((m) => (
             <div key={m} className={cn("[grid-area:1/1] [&>div]:h-full", shown === m ? "visible" : "invisible")} aria-hidden={shown !== m}>
-              <AboutPanel headerHeight={headH} menu={m} />
+              <AboutPanel headerHeight={headH} menu={m} post={latestPost} />
             </div>
           ))}
         </div>

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_URL, SOCIALS } from "@/lib/site";
 import NavBar from "@/components/nav-bar";
+import { getLatestPost } from "@/lib/latest-post";
 import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smoothscroll";
 import ScrollToTop from "@/components/scroll-to-top";
@@ -120,7 +121,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -157,6 +158,7 @@ export default function RootLayout({
   };
 
 
+  const latestPost = await getLatestPost();
   return (
     <html lang="en">
       <head>
@@ -169,7 +171,7 @@ export default function RootLayout({
       </head>
       <body className={`${graphikSans.className} ${duplicateSans.variable} antialiased lenis lenis-smooth`}>
         <SmoothScroll />
-        <NavBar />
+        <NavBar latestPost={latestPost} />
         <ScrollToTop />
         {children}
         <Footer />

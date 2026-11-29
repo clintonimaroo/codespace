@@ -3,7 +3,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React from "react";
+import type { LatestPost } from "@/lib/latest-post";
 import NoteIcon, { NoteKind } from "@/components/note-icon";
 import Container from "@/components/container";
 
@@ -43,28 +44,17 @@ const makeRays = () => {
 export const rayPaths = makeRays();
 
 
-type Post = { id: string; title: string; featuredImage?: { url?: string; alt?: string } };
+const LatestPostCard = ({ post }: { post: LatestPost }) => (
+  <Link href={post ? `/blog/${post.id}` : "/blog"} className="group mt-5 block">
+    <div className="relative aspect-[16/9] overflow-hidden bg-white/10">
+      {post?.image && <Image src={post.image} alt={post.alt || post.title} fill sizes="400px" loading="eager" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
+    </div>
+    <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.3px] text-white/60">Latest on the blog</p>
+    <p className="mt-1 line-clamp-2 text-[14px] font-medium group-hover:underline underline-offset-4">{post?.title || "Stories from the community"}</p>
+  </Link>
+);
 
-const LatestPost = () => {
-  const [post, setPost] = useState<Post | null>(null);
-  useEffect(() => {
-    fetch("/api/blog?limit=1&sort=-createdAt&depth=1")
-      .then((r) => r.json())
-      .then((d) => setPost(d?.docs?.[0] || null))
-      .catch(() => setPost(null));
-  }, []);
-  return (
-    <Link href={post ? `/blog/${post.id}` : "/blog"} className="group mt-5 block">
-      <div className="relative aspect-[16/9] overflow-hidden bg-white/10">
-        {post?.featuredImage?.url && <Image src={post.featuredImage.url} alt={post.featuredImage.alt || post.title} fill sizes="400px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
-      </div>
-      <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.3px] text-white/60">Latest on the blog</p>
-      <p className="mt-1 line-clamp-2 text-[14px] font-medium group-hover:underline underline-offset-4">{post?.title || "Stories from the community"}</p>
-    </Link>
-  );
-};
-
-const AboutPanel = ({ headerHeight = 110, menu = "about" }: { headerHeight?: number; menu?: "about" | "media" }) => (
+const AboutPanel = ({ headerHeight = 110, menu = "about", post = null }: { headerHeight?: number; menu?: "about" | "media"; post?: LatestPost }) => (
   <div className="relative">
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: -headerHeight }}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
@@ -99,7 +89,7 @@ const AboutPanel = ({ headerHeight = 110, menu = "about" }: { headerHeight?: num
         <>
           <div>
             <p className="text-[15px] font-medium">Got a story to tell?</p>
-            <LatestPost />
+            <LatestPostCard post={post} />
             <p className="mt-4 text-[13px] text-white/75">Code, hot takes, your journey or the thing you built at 2am. We&apos;d love it on our blog with your name on it.</p>
             <Link href="/contact-us" className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">Get in touch</Link>
           </div>
