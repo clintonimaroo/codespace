@@ -42,9 +42,9 @@ const FAQItem = ({ question, answer }: FAQItem) => {
         <div className="border-b border-[#EAECF0]">
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full py-6 flex items-center justify-between text-left"
+                className="w-full gap-4 py-5 flex items-center justify-between text-left sm:py-6"
             >
-                <span className="text-[#101828] text-lg font-medium">{question}</span>
+                <span className="text-[#101828] text-base font-medium sm:text-lg">{question}</span>
                 <ChevronDown
                     className={`w-5 h-5 text-[#98A2B3] transition-transform ${isOpen ? "rotate-180" : ""
                         }`}
@@ -52,7 +52,7 @@ const FAQItem = ({ question, answer }: FAQItem) => {
             </button>
             {isOpen && (
                 <div className="pb-6">
-                    <p className="text-[#6B7280] text-base/relaxed">{answer}</p>
+                    <p className="text-[#6B7280] text-[15px]/relaxed sm:text-base/relaxed">{answer}</p>
                 </div>
             )}
         </div>
@@ -61,9 +61,9 @@ const FAQItem = ({ question, answer }: FAQItem) => {
 
 const FAQSection = () => {
     return (
-        <div className="py-24 bg-white">
+        <div className="py-16 bg-white md:py-24">
             <div className="container max-w-3xl mx-auto px-4">
-                <h2 className="text-[#101828] text-3xl font-semibold text-center mb-8">
+                <h2 className="text-[#101828] text-2xl font-semibold text-center mb-6 sm:text-3xl sm:mb-8">
                     Frequently Asked Questions
                 </h2>
                 <div className="space-y-0">

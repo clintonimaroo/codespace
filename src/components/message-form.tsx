@@ -61,7 +61,7 @@ const MessageForm = () => {
         <div className="w-full max-w-[640px] mx-auto px-6 md:px-0 space-y-8">
             <div className="text-center space-y-2">
                 <h2 className="text-2xl font-normal">Message us</h2>
-                <p className="text-[#6B7280]">Fill up the form and our team will get back to you within 24 hours</p>
+                <p className="text-[15px] text-[#6B7280] sm:text-base">Fill up the form and our team will get back to you within 24 hours</p>
             </div>
 
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
