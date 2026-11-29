@@ -1,4 +1,4 @@
-// Clinton Imaro was here on 28th November 2026.
+// Clinton Imaro was here on 29th November 2026.
 "use client";
 
 import Image from "next/image";
@@ -117,18 +117,32 @@ const GalleryMosaic = ({ items }: { items: MosaicItem[] }) => {
     ro.observe(ref.current);
     return () => ro.disconnect();
   }, []);
-  const target = width < 640 ? 200 : width < 1024 ? 260 : 340;
-  const rows = buildRows(items, width, target);
+  const [all, setAll] = useState(false);
+  const narrow = width < 640;
+  const target = narrow ? 200 : width < 1024 ? 260 : 340;
+  const clipped = narrow && !all && items.length > 6;
+  const rows = buildRows(clipped ? items.slice(0, 6) : items, width, target);
 
   return (
-    <div ref={ref} className="w-full flex flex-col" style={{ gap: GAP }}>
-      {rows.map((r, i) => (
-        <div key={i} className={cn("flex")} style={{ gap: GAP }}>
-          {r.items.map((item, n) => (
-            <Tile key={`${item.src}-${n}`} item={item} height={r.height} index={i * 10 + n} />
-          ))}
-        </div>
-      ))}
+    <div ref={ref} className="w-full">
+      <div className="flex flex-col" style={{ gap: GAP }}>
+        {rows.map((r, i) => (
+          <div key={i} className="flex" style={{ gap: GAP }}>
+            {r.items.map((item, n) => (
+              <Tile key={`${item.src}-${n}`} item={item} height={r.height} index={i * 10 + n} />
+            ))}
+          </div>
+        ))}
+      </div>
+      {clipped && (
+        <button
+          type="button"
+          onClick={() => setAll(true)}
+          className="mt-4 flex h-11 w-full items-center justify-center bg-[#F7F7F7] text-[13px] font-medium uppercase tracking-[0.3px] text-[#0C0C21]"
+        >
+          View all photos
+        </button>
+      )}
     </div>
   );
 };
