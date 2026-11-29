@@ -121,7 +121,7 @@ const GalleryMosaic = ({ items }: { items: MosaicItem[] }) => {
   const [all, setAll] = useState(false);
   const w = width ?? 0;
   const narrow = w < 640;
-  const target = narrow ? 200 : width < 1024 ? 260 : 340;
+  const target = narrow ? 200 : w < 1024 ? 260 : 340;
   const clipped = narrow && !all && items.length > 6;
   const rows = width === null ? [] : buildRows(clipped ? items.slice(0, 6) : items, w, target);
 
