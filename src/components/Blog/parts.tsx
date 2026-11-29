@@ -1,4 +1,4 @@
-// Created by Clinton Imaro on 28th November 2026.
+// Clinton Imaro was here on 29th November 2026.
 import NoteIcon, { NoteKind } from "@/components/note-icon";
 import Image from "next/image";
 import Link from "next/link";
@@ -56,7 +56,7 @@ export const Tags = ({ b }: { b: BlogDoc }) => (
 export const Card = ({ b }: { b: BlogDoc }) => (
   <Link href={`/blog/${b.id}`} className="group block">
     <Pic src={b.featuredImage?.url} alt={b.featuredImage?.alt || b.title} className="aspect-[16/9] rounded-[4px]" sizes="420px" />
-    <h3 className="mt-4 text-[22px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0C0C21] group-hover:text-[#5B5AD1]">{b.title}</h3>
+    <h3 className="mt-4 text-[20px] sm:text-[22px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0C0C21] group-hover:text-[#5B5AD1]">{b.title}</h3>
     <p className="mt-2 text-[13px] text-[#6B7385]">{date(b)}</p>
     <p className="mt-3 text-[13px] font-medium text-[#0C0C21]">By {authors(b)}</p>
     {b.excerpt && <p className="mt-3 text-[14px] leading-relaxed text-[#5B6478] line-clamp-3">{b.excerpt}</p>}
@@ -115,9 +115,9 @@ export const Hero = ({ label = "Blog", title = "Stories, ideas, and experiences 
         <span key={n} className="absolute whitespace-nowrap text-[#5B5AD1]" style={{ left: `${x}%`, top: `${y}%`, fontSize: f, transform: `rotate(${r}deg)`, opacity: i % 3 === 0 ? 0.5 : 0.3 }}>{n}</span>
       ))}
     </div>
-    <Container className="relative py-16 md:py-20">
+    <Container className="relative pb-10 pt-6 md:py-20">
       <p className="text-[14px] font-medium text-[#5B5AD1]">{label}</p>
-      <h1 className="mt-3 max-w-[500px] text-[32px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0C0C21] md:text-[38px]">{title}</h1>
+      <h1 className="mt-3 max-w-[500px] text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0C0C21] md:text-[38px]">{title}</h1>
     </Container>
   </section>
 );

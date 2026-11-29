@@ -1,4 +1,4 @@
-// Clinton Imaro was here on 28th November 2026.
+// Clinton Imaro was here on 29th November 2026.
 import { pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,8 +43,8 @@ export default async function BlogPage(props: Props) {
   return (
     <div className="bg-white text-[#0C0C21]">
       <Hero />
-      <Container className="pb-24 pt-10">
-        <nav className="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#6B7385]">
+      <Container className="pb-16 pt-8 md:pb-24 md:pt-10">
+        <nav className="-mx-7 mb-6 flex gap-x-6 overflow-x-auto whitespace-nowrap px-7 text-[13px] text-[#6B7385] sm:mx-0 sm:flex-wrap sm:gap-y-2 sm:px-0">
           {[{ key: undefined, label: "All" }, ...categories].map((c) => (
             <Link key={c.label} href={c.key ? `/blog?category=${c.key}` : "/blog"} className={category === c.key ? "font-medium text-[#0C0C21]" : "hover:text-[#0C0C21]"}>{c.label}</Link>
           ))}
@@ -60,7 +60,7 @@ export default async function BlogPage(props: Props) {
         {lead && (
           <>
             <Link href={`/blog/${lead.id}`} className="block">
-              <Frame b={lead} className="px-6 py-10 md:px-16 md:py-16">
+              <Frame b={lead} className="px-5 py-7 md:px-16 md:py-16">
                 <div className="relative mx-auto max-w-[820px] rotate-[-2deg]">
                   <Pic src={lead.featuredImage?.url} alt={lead.featuredImage?.alt || lead.title} className="aspect-[16/9] rounded-[6px] ring-2 ring-white/80" sizes="900px" priority />
                   {["-left-1.5 -top-1.5", "-right-1.5 -top-1.5", "-left-1.5 -bottom-1.5", "-right-1.5 -bottom-1.5"].map((c) => (
@@ -72,9 +72,9 @@ export default async function BlogPage(props: Props) {
                 </div>
               </Frame>
             </Link>
-            <div className={`mt-10 grid gap-12 md:gap-16 ${side.length ? "md:grid-cols-[1.05fr_1fr]" : ""}`}>
+            <div className={`mt-6 grid gap-12 md:mt-10 md:gap-16 ${side.length ? "md:grid-cols-[1.05fr_1fr]" : ""}`}>
               <Link href={`/blog/${lead.id}`} className="group block">
-                <h2 className="text-[40px] font-semibold leading-[1.02] tracking-[-0.035em] group-hover:text-[#5B5AD1] md:text-[60px]">{lead.title}</h2>
+                <h2 className="text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] group-hover:text-[#5B5AD1] sm:text-[40px] sm:leading-[1.02] md:text-[60px]">{lead.title}</h2>
                 <p className="mt-5 text-[14px] text-[#6B7385]">{date(lead)}</p>
                 <p className="mt-4 text-[14px] font-medium">By {authors(lead)}</p>
                 {lead.excerpt && <p className="mt-4 max-w-[480px] text-[15px] leading-relaxed text-[#5B6478]">{lead.excerpt}</p>}
@@ -91,8 +91,8 @@ export default async function BlogPage(props: Props) {
 
         {grid.length > 0 && (
           <>
-            {lead && <h2 className="mt-24 text-[28px] font-semibold leading-none tracking-[-0.025em] md:text-[34px]">From the community</h2>}
-            <div className={`grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 ${lead ? "mt-10" : "mt-4"}`}>
+            {lead && <h2 className="mt-16 text-[24px] font-semibold leading-none tracking-[-0.025em] md:mt-24 md:text-[34px]">From the community</h2>}
+            <div className={`grid gap-x-6 gap-y-10 sm:gap-y-14 sm:grid-cols-2 lg:grid-cols-3 ${lead ? "mt-10" : "mt-4"}`}>
               {grid.map((b) => <Card key={b.id} b={b} />)}
             </div>
           </>
