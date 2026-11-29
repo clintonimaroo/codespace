@@ -34,7 +34,7 @@ export default function WhatWeDoStack() {
         const p = panels[item.title];
         if (!p) return null;
         return (
-          <section key={item.title} className="sticky top-0 h-[100svh] min-h-[600px] w-full overflow-hidden" style={{ zIndex: i + 1 }}>
+          <section key={item.title} className="relative h-[100svh] min-h-[600px] w-full overflow-hidden md:sticky md:top-0" style={{ zIndex: i + 1 }}>
             <div className="absolute inset-0 bg-[#0C0C21]" />
             <Image src={p.photo} alt="" fill sizes="100vw" quality={72} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/45" />

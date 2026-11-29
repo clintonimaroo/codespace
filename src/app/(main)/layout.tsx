@@ -8,7 +8,6 @@ import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smoothscroll";
 import ScrollToTop from "@/components/scroll-to-top";
 import EdgeBlur from "@/components/edge-blur";
-import RootTint from "@/components/root-tint";
 import GoogleAnalytics from "@/components/google-analytics";
 import Script from "next/script";
 
@@ -177,7 +176,6 @@ export default async function RootLayout({
         {children}
         <Footer />
         <EdgeBlur />
-        <RootTint />
         <GoogleAnalytics />
       </body>
     </html>

@@ -5,6 +5,7 @@ import Container from "@/components/container";
 import NewsletterForm from "@/components/newsletter-form";
 import { other_links, quick_links, socials } from "@/data";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 interface FooterProps {
   variant?: "light" | "dark";
@@ -20,8 +21,20 @@ const Footer = ({ variant = "light" }: FooterProps) => {
     ? "text-white hover:text-primary"
     : "hover:text-primary";
 
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isDark || !root.current) return;
+    const html = document.documentElement;
+    const prev = html.style.backgroundColor;
+    html.style.backgroundColor = getComputedStyle(root.current).backgroundColor;
+    return () => {
+      html.style.backgroundColor = prev;
+    };
+  }, [isDark]);
+
   return (
-    <div className={bgColor}>
+    <div ref={root} className={bgColor}>
       <Container
         className={`container grid grid-cols-2 md:grid-cols-7 gap-10 pt-14 md:pt-20`}
       >
