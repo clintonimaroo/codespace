@@ -129,11 +129,11 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className={`${display.className} text-[34px] leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
+            className={`${display.className} text-[clamp(22px,7.2vw,34px)] leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
           >
             <span className="sr-only">Code Space: </span>
-            <span className="md:block">Where Africa&apos;s Gen Z </span>
-            <span className="md:block">builds what&apos;s next.</span>
+            <span className="block whitespace-nowrap">Where Africa&apos;s Gen Z </span>
+            <span className="block whitespace-nowrap">builds what&apos;s next.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
