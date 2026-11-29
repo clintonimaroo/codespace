@@ -129,7 +129,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className={`${display.className} text-[clamp(22px,7.2vw,34px)] leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
+            className={`${display.className} text-[clamp(22px,6.2vw,34px)] leading-[1.4] sm:leading-[1.3] tracking-[-0.01em] sm:text-[48px] lg:text-[64px]`}
           >
             <span className="sr-only">Code Space: </span>
             <span className="block whitespace-nowrap">Where Africa&apos;s Gen Z </span>
@@ -139,7 +139,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-base sm:text-lg md:text-xl subtitle max-w-2xl"
+            className="max-w-[330px] text-[15px] leading-relaxed sm:max-w-2xl sm:text-lg md:text-xl subtitle"
           >
             We are backing Africa&apos;s young builders from their first line
             of code. Putting developers, designers and founders in the same
