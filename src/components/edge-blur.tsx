@@ -1,4 +1,4 @@
-// Created by Clinton Imaro on 28th November 2026.
+// Clinton Imaro was here on 29th November 2026.
 "use client";
 import { useEffect, useState } from "react";
 
@@ -9,7 +9,7 @@ const layers: [string, string][] = [
 ];
 
 const Blur = ({ dir, className, style }: { dir: "top" | "bottom"; className: string; style?: React.CSSProperties }) => (
-  <div aria-hidden className={`pointer-events-none fixed inset-x-0 z-30 h-16 md:h-20 ${className}`} style={style}>
+  <div aria-hidden className={`pointer-events-none fixed inset-x-0 z-30 hidden h-20 md:block ${className}`} style={style}>
     {layers.map(([m, b]) => (
       <div key={b} className="absolute inset-0" style={{ maskImage: `linear-gradient(to ${dir}, ${m})`, WebkitMaskImage: `linear-gradient(to ${dir}, ${m})`, backdropFilter: `blur(${b})`, WebkitBackdropFilter: `blur(${b})` }} />
     ))}
