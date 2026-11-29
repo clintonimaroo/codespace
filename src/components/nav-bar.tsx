@@ -2,7 +2,6 @@
 "use client";
 import React from "react";
 import { LogoLarge } from "./brand";
-import { Button } from "./ui/button";
 import Link from "next/link";
 import { links } from "@/data";
 import { usePathname } from "next/navigation";
@@ -190,13 +189,9 @@ const NavBar = ({ latestPost = null }: { latestPost?: LatestPost }) => {
             <SheetTitle>Menu</SheetTitle>
           </VisuallyHidden.Root>
           <SheetTrigger asChild onClick={() => setOpen(true)}>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              className="lg:hidden bg-primary hover:bg-primary/95 hover:text-white text-white"
-            >
-              <MenuIcon size={24} />
-            </Button>
+            <button type="button" aria-label="Open menu" className="inline-flex size-10 items-center justify-center bg-primary text-white hover:bg-primary/95 lg:hidden">
+              <MenuIcon size={20} />
+            </button>
           </SheetTrigger>
           <SheetContent side="top" className="h-[100dvh] w-full border-0 p-0 [&>button.absolute]:hidden">
             <MobileMenu pathname={pathname} onClose={() => setOpen(false)} />
