@@ -23,7 +23,7 @@ const ContactUs = () => {
           <h1 className="font-medium text-3xl md:text-5xl leading-snug">
             <span className="sr-only">Contact Code Space: </span>Let&apos;s Stay Connected!
           </h1>
-          <p className="text-lg md:text-xl subtitle">
+          <p className="text-base sm:text-lg md:text-xl subtitle">
             Code Space is home to all Gen Z tech talents, and we&apos;d love to
             see more of you.
           </p>
@@ -35,22 +35,22 @@ const ContactUs = () => {
           {socials.map((social) => (
             <div
               key={social.name}
-              className="w-full min-h-[380px] bg-[#F9FAFB] rounded-xl p-8 flex flex-col justify-between"
+              className="w-full gap-10 bg-[#F9FAFB] rounded-xl p-6 flex flex-col justify-between sm:min-h-[380px] sm:p-8"
             >
               <social.icon size={24} className="text-black" />
               <div className="space-y-2">
-                <h4 className="font-normal text-xl capitalize-first">
+                <h4 className="font-normal text-lg sm:text-xl capitalize-first">
                   {social.name === 'twitter' ? 'X (Formerly Twitter)' :
                     social.name.charAt(0).toUpperCase() + social.name.slice(1).toLowerCase()}
                 </h4>
-                <p className="text-[#6B7280] text-base/relaxed">
+                <p className="text-[#6B7280] text-[15px]/relaxed sm:text-base/relaxed">
                   {social.description}
                 </p>
                 <Link
                   href={social.url}
                   className="text-black underline font-normal text-base"
                 >
-                  {social.name === 'email' ? 'hello@codespaces.org' : '@codespace'}
+                  {social.username || '@codespace'}
                 </Link>
               </div>
             </div>

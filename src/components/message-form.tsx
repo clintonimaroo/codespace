@@ -134,7 +134,7 @@ const MessageForm = () => {
                     <div className="flex space-x-2">
                         <select
                             name="countryCode"
-                            className="w-1/4 px-4 py-3 rounded-lg bg-[#F9FAFB] border-0"
+                            className="w-[42%] shrink-0 px-3 py-3 rounded-lg bg-[#F9FAFB] border-0 sm:w-1/4 sm:px-4"
                         >
                             <option value="+1">+1 (USA)</option>
                             <option value="+93">+93 (Afghanistan)</option>
