@@ -11,9 +11,9 @@ export default function PrivacyPolicy() {
     <PolicyPage
       label="Privacy policy"
       title="How we look after your data at Code Space."
-      intro="Plain English, no dark patterns. Here's what we collect, why we collect it and what you can do about it."
+      intro="Your privacy matters to us. Here is what we collect, why, and the control you have over it."
       updated="29 November 2026"
-      cta={{ label: "Ask about your data", href: "mailto:hello@codespaces.org" }}
+      cta={{ label: "Ask about your data", href: "mailto:hello@codespaces.org?subject=Privacy%20concern" }}
       sections={privacySections}
     />
   );
