@@ -34,7 +34,7 @@ export default function VideoPlayer({
   }
 
   return (
-    <div className="bg-primary rounded-3xl overflow-hidden relative">
+    <div className="bg-primary overflow-hidden relative">
       <video
         ref={videoRef}
         src={src}
@@ -46,7 +46,7 @@ export default function VideoPlayer({
       />
 
       <button
-        className="absolute right-[15px] top-[15px] rounded-full w-10 h-10 flex flex-col items-center justify-center bg-white/25 text-white backdrop-blur-md transition-colors hover:bg-white/35"
+        className="absolute right-[15px] top-[15px] w-10 h-10 flex flex-col items-center justify-center bg-white/25 text-white backdrop-blur-md transition-colors hover:bg-white/35"
         onClick={handlePlay}
       >
         {isPlaying ? (
