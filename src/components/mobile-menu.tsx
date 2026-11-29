@@ -19,7 +19,7 @@ const MobileMenu = ({ pathname, onClose }: { pathname: string; onClose: () => vo
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#5B5AD1] text-white">
-      <svg aria-hidden viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full">
+      <svg aria-hidden viewBox="200 150 1200 550" preserveAspectRatio="xMidYMax meet" className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full">
         {rayPaths.map((d, i) => (
           <path key={i} d={d} fill="#4A49BC" />
         ))}
