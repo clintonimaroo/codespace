@@ -1,4 +1,4 @@
-// Clinton Imaro was here on 28th November 2026.
+// Clinton Imaro was here on 29th November 2026.
 "use client";
 
 import Image, { StaticImageData } from "next/image";
@@ -174,7 +174,7 @@ const Grab = ({ img, name, label = "Download logo", dark, className, style, chil
   </div>
 );
 
-const PartnerMark = () => <Image src="/images/brands/paystack.png" alt="Paystack" width={180} height={40} className="h-7 sm:h-9 w-auto" />;
+const PartnerMark = ({ className }: { className?: string }) => <Image src="/images/brands/paystack.png" alt="Paystack" width={180} height={40} className={cn("h-7 sm:h-9 w-auto max-w-none shrink-0", className)} />;
 
 const Times = () => <span className="text-[22px] font-light leading-none text-[#0B0B26]/50">×</span>;
 
@@ -182,20 +182,29 @@ const cell = "border border-dashed border-[#5B5AD1]/25 -ml-px -mt-px";
 const tag = "absolute left-2 top-1.5 text-[12px] font-medium text-[#5B5AD1]/70";
 
 const CoBrandGuide = () => {
-  const u = 44;
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const u = narrow ? 18 : 44;
+  const logo = "h-4 sm:h-9 w-auto max-w-none shrink-0";
   const columns = `${u}px auto ${u * 1.5}px auto ${u}px`;
   const rows = `${u}px ${u * 1.4}px ${u}px`;
   const shaded = ["1 / 1", "1 / 3", "1 / 5", "3 / 1", "3 / 3", "3 / 5"];
   return (
     <div className="grid gap-4">
-      <div className="overflow-x-auto bg-[#F7F7F7] px-6 py-12">
+      <div className="overflow-x-auto bg-[#F7F7F7] px-4 py-10 sm:px-6 sm:py-12">
         <div className="mx-auto w-fit border border-dashed border-[#5B5AD1]/25 flex items-center" style={{ padding: u, gap: u * 0.75 }}>
-          <Lockup className="h-7 sm:h-9 w-auto" />
+          <Lockup className={logo} />
           <Times />
-          <PartnerMark />
+          <PartnerMark className={logo} />
         </div>
       </div>
-      <div className="overflow-x-auto bg-[#F7F7F7] px-6 py-12">
+      <div className="overflow-x-auto bg-[#F7F7F7] px-4 py-10 sm:px-6 sm:py-12">
         <div className="relative mx-auto w-fit grid pl-px pt-px" style={{ gridTemplateColumns: columns, gridTemplateRows: rows }}>
           {Array.from({ length: 15 }).map((_, index) => {
             const row = Math.floor(index / 5) + 1;
@@ -203,11 +212,11 @@ const CoBrandGuide = () => {
             const area = `${row} / ${col}`;
             return (
               <div key={area} className={cn(cell, "relative", shaded.includes(area) && "bg-[#5B5AD1]/[0.08]")} style={{ gridArea: area }}>
-                {area === "1 / 1" && <span className={tag}>x</span>}
-                {area === "1 / 3" && <span className={tag}>1.5x</span>}
-                {area === "2 / 2" && <div className="flex h-full items-center px-1"><Lockup className="h-7 sm:h-9 w-auto" /></div>}
+                {area === "1 / 1" && !narrow && <span className={tag}>x</span>}
+                {area === "1 / 3" && !narrow && <span className={tag}>1.5x</span>}
+                {area === "2 / 2" && <div className="flex h-full items-center px-1"><Lockup className={logo} /></div>}
                 {area === "2 / 3" && <div className="flex h-full items-center justify-center"><Times /></div>}
-                {area === "2 / 4" && <div className="flex h-full items-center px-1"><PartnerMark /></div>}
+                {area === "2 / 4" && <div className="flex h-full items-center px-1"><PartnerMark className={logo} /></div>}
               </div>
             );
           })}
@@ -284,7 +293,7 @@ const HeroBand = () => {
 
 const BrandBook = () => (
   <div className="bg-white text-[#0C0C21]">
-    <Wrap className="pt-36 pb-16">
+    <Wrap className="pt-10 pb-16 md:pt-36">
       <p className="text-[13px] font-medium uppercase tracking-[0.3px] text-[#5B5AD1]">Brand guidelines</p>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <h1 className="text-5xl md:text-7xl font-medium tracking-tight leading-[1.02]">The Code Space brand</h1>
