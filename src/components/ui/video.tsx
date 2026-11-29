@@ -24,6 +24,23 @@ export default function VideoPlayer({
     }
   }, [autoPlay]);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const off = () => {
+      for (let i = 0; i < video.textTracks.length; i++) video.textTracks[i].mode = "disabled";
+    };
+    off();
+    video.addEventListener("loadedmetadata", off);
+    video.textTracks.addEventListener("addtrack", off);
+    video.textTracks.addEventListener("change", off);
+    return () => {
+      video.removeEventListener("loadedmetadata", off);
+      video.textTracks.removeEventListener("addtrack", off);
+      video.textTracks.removeEventListener("change", off);
+    };
+  }, []);
+
   function handlePlay() {
     setIsPlaying(!isPlaying);
     if (isPlaying && videoRef.current) {
