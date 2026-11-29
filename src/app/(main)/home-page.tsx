@@ -381,30 +381,30 @@ const Home = () => {
       {/* sponsor */}
       <Container className="container pb-20 gap-5">
         <div className="flex md:flex-row flex-col justify-between">
-          <div className="space-y-4 flex flex-col items-center sm:items-start">
-            <h2 className="text-3xl text-center sm:text-left">
+          <div className="space-y-4 flex flex-col items-start">
+            <h2 className="text-3xl text-left">
               Sponsor a Code Spacer
             </h2>
             <SlideButton href="/donate" newTab={false} className="h-11 w-fit">
               Donate Today
             </SlideButton>
           </div>
-          <p className="md:text-right sm:text-left sm:mx-0 text-sm sm:text-base md:text-lg text-balance font-light lg:max-w-lg mx-auto text-center mt-8 md:mt-0 md:max-w-md">
+          <p className="text-left md:text-right text-base md:text-lg text-balance font-light lg:max-w-lg mt-6 md:mt-0 md:max-w-md">
             Talent shouldn&apos;t be held back by a lack of resources. $5
             covers a Code Spacer&apos;s data for a month, $150 to $200 opens the
             door to training and mentorship, and ongoing support helps us put
             laptops in their hands.
           </p>
         </div>
-        <div className="w-full aspect-video relative mt-32 md:mt-40">
+        <div className="w-full relative mt-12 sm:mt-32 sm:aspect-video md:mt-40">
           <ImageCard
             src={"/images/hackathon.png"}
-            className="sm:w-1/2 absolute top-1/2 right-4 sm:right-14 aspect-[6/4] -mt-20 rotate-[9deg] [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
+            className="hidden sm:block sm:w-1/2 absolute top-1/2 right-4 sm:right-14 aspect-[6/4] -mt-20 rotate-[9deg] [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
           <ImageCard
             src={"/images/hackathon.png"}
-            className="sm:w-1/2 absolute -top-16 sm:top-0 left-4 sm:left-14 aspect-[6/4] -rotate-3 [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
+            className="relative w-full sm:absolute sm:top-0 sm:left-14 sm:w-1/2 aspect-[6/4] -rotate-2 sm:-rotate-3 [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
