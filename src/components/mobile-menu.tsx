@@ -8,7 +8,7 @@ import { ChevronDown, X } from "lucide-react";
 import { links } from "@/data";
 import { cn } from "@/lib/utils";
 import NoteIcon from "@/components/note-icon";
-import { aboutItems, mediaItems, rayPaths } from "@/components/about-panel";
+import { aboutItems, mediaItems } from "@/components/about-panel";
 import WordmarkWhite from "@/assets/images/wordmark-white.png";
 
 const groups: Record<string, typeof aboutItems> = { "/about-us": aboutItems, "/media": mediaItems };
@@ -19,12 +19,6 @@ const MobileMenu = ({ pathname, onClose }: { pathname: string; onClose: () => vo
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#5B5AD1] text-white">
-      <svg aria-hidden viewBox="200 150 1200 550" preserveAspectRatio="xMidYMax meet" className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full">
-        {rayPaths.map((d, i) => (
-          <path key={i} d={d} fill="#4A49BC" />
-        ))}
-      </svg>
-
       <div className="relative flex items-center justify-between px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <Link href="/" onClick={onClose} aria-label="Code Space home">
           <Image src={WordmarkWhite} alt="Code Space" priority className="h-[18px] w-auto" />
