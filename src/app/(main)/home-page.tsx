@@ -396,15 +396,15 @@ const Home = () => {
             laptops in their hands.
           </p>
         </div>
-        <div className="w-full relative mt-12 aspect-[5/4] sm:mt-32 sm:aspect-video md:mt-40">
+        <div className="w-full relative mt-12 sm:mt-32 sm:aspect-video md:mt-40">
           <ImageCard
             src={"/images/hackathon.png"}
-            className="absolute bottom-2 right-1 w-[82%] rotate-[6deg] sm:bottom-auto sm:top-1/2 sm:right-14 sm:w-1/2 sm:-mt-20 sm:rotate-[9deg] aspect-[6/4] [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
+            className="hidden sm:block absolute sm:top-1/2 sm:right-14 sm:w-1/2 sm:-mt-20 sm:rotate-[9deg] aspect-[6/4] [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
           <ImageCard
             src={"/images/hackathon.png"}
-            className="absolute top-0 left-1 w-[82%] sm:left-14 sm:w-1/2 aspect-[6/4] -rotate-3 [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
+            className="relative w-full sm:absolute sm:top-0 sm:left-14 sm:w-1/2 aspect-[6/4] -rotate-2 sm:-rotate-3 [&>#image-card]:h-[90%] shadow-[0_0_50px_0_rgba(34,34,34,0.05)]"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
