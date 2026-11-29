@@ -372,8 +372,8 @@ const BrandBook = () => (
           ))}
         </div>
         <div className="grid gap-6 sm:grid-cols-2 border-t border-white/10 pt-10">
-          <p className="text-xl text-white/35 line-through">{swap.from}</p>
-          <p className="text-xl text-white">{swap.to}</p>
+          <p className="text-lg sm:text-xl text-white/35 line-through">{swap.from}</p>
+          <p className="text-lg sm:text-xl text-white">{swap.to}</p>
         </div>
       </Wrap>
     </section>
