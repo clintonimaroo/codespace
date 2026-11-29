@@ -14,7 +14,7 @@ const Items = ({ s }: { s: S }) =>
         <li key={t} className={`flex gap-3 ${body}`}>
           <span className="mt-[11px] size-1.5 shrink-0 rounded-full bg-[#5B5AD1]" />
           {s.lead && t.includes(": ") ? (
-            <span><span className="font-medium text-[#0C0C21]">{t.split(": ")[0]}.</span> {t.split(": ").slice(1).join(": ")}</span>
+            <span><span className="font-medium text-[#0C0C21]">{t.split(": ")[0]}.</span> {((r) => r.charAt(0).toUpperCase() + r.slice(1))(t.split(": ").slice(1).join(": "))}</span>
           ) : t}
         </li>
       ))}
