@@ -4,7 +4,7 @@ import React from "react";
 
 const BrandsSection = () => {
   return (
-    <section className="container py-20 space-y-10">
+    <section className="container py-16 space-y-8 md:py-20 md:space-y-10">
       <div className="space-y-2 flex flex-col items-center justify-center mx-auto text-center">
         <h3 className="text-2xl sm:text-3xl md:text-3xl font-medium font-duplicateSans">
           Brands we&apos;ve{" "}
@@ -21,7 +21,7 @@ const BrandsSection = () => {
           {/* First set */}
           <div className="flex shrink-0">
             {brands.map((brand) => (
-              <div key={brand} className="relative flex-shrink-0 h-8 mx-6">
+              <div key={brand} className="relative flex-shrink-0 h-6 mx-5 sm:h-8 sm:mx-6">
                 <Image
                   src={`/images/brands/${brand}`}
                   alt={brand}
@@ -37,12 +37,12 @@ const BrandsSection = () => {
             {brands.map((brand) => (
               <div
                 key={`${brand}-2`}
-                className="relative flex-shrink-0 h-7 mx-6"
+                className="relative flex-shrink-0 h-6 mx-5 sm:h-8 sm:mx-6"
               >
                 <Image
                   src={`/images/brands/${brand}`}
                   alt={brand}
-                  className="h-7 w-auto object-contain"
+                  className="h-full w-auto object-contain"
                   width={170}
                   height={31}
                 />
