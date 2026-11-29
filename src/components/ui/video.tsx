@@ -38,11 +38,16 @@ export default function VideoPlayer({
       <video
         ref={videoRef}
         src={src}
-        className="w-full h-auto aspect-video"
+        className="pointer-events-none w-full h-auto aspect-video"
         autoPlay={autoPlay}
         controls={false}
         muted
         loop
+        playsInline
+        webkit-playsinline="true"
+        disablePictureInPicture
+        disableRemotePlayback
+        controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
       />
 
       <button
