@@ -107,7 +107,7 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-white">
       <HeroBg />
-      <Container className="relative text-center flex flex-col container gap-5 pb-10 pt-[108px] md:pb-32 md:pt-[172px] content-center">
+      <Container className="relative text-center flex flex-col container gap-5 pb-10 pt-10 md:pb-32 md:pt-[172px] content-center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
